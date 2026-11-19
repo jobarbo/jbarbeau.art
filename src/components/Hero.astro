@@ -1,23 +1,21 @@
 ---
-import {Image} from "astro:assets";
 import Socials from "./Socials.astro";
-import Button from "./Button.astro";
 import Icon from "./Icon.astro";
 import {t, type Locale} from "../i18n";
 
 interface Props {
-	/** Path to the hero profile image (e.g. /assets/home/jonathan.webp) */
-	profileImage: string;
+	/** Kept for API compatibility with the pages (not displayed in the 2026 layout) */
+	profileImage?: string;
 	locale?: Locale;
 }
 
-const {profileImage, locale = "en"} = Astro.props;
+const {locale = "en"} = Astro.props;
 ---
 
 <section class='hero'>
-	<div class='hero__container'>
-		<div class='hero__canvas-container'>
-			<div class='hero__canvas-column'>
+	<div class='hero__grid'>
+		<div class='hero__work'>
+			<div class='hero__frame'>
 				<div data-canvas class='hero__canvas'>
 					<iframe
 						data-generative-art-frame
@@ -30,28 +28,38 @@ const {profileImage, locale = "en"} = Astro.props;
 				</div>
 			</div>
 		</div>
-		<div class='hero__content'>
-			<div class='hero__image'>
-				<Image src={profileImage} alt={t(locale, "hero.profileAlt")} width={300} height={200} loading='lazy' data-src={profileImage} />
+
+		<div class='hero__side'>
+			<div class='hero__identity'>
+				<h1 class='hero__title' data-split-text>Jonathan<br />Barbeau</h1>
+				<p class='hero__location'>{t(locale, "hero.subtitle")}</p>
+				<p class='hero__tagline'>{t(locale, "hero.tagline")}</p>
+				<Socials label={t(locale, "hero.socialsLabel")} class='hero__socials' />
+				<a class='hero__cv' href={t(locale, "hero.ctaHref")}>{t(locale, "hero.cvLink")} →</a>
 			</div>
-			<h1 data-split-text class='hero__title'>{t(locale, "hero.title")}</h1>
-			<h2 data-split-text class='hero__subtitle'>{t(locale, "hero.subtitle")}</h2>
-			<div class='hero__socials'>
-				<Socials iconClass='icon--socials' />
-			</div>
-			<Button class='hero__button my-6' label={t(locale, "hero.cta")} href={t(locale, "hero.ctaHref")} target='_blank' icon='external' />
-		</div>
-		<div class='hero__iframe-info'>
-			<p class='hero__iframe-name' data-project-name></p>
-			<div class='hero__iframe-hash-container'>
-				<p class='hero__iframe-hash' data-random-hash></p>
-				<button class='hero__copy-btn' data-copy-hash-btn title={t(locale, "hero.copyHash")}>
-					<Icon icon='copy' size='0.8em' />
-				</button>
-			</div>
-			<div class='hero__iframe-buttons'>
-				<Button label={t(locale, "hero.newVariations")} icon='refresh' href='#' target='_self' attributes={{"data-refresh": "true"}} />
-				<Button label={t(locale, "hero.fullscreen")} icon='external' href='#' target='_blank' attributes={{"data-fullscreen": "true"}} />
+
+			<div class='hero__cartel'>
+				<div class='hero__cartel-top'>
+					<span class='hero__live'>● {t(locale, "hero.live")}</span>
+					<span><span data-elapsed>00:00:00</span> {t(locale, "hero.elapsed")}</span>
+				</div>
+				<p class='hero__iframe-name' data-project-name></p>
+				<div class='hero__hash'>
+					<p class='hero__iframe-hash' data-random-hash></p>
+					<button type='button' class='hero__copy-btn' data-copy-hash-btn title={t(locale, "hero.copyHash")} aria-label={t(locale, "hero.copyHash")}>
+						<Icon icon='copy' size='15px' />
+					</button>
+				</div>
+				<div class='hero__actions'>
+					<button type='button' class='hero__btn hero__btn--primary' data-refresh>
+						{t(locale, "hero.newVariations")}
+						<Icon icon='refresh' size='15px' />
+					</button>
+					<button type='button' class='hero__btn' data-fullscreen>
+						{t(locale, "hero.fullscreen")}
+						<Icon icon='external' size='15px' />
+					</button>
+				</div>
 			</div>
 		</div>
 	</div>
@@ -63,3 +71,19 @@ const {profileImage, locale = "en"} = Astro.props;
 
 <script src='/src/scripts/gsap_scripts.js'></script>
 <script src='/src/scripts/live_frame.js'></script>
+<script>
+	// Time elapsed since the current seed was born
+	const elapsed = document.querySelector("[data-elapsed]");
+	const pad = (n: number) => String(n).padStart(2, "0");
+	let born = Date.now();
+	document.addEventListener("liveframe:seed", () => (born = Date.now()));
+
+	const tick = () => {
+		if (elapsed) {
+			const s = Math.floor((Date.now() - born) / 1000);
+			elapsed.textContent = `${pad(Math.floor(s / 3600))}:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}`;
+		}
+	};
+	tick();
+	setInterval(tick, 1000);
+</script>

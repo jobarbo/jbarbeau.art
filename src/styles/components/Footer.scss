@@ -1,55 +1,16 @@
-@use "../base/functions" as *;
-
 .footer {
 	display: flex;
-	flex-direction: column;
-	gap: 3rem;
-	margin-top: auto;
-	padding: 3rem 2rem 3rem;
-	text-align: center;
-	color: var(--gray-400);
-	font-size: var(--text-sm);
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 8px 24px;
+	margin: auto var(--d-gutter) 0;
+	padding: 20px 0 32px;
+	border-top: 1px solid var(--d-line);
 
-	&__link {
-		color: var(--gray-400);
-		text-decoration: 1px solid underline transparent;
-		text-underline-offset: 0.25em;
-		transition: text-decoration-color var(--theme-transition);
-
-		&:hover,
-		&:focus {
-			text-decoration-color: currentColor;
-		}
-	}
-
-	&__group {
-		display: flex;
-		flex-direction: column;
-		gap: 0.5rem;
-	}
-
-	&__socials {
-		display: flex;
-		justify-content: center;
-		gap: 1rem;
-		flex-wrap: wrap;
-	}
-}
-
-@media (min-width: 50em) {
-	.footer {
-		flex-direction: row;
-		justify-content: space-between;
-		padding: to-vw(40) to-vw(80);
-
-		&__group {
-			flex-direction: row;
-			gap: 1rem;
-			flex-wrap: wrap;
-		}
-
-		&__socials {
-			justify-content: flex-end;
-		}
+	p {
+		margin: 0;
+		font-family: var(--d-font-mono);
+		font-size: 12px;
+		color: var(--d-muted);
 	}
 }

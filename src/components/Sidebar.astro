@@ -1,0 +1,103 @@
+---
+import {getSortedProjects} from "../functions/contentCollections";
+import {t, getRelativeLocaleUrl, type Locale} from "../i18n";
+import {EMAIL} from "../data/socials";
+
+interface Props {
+	locale?: Locale;
+}
+
+const {locale = "en"} = Astro.props;
+const projects = await getSortedProjects();
+
+const home = locale === "en" ? "/" : "/fr/";
+const otherLocale = locale === "en" ? "fr" : "en";
+const currentPath = Astro.url.pathname;
+const pathWithoutLocale = locale === "fr" ? currentPath.replace(/^\/fr/, "") || "/" : currentPath;
+const pathForUrl = pathWithoutLocale.replace(/^\//, "") || "";
+const switchUrl = pathForUrl === "" ? (otherLocale === "fr" ? "/fr" : "/") : getRelativeLocaleUrl(otherLocale, pathForUrl);
+
+const stations = projects.map((p) => ({
+	slug: p.id,
+	title: p.data.title,
+	year: new Date(p.data.publishDate).getFullYear(),
+}));
+---
+
+<header class='sidebar' data-sidebar>
+	<div class='sidebar__bar'>
+		<a href={home} class='sidebar__wordmark'>JBarbeau.art</a>
+		<button type='button' class='sidebar__menu-btn' data-sidebar-toggle aria-expanded='false' aria-controls='sidebar-panel'>
+			<span class='sr-only'>{t(locale, "nav.menu")}</span>
+			<svg width='18' height='18' viewBox='0 0 18 18' fill='none' stroke='currentColor' stroke-width='1.5' aria-hidden='true'><path d='M2 6h14M2 12h14'></path></svg>
+		</button>
+	</div>
+
+	<div class='sidebar__panel' id='sidebar-panel'>
+		<nav class='sidebar__line' aria-label={t(locale, "nav.line")}>
+			<p class='sidebar__label'>{t(locale, "nav.line")}</p>
+			<ul>
+				{
+					stations.map((s) => (
+						<li>
+							<a href={`${home}#${s.slug}`} class='sidebar__station'>
+								<span class='sidebar__stop' aria-hidden='true' />
+								<span class='sidebar__station-title'>{s.title}</span>
+								<span class='sidebar__station-year'>{s.year}</span>
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</nav>
+
+		<nav class='sidebar__nav' aria-label='Site'>
+			<a href={locale === "en" ? "/blog" : "/fr/blog"}>{t(locale, "nav.blog")}</a>
+			<a href={t(locale, "hero.ctaHref")}>{t(locale, "nav.cv")}</a>
+			<div class='sidebar__toggles'>
+				<a href={switchUrl} class='sidebar__chip' hreflang={otherLocale} aria-label={t(locale, "nav.langSwitch")}>{otherLocale.toUpperCase()}</a>
+				<button type='button' class='sidebar__chip' data-theme-toggle>
+					<span class='sidebar__theme-label sidebar__theme-label--to-dark'>{t(locale, "nav.themeDark")}</span>
+					<span class='sidebar__theme-label sidebar__theme-label--to-light'>{t(locale, "nav.themeLight")}</span>
+				</button>
+			</div>
+		</nav>
+
+		<div class='sidebar__foot'>
+			<a href={`mailto:${EMAIL}`} class='sidebar__email'>{EMAIL}</a>
+			<p class='sidebar__clock'>{t(locale, "nav.localTime")} · <span data-qc-clock>--:--</span></p>
+		</div>
+	</div>
+</header>
+
+<script>
+	// Mobile menu
+	const sidebar = document.querySelector<HTMLElement>("[data-sidebar]");
+	const toggle = document.querySelector<HTMLButtonElement>("[data-sidebar-toggle]");
+	toggle?.addEventListener("click", () => {
+		const open = sidebar?.classList.toggle("is-open") ?? false;
+		toggle.setAttribute("aria-expanded", String(open));
+	});
+	sidebar?.querySelectorAll("a").forEach((a) =>
+		a.addEventListener("click", () => {
+			sidebar.classList.remove("is-open");
+			toggle?.setAttribute("aria-expanded", "false");
+		}),
+	);
+
+	// Day / night — MainHead persists the class to localStorage
+	document.querySelector("[data-theme-toggle]")?.addEventListener("click", () => {
+		document.documentElement.classList.toggle("theme-dark");
+	});
+
+	// Québec wall clock
+	const clockEls = document.querySelectorAll("[data-qc-clock]");
+	const fmt = new Intl.DateTimeFormat("en-GB", {timeZone: "America/Toronto", hour: "2-digit", minute: "2-digit", hourCycle: "h23"});
+	const tick = () => clockEls.forEach((el) => (el.textContent = fmt.format(new Date())));
+	tick();
+	setInterval(tick, 15000);
+</script>
+
+<style lang='scss'>
+	@use "../styles/components/Sidebar.scss";
+</style>

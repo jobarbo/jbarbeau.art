@@ -1,307 +1,265 @@
-@use "../base/variables" as *;
-@use "../base/functions" as *;
-@use "../base/container" as *;
-@use "../base/mediaqueries" as *;
-@use "../base/typography" as *;
+// ==========================================================================
+//  HERO — live work (left) + identity & cartel (right)
+// ==========================================================================
 
 .hero {
-	height: calc(100vh - (80px + 120px));
+	margin: 0;
+	padding: 48px var(--d-gutter) 96px;
+	max-width: none;
 
-	min-height: fit-content;
+	@media (max-width: 1024px) {
+		padding-top: 28px;
+		padding-bottom: 64px;
+	}
+}
+
+.hero__grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1.25fr) minmax(300px, 1fr);
+	gap: 48px;
+	align-items: stretch;
+	max-width: 1500px;
+	margin: 0;
+	padding: 0;
+
+	@media (max-width: 1024px) {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 28px;
+	}
+}
+
+// ---------- Work ----------
+
+.hero__work {
+	display: flex;
+	justify-content: center;
+	align-items: flex-start;
+	min-width: 0;
+}
+
+.hero__frame {
+	// An art frame: same margin on every side, so it always hugs the work's ratio.
+	// --ar (width / height of the current project) is set on this element by live_frame.js.
+	--mat: 14px;
+	box-sizing: border-box;
+	width: min(100%, calc(74vh * var(--ar, 1) + 2 * var(--mat)));
+	padding: var(--mat);
+	border-radius: 18px;
+	background: var(--d-frame);
+	border: 1px solid var(--d-line);
+	box-shadow: var(--d-glow);
+
+	@media (max-width: 640px) {
+		--mat: 10px;
+		border-radius: 16px;
+	}
+}
+
+.hero__canvas {
+	position: relative;
+	width: 100%;
+	overflow: hidden;
+	border-radius: 8px;
+	background: var(--d-dot);
+
+	iframe {
+		display: block;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 1 / 1;
+		border: 0;
+	}
+}
+
+// ---------- Identity ----------
+
+.hero__side {
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	gap: 40px;
+	min-width: 0;
+
+	@media (max-width: 1024px) {
+		display: contents;
+	}
+}
+
+.hero__identity {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 18px;
+
+	@media (max-width: 1024px) {
+		order: -1;
+		gap: 12px;
+	}
+}
+
+.hero__title {
+	margin: 0;
+	font-family: var(--d-font-display);
+	font-weight: 400;
+	font-size: clamp(28px, 2.8vw, 40px);
+	line-height: 1.15;
+	letter-spacing: 0.02em;
+	text-transform: uppercase;
+	color: var(--d-ink);
+}
+
+.hero__location {
+	margin: 0;
+	font-size: 18px;
+	color: var(--d-soft);
+
+	@media (max-width: 640px) {
+		font-size: 16px;
+	}
+}
+
+.hero__tagline {
+	margin: 0;
+	font-family: var(--d-font-mono);
+	font-size: 13px;
+	color: var(--d-stamp);
+}
+
+.hero__socials {
+	margin-top: 6px;
+}
+
+.hero__cv {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	font-size: 14px;
+	color: var(--d-accent);
+	text-decoration: none;
+
+	&:hover {
+		text-decoration: underline;
+		text-underline-offset: 0.25em;
+	}
+}
+
+// ---------- Cartel ----------
+
+.hero__cartel {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding-top: 20px;
+	border-top: 1px solid var(--d-line);
+}
+
+.hero__cartel-top {
+	display: flex;
+	justify-content: space-between;
+	gap: 12px;
+	font-family: var(--d-font-mono);
+	font-size: 11px;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: var(--d-muted);
+	font-variant-numeric: tabular-nums;
+}
+
+.hero__live {
+	color: var(--d-accent);
+}
+
+.hero__iframe-name {
+	margin: 0;
+	font-family: var(--d-font-display);
+	font-size: 17px;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: var(--d-ink);
+}
+
+.hero__hash {
 	display: flex;
 	align-items: center;
-	@media all and (max-width: 1024px) {
-		height: auto;
-		min-height: fit-content;
-		padding: to-vw(40) 0 0 0;
-		margin-top: -60px;
+	gap: 6px;
+}
+
+.hero__iframe-hash {
+	margin: 0;
+	font-family: var(--d-font-mono);
+	font-size: 12px;
+	color: var(--d-muted);
+}
+
+.hero__copy-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	padding: 0;
+	border: 0;
+	border-radius: 999px;
+	background: transparent;
+	color: var(--d-muted);
+	cursor: pointer;
+
+	&:hover {
+		background: var(--d-line);
+		color: var(--d-ink);
 	}
 
-	@media all and (max-width: 640px) {
-		padding: to-vw(40) 0 0 0;
-		margin-top: -60px;
+	&:global(.hero__copy-btn--copied) {
+		background: var(--d-accent);
+		color: var(--d-on-accent);
 	}
+}
 
-	&__container {
-		display: grid;
-		grid-template-columns: 1fr 1fr;
-		position: relative;
-		align-items: center;
-		justify-content: space-between;
-		gap: to-vw(40) to-vw(200);
-		min-height: fit-content;
-		padding: to-vw(60);
-		@media all and (max-width: 1024px) {
-			grid-template-columns: 1fr;
-			padding-top: 5em;
-			padding-bottom: 2em;
-			gap: 3rem;
-		}
+.hero__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
 
-		@media all and (max-width: 640px) {
-			padding-top: 3em;
-			padding-bottom: 2em;
-			gap: 2rem;
-		}
-	}
+.hero__btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	width: auto;
+	min-height: 44px;
+	padding: 0 20px;
+	border-radius: 999px;
+	border: 1px solid var(--d-line);
+	background: transparent;
+	color: var(--d-ink);
+	font-family: var(--d-font-sans);
+	font-size: 14px;
+	font-weight: 500;
+	cursor: pointer;
+	transition:
+		background 0.3s var(--d-ease),
+		color 0.3s var(--d-ease),
+		border-color 0.3s var(--d-ease);
 
-	&__canvas-container {
-		display: flex;
-		flex-direction: column;
-		align-items: flex-end;
-		gap: 2em;
-		flex: 1;
-
-		@media all and (max-width: 1024px) {
-			flex: 1;
-			width: 100%;
-			align-items: center;
-		}
-
-		@media all and (max-width: 640px) {
-			gap: 1.5rem;
-		}
-	}
-
-	&__canvas-column {
-		display: flex;
-		flex-direction: column;
-		align-items: flex-end;
-		gap: 2em;
-
-		@media all and (max-width: 640px) {
-			width: 90%;
-		}
-	}
-
-	&__image {
-		width: 100px;
-		overflow: hidden;
-		border-radius: 50%;
-		border: 1px solid black;
-		display: none;
-		img {
-			object-fit: cover;
-			height: 100%;
-			width: 100%;
-		}
-	}
-
-	&__iframe-info {
-		z-index: 1;
-		display: flex;
-		flex-direction: column;
-		align-items: flex-end;
+	&:hover {
+		border-color: var(--d-accent);
+		color: var(--d-accent);
 		background: transparent;
-		width: fit-content;
-		width: 100%;
-		justify-self: center;
-
-		@media all and (max-width: 1024px) {
-			height: auto;
-			width: 100%;
-			max-width: 500px;
-			grid-column: 1/1;
-			padding: 1.5em;
-			align-items: center;
-			justify-content: center;
-		}
-
-		@media all and (max-width: 640px) {
-			padding: 0 1.25em;
-			width: 100%;
-		}
 	}
 
-	&__iframe-name {
-		font-size: clamp(15px, to-vw(19), 1.2rem);
-		font-weight: 600;
-		font-family: var(--font-brand);
-		margin-bottom: 10px;
-	}
-
-	&__iframe-hash-container {
-		display: flex;
-		align-items: center;
-		gap: 0.5rem;
-	}
-
-	&__iframe-hash {
-		font-size: clamp(12px, to-vw(16), 0.8rem);
-		font-weight: 400;
-		margin: 0;
-		font-family: var(--font-brand);
-		color: var(--gray-200);
-	}
-
-	&__copy-btn {
-		background: none;
-		border: none;
-		cursor: pointer;
-		padding: 0.2rem;
-		border-radius: 0.2rem;
-		transition: background-color 0.2s ease;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		color: var(--gray-200);
+	&--primary {
+		background: var(--d-accent);
+		border-color: var(--d-accent);
+		color: var(--d-on-accent);
 
 		&:hover {
-			background-color: rgba(0, 0, 0, 0.1);
-		}
-
-		&:active {
-			background-color: rgba(0, 0, 0, 0.2);
-		}
-
-		&--copied {
-			background-color: rgba(0, 255, 0, 0.2);
-			border: 1px solid rgba(0, 255, 0, 0.5);
+			background: transparent;
+			color: var(--d-accent);
 		}
 	}
 
-	&__iframe-buttons {
-		display: flex;
-		gap: 0.5rem;
-		margin-top: 1.5rem;
-		flex-wrap: wrap;
-
-		@media all and (max-width: 1024px) {
-			justify-content: flex-start;
-		}
-
-		@media all and (max-width: 640px) {
-			gap: 0.75rem;
-		}
-	}
-
-	&__canvas {
-		height: fit-content;
-		width: fit-content;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		overflow: visible;
-		justify-self: center;
-		position: relative;
-		z-index: 2;
-		border: 6px solid rgb(54, 43, 19);
-		box-shadow:
-			2.8px 2.8px 2.2px rgba(0, 0, 0, 0.118),
-			6.7px 6.7px 5.3px rgba(0, 0, 0, 0.119),
-			12.5px 12.5px 10px rgba(0, 0, 0, 0.115),
-			22.3px 22.3px 17.9px rgba(0, 0, 0, 0.11),
-			41.8px 41.8px 33.4px rgba(0, 0, 0, 0.105),
-			100px 100px 80px rgba(0, 0, 0, 0.1);
-		&::after {
-			content: "";
-			display: block;
-			height: 100%;
-			width: 100%;
-			position: absolute;
-			box-shadow:
-				4px 3px 4px 0px inset rgb(0 0 0 / 38%),
-				6px 7px 7.3px inset rgb(0 0 0 / 11%),
-				13.5px 14.2px 17.5px inset rgba(0, 0, 0, 0.041),
-				20px 21px 58px inset rgba(0, 0, 0, 0.025);
-		}
-
-		@media all and (max-width: 1024px) {
-			height: auto;
-			width: 100%;
-			max-width: auto;
-			border-width: 4px;
-		}
-
-		@media all and (max-width: 640px) {
-			width: 100%;
-			border-width: 3px;
-		}
-		iframe {
-			height: to-vh(700);
-			max-height: 40vw;
-			width: fit-content;
-			aspect-ratio: 1/1;
-			position: relative;
-
-			@media all and (max-width: 1024px) {
-				max-height: unset;
-				height: auto;
-				width: auto;
-				min-height: 600px;
-				aspect-ratio: 1/1;
-			}
-
-			@media all and (max-width: 640px) {
-				min-height: 300px;
-				aspect-ratio: 1/1;
-			}
-		}
-	}
-
-	&__content {
+	@media (max-width: 640px) {
 		flex: 1;
-
-		@media all and (max-width: 1024px) {
-			flex: 1;
-			text-align: center;
-			display: flex;
-			flex-direction: column;
-			align-items: center;
-			width: 100%;
-			grid-row: 1/1;
-		}
-
-		@media all and (max-width: 640px) {
-			width: 100%;
-		}
-	}
-
-	&__title {
-		margin-bottom: 0.1em;
-		font-size: clamp(12px, to-vw(70), 4.5rem);
-		line-height: 1;
-
-		@media all and (max-width: 1024px) {
-			margin-bottom: 0.2em;
-		}
-
-		@media all and (max-width: 640px) {
-			font-size: 1.75rem;
-		}
-	}
-
-	&__subtitle {
-		margin-bottom: 0.5em;
-		font-size: clamp(12px, to-vw(30), 1.75rem);
-		font-weight: 400;
-
-		@media all and (max-width: 1024px) {
-			margin-bottom: 0.2rem;
-			font-size: 0.85rem;
-		}
-
-		@media all and (max-width: 640px) {
-			font-size: 0.75rem;
-			margin-bottom: 0.3rem;
-		}
-	}
-
-	&__socials {
-		margin-top: 1.5rem;
-		margin-bottom: 1.5rem;
-
-		@media all and (max-width: 1024px) {
-			margin-top: 0rem;
-			margin-bottom: 0.5rem;
-		}
-
-		@media all and (max-width: 640px) {
-			margin-bottom: 0.75rem;
-		}
-	}
-
-	&__button {
-		margin-top: to-vw(10);
+		justify-content: center;
 	}
 }

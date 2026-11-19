@@ -1,124 +1,151 @@
 ---
 import type {CollectionEntry} from "astro:content";
-import Icon from "../components/Icon.astro";
-import Button from "../components/Button.astro";
-import {Image} from "astro:assets";
 import {marked} from "marked";
 import {t, type Locale} from "../i18n";
 
 interface Props {
 	work: CollectionEntry<"project">;
 	locale?: Locale;
+	index: number;
 }
 
-const {work, locale = "en"} = Astro.props;
+const {work, locale = "en", index} = Astro.props;
+const fr = locale === "fr";
+const pad = (n: number) => String(n).padStart(2, "0");
 
-const isBtnDisabled = work.data.url === "" || work.data.url === "undefined" ? "button--disabled" : "";
-const descriptionText = locale === "fr" && work.data.descriptionFr ? work.data.descriptionFr : work.data.description;
-const subtitleText = locale === "fr" && work.data.subtitleFr ? work.data.subtitleFr : work.data.subtitle;
-let descriptionHtml = await marked(descriptionText);
-// Escape literal <canvas> / </canvas> so they display as text, not as an actual element
-descriptionHtml = descriptionHtml.replace(/<canvas>/gi, "&lt;canvas&gt;").replace(/<\/canvas>/gi, "&lt;/canvas&gt;");
+const hasUrl = Boolean(work.data.url) && work.data.url !== "undefined";
+const subtitle = (fr && work.data.subtitleFr) || work.data.subtitle || "";
+const excerpt = (fr && work.data.excerptFr) || work.data.excerpt || "";
+const description = (fr && work.data.descriptionFr) || work.data.description;
+
+// "March 2024 - Show: Under Neith - Hosted by: Foundation" → "Under Neith · Foundation"
+const venue = subtitle
+	.split(/\s+-\s+/)
+	.slice(1)
+	.map((part) => part.replace(/^[^:]{2,24}:\s*/, "").replace(/\.$/, "").trim())
+	.filter(Boolean)
+	.join(" · ");
+
+// Camera date stamp from the publish date: ’24 03 07
+const date = new Date(work.data.publishDate);
+const stamp = `’${pad(date.getFullYear() % 100)} ${pad(date.getMonth() + 1)} ${pad(date.getDate())}`;
+
+let descriptionHtml = await marked(description);
+descriptionHtml = descriptionHtml
+	.replace(/<canvas>/gi, "&lt;canvas&gt;")
+	.replace(/<\/canvas>/gi, "&lt;/canvas&gt;")
+	.replace(/<p>\s*\|\|==NOTES==\|\|\s*<\/p>/g, `<h4 class="stop__notes">${t(locale, "recentWork.notes")}</h4>`);
+
+const images = work.data.images ?? [];
+const total = pad(images.length);
 ---
 
-<li class='recent-work__item'>
-	<hr />
-	<div class='recent-work__layout'>
-		<h3 class='recent-work__title'>{work.data.title}</h3>
-		<p class='recent-work__info'>{subtitleText}</p>
-		<div class='recent-work__link-wrapper'>
-			<Button label={t(locale, "recentWork.viewProject")} icon='external' href={work.data.url} target='_blank' class={`recent-work__link ${isBtnDisabled}`} />
-			{work.data.isRedeemable && <Button label={t(locale, "recentWork.redeemHere")} icon='external' href={work.data.redeemUrl} target='_blank' class='recent-work__link' />}
-			<Button label={t(locale, "recentWork.emailInquiries")} target='_blank' icon='email' href='mailto:barbeau.jonathan@gmail.com' class='recent-work__link' />
+<li class='stop' id={work.id} data-stop>
+	<span class='stop__index' aria-hidden='true'>{pad(index)}</span>
+	<article class='stop__body'>
+		<header class='stop__head'>
+			<h3 class='stop__title'>{work.data.title}</h3>
+			<time class='stop__stamp' datetime={date.toISOString().slice(0, 10)}>{stamp}</time>
+		</header>
+
+		<div class='stop__meta'>
+			{excerpt && <p class='stop__excerpt'>{excerpt}</p>}
+			{venue && <p class='stop__venue'>{venue}</p>}
 		</div>
 
-		<div data-slider={work.data.slider} class='recent-work__image-row blaze-slider'>
-			<div class='blaze-container'>
-				<div class='blaze-track-container'>
-					<div class='blaze-track'>
-						{work.data.images.map((url, index) => <img alt={`${work.data.title} — artwork ${index + 1}`} class='recent-work__image' data-work-image width={300} height={200} loading='lazy' data-src={url} />)}
+		{
+			images.length > 0 && (
+				<div class='stop__slider'>
+					<div class='stop__track' data-track tabindex='0' role='region' aria-label={t(locale, "recentWork.variationsOf", {title: work.data.title})}>
+						{images.map((src, i) => (
+							<img class='stop__img' src={src} alt={`${work.data.title} — ${i + 1} / ${images.length}`} loading='lazy' decoding='async' />
+						))}
 					</div>
 				</div>
-				<div class='recent-work__description'>
-					<div class='recent-work__description-wrapper'>
-						<h4 class='recent-work__description-title'>{t(locale, "recentWork.description")}</h4>
-						<div class='recent-work__description-text' set:html={descriptionHtml} />
-					</div>
-					<!-- navigation buttons -->
-					<div class='blaze-btn'>
-						<button class='blaze-prev button'>
-							<span><Icon className='icon--slider icon--slider-prev' isButton={true} icon={"chevron_left"} /></span>
-							<span>{t(locale, "recentWork.previous")}</span>
-						</button>
-						<button class='blaze-next button'>
-							<span>{t(locale, "recentWork.next")}</span>
-							<span><Icon className='icon--slider icon--slider-next' isButton={true} icon={"chevron_right"} /></span>
-						</button>
-					</div>
-				</div>
+			)
+		}
+
+		<div class='stop__controls'>
+			<div class='stop__links'>
+				{
+					hasUrl && (
+						<a class='stop__link' href={work.data.url} target='_blank' rel='noopener'>
+							{t(locale, "recentWork.viewCollection")} →
+						</a>
+					)
+				}
+				{
+					work.data.isRedeemable && work.data.redeemUrl && (
+						<a class='stop__link' href={work.data.redeemUrl} target='_blank' rel='noopener'>
+							{t(locale, "recentWork.redeemHere")} ↗
+						</a>
+					)
+				}
 			</div>
+			{
+				images.length > 1 && (
+					<div class='stop__nav'>
+						<span class='stop__counter'>
+							<span data-current>01</span> / {total}
+						</span>
+						<button type='button' class='stop__arrow' data-prev aria-label={t(locale, "recentWork.previous")}>
+							←
+						</button>
+						<button type='button' class='stop__arrow stop__arrow--next' data-next aria-label={t(locale, "recentWork.next")}>
+							→
+						</button>
+					</div>
+				)
+			}
 		</div>
-	</div>
+
+		<details class='stop__details'>
+			<summary>{t(locale, "recentWork.readMore")}</summary>
+			<div class='stop__description' set:html={descriptionHtml} />
+		</details>
+	</article>
 </li>
 
 <script>
-	import BlazeSlider from "blaze-slider";
-	import "blaze-slider/dist/blaze.css";
+	document.querySelectorAll<HTMLElement>("[data-stop]").forEach((stop) => {
+		const track = stop.querySelector<HTMLElement>("[data-track]");
+		if (!track) return;
+		const imgs = Array.from(track.querySelectorAll<HTMLElement>("img"));
+		const current = stop.querySelector("[data-current]");
 
-	const observerConfig = {
-		rootMargin: "800px 0px",
-		threshold: 0.05,
-	};
-
-	const observer = new IntersectionObserver((entries, self) => {
-		entries.forEach((entry) => {
-			if (entry.isIntersecting) {
-				let image = entry.target as HTMLImageElement;
-				if (image.dataset.src) {
-					image.src = image.dataset.src;
-					image.removeAttribute("loading");
-					self.unobserve(entry.target);
+		// index of the image whose left edge is closest to the track's left edge
+		const currentIndex = () => {
+			const left = track.getBoundingClientRect().left;
+			let best = 0;
+			let bestDist = Infinity;
+			imgs.forEach((img, i) => {
+				const d = Math.abs(img.getBoundingClientRect().left - left);
+				if (d < bestDist) {
+					bestDist = d;
+					best = i;
 				}
-			}
-		});
-	}, observerConfig);
+			});
+			return best;
+		};
 
-	const el_array = document.querySelectorAll("[data-slider]") as NodeListOf<HTMLElement>;
+		const goTo = (i: number) => {
+			const target = imgs[Math.max(0, Math.min(imgs.length - 1, i))];
+			if (target) track.scrollTo({left: target.offsetLeft - track.offsetLeft, behavior: "smooth"});
+		};
 
-	el_array.forEach((el) => {
-		// convert the data attribute to a an array by splitting it at the comma and then removing the comma
-		let sliderArray = el.dataset.slider.split(",").map((item) => Number(item.trim()));
-		const images = el.querySelectorAll("[data-work-image]") as NodeListOf<HTMLImageElement>;
-		// Preload the images likely to be visible when the slider first appears
-		const preloadCount = Math.max((sliderArray[0] || 3) + 1, 3);
+		stop.querySelector("[data-prev]")?.addEventListener("click", () => goTo(currentIndex() - 1));
+		stop.querySelector("[data-next]")?.addEventListener("click", () => goTo(currentIndex() + 1));
 
-		images.forEach((image, index) => {
-			if (index < preloadCount && image.dataset.src) {
-				image.src = image.dataset.src;
-				image.removeAttribute("loading");
-			} else {
-				observer.observe(image);
-			}
-		});
-
-		new BlazeSlider(el, {
-			all: {
-				transitionDuration: 300,
-				slidesToShow: sliderArray[0] || 3, // use the first value of sliderArray, or default to 3 if it's not available
-				loop: false,
-			},
-			"(max-width: 900px)": {
-				slidesToShow: sliderArray[1] || 2, // use the second value of sliderArray, or default to 2 if it's not available
-			},
-			"(max-width: 500px)": {
-				slidesToShow: sliderArray[2] || 1, // use the third value of sliderArray, or default to 1 if it's not available
-			},
+		let raf = 0;
+		track.addEventListener("scroll", () => {
+			cancelAnimationFrame(raf);
+			raf = requestAnimationFrame(() => {
+				if (current) current.textContent = String(currentIndex() + 1).padStart(2, "0");
+			});
 		});
 	});
 </script>
 
 <style lang='scss'>
-	@use "../styles/base/typography.scss";
-	@use "../styles/components/Button.scss";
 	@use "../styles/components/RecentWork.scss";
 </style>

@@ -1,26 +1,19 @@
 ---
-import Icon from "./Icon.astro";
-import { t, type Locale } from "../i18n";
+import {t, type Locale} from "../i18n";
 
 interface Props {
 	locale?: Locale;
 }
 
-const { locale = "en" } = Astro.props;
+const {locale = "en"} = Astro.props;
 const currentYear = new Date().getFullYear();
 ---
 
 <footer class='footer'>
-	<div class='footer__group'>
-		<p>{t(locale, "footer.designed")}</p>
-		<p>{t(locale, "footer.copyright", { year: String(currentYear) })}</p>
-	</div>
-	<p class='footer__socials'>
-		<a href='https://twitter.com/JBarbeau_Art' class='footer__link'> Twitter</a>
-		<a href='https://www.instagram.com/jbarbeau.art/' class='footer__link'> Instagram</a>
-		<a href='https://twitter.com/JBarbeau_Art' class='footer__link'> Linktree</a>
-	</p>
+	<p>{t(locale, "footer.copyright", {year: String(currentYear)})}</p>
+	<p>{t(locale, "footer.designed")}</p>
 </footer>
+
 <style lang='scss'>
 	@use "../styles/components/Footer.scss";
 </style>

@@ -35,6 +35,8 @@ descriptionFr: >-
 
 
   Exhibit-A marque un tournant — le moment où l’art génératif a quitté l’écran pour entrer dans une salle, dans une conversation avec des inconnus. Les certificats de la collection sont hébergés sur Highlight.xyz, comme un pont entre le physique et le numérique.
+excerpt: "Five algorithms, two works each, one shared foundation: Perlin noise."
+excerptFr: "Cinq algorithmes, deux œuvres chacun, une même fondation : le bruit de Perlin."
 url: https://www.raster.art/artwork/jb-genart-series-by-jonathan-barbeau
 redeemUrl: /
 image: /assets/exhibita/10_thumb.webp

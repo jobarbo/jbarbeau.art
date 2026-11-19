@@ -18,6 +18,7 @@
 
 	&__title {
 		@include title(1, $fs: 60, $lh: 1.2, $mb: 0.25em);
+		color: var(--d-ink);
 	}
 
 	&__grid {

@@ -13,6 +13,8 @@ const project = defineCollection({
 		subtitleFr: z.string().optional(),
 		description: z.string(),
 		descriptionFr: z.string().optional(),
+		excerpt: z.string().optional(),
+		excerptFr: z.string().optional(),
 		url: z.string(),
 		isRedeemable: z.boolean().optional(),
 		redeemUrl: z.string().optional(),

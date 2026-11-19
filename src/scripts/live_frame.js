@@ -58,7 +58,7 @@ export class LiveFrame {
 		const hashExcerpt = hash.substring(0, 8);
 		const hashElement = document.querySelector("[data-random-hash]");
 		if (hashElement) {
-			hashElement.textContent = `Seed: #${hashExcerpt}...`;
+			hashElement.textContent = `seed #${hashExcerpt}…`;
 		}
 
 		// Select random iframe
@@ -70,14 +70,25 @@ export class LiveFrame {
 		// Update iframe
 		if (this.iframe) {
 			this.iframe.src = this.currentUrl;
-			this.iframe.style.aspectRatio = this.randomIframe.aspectRatio;
+			this.applyAspectRatio();
 		}
 
 		// Update project name
 		const projectNameElement = document.querySelector("[data-project-name]");
 		if (projectNameElement) {
-			projectNameElement.textContent = `Project: ${this.randomIframe.name}`;
+			projectNameElement.textContent = this.randomIframe.name;
 		}
+	}
+
+	applyAspectRatio() {
+		if (!this.iframe || !this.randomIframe) return;
+		const ratio = this.randomIframe.aspectRatio;
+		this.iframe.style.aspectRatio = ratio;
+		// expose width/height as a number so the frame can size itself to the viewport
+		const [w, h] = ratio.split("/").map(Number);
+		const frame = this.canvas?.parentElement;
+		if (frame && w && h) frame.style.setProperty("--ar", String(w / h));
+		document.dispatchEvent(new CustomEvent("liveframe:seed"));
 	}
 
 	openInNewTab() {
@@ -93,19 +104,19 @@ export class LiveFrame {
 		const hashExcerpt = hash.substring(0, 8);
 		const hashElement = document.querySelector("[data-random-hash]");
 		if (hashElement) {
-			hashElement.textContent = `Seed: #${hashExcerpt}...`;
+			hashElement.textContent = `seed #${hashExcerpt}…`;
 		}
 
 		// reload the iframe
 		if (this.iframe && this.randomIframe) {
 			this.iframe.src = `${this.randomIframe.url}?${this.randomIframe.urlParam}=${hash}`;
-			this.iframe.style.aspectRatio = this.randomIframe.aspectRatio;
+			this.applyAspectRatio();
 		}
 
 		// Update project name
 		const projectNameElement = document.querySelector("[data-project-name]");
 		if (projectNameElement && this.randomIframe) {
-			projectNameElement.textContent = `Project: ${this.randomIframe.name}`;
+			projectNameElement.textContent = this.randomIframe.name;
 		}
 
 		this.currentUrl = `${this.randomIframe.url}?${this.randomIframe.urlParam}=${hash}`;
@@ -118,11 +129,17 @@ export class LiveFrame {
 		const copyBtn = document.querySelector("[data-copy-hash-btn]");
 
 		if (refreshBtn) {
-			refreshBtn.addEventListener("click", () => this.updateHash());
+			refreshBtn.addEventListener("click", (e) => {
+				e.preventDefault();
+				this.updateHash();
+			});
 		}
 
 		if (fullscreenBtn) {
-			fullscreenBtn.addEventListener("click", () => this.openInNewTab());
+			fullscreenBtn.addEventListener("click", (e) => {
+				e.preventDefault();
+				this.openInNewTab();
+			});
 		}
 
 		if (copyBtn) {

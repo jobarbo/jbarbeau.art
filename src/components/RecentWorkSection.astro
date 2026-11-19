@@ -8,16 +8,16 @@ interface Props {
 }
 
 const {projects, locale = "en"} = Astro.props;
+const count = String(projects.length).padStart(2, "0");
 ---
 
-<section class='recent-work-section' aria-label={t(locale, "recentWork.sectionAria")}>
-	<div class='recent-work-section__container'>
-		<h2 class='recent-work-section__title'>{t(locale, "recentWork.sectionTitle")}</h2>
-		<ul class='recent-work-section__list'>
-			{projects.map((work) => <RecentWork work={work} locale={locale} />)}
-		</ul>
-	</div>
+<section class='stops' aria-labelledby='stops-title'>
+	<h2 id='stops-title' class='stops__title'>{t(locale, "recentWork.sectionTitle")} — {count} {t(locale, "recentWork.stops")}</h2>
+	<ol class='stops__list'>
+		{projects.map((work, i) => <RecentWork work={work} locale={locale} index={i + 1} />)}
+	</ol>
 </section>
+
 <style lang='scss'>
 	@use "../styles/components/RecentWorkSection.scss";
 </style>

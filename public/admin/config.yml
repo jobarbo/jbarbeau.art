@@ -40,6 +40,8 @@ collections:
       - {label: "Subtitle (French)", name: "subtitleFr", widget: "string", required: false}
       - {label: "Description", name: "description", widget: "markdown", required: true}
       - {label: "Description (French)", name: "descriptionFr", widget: "markdown", required: false}
+      - {label: "Excerpt (one line, home page)", name: "excerpt", widget: "string", required: false}
+      - {label: "Excerpt (French)", name: "excerptFr", widget: "string", required: false}
       - {label: "URL", name: "url", widget: "string"}
       - {label: "Is Redeemable", name: "isRedeemable", widget: "boolean", default: false}
       - {label: "Redeem URL", name: "redeemUrl", widget: "string", required: false}

@@ -1,0 +1,259 @@
+// ==========================================================================
+//  SIDEBAR — Zumbrunn-style fixed column, collections drawn as a metro line
+// ==========================================================================
+
+.sidebar {
+	position: sticky;
+	top: 0;
+	height: 100vh;
+	overflow-y: auto;
+	box-sizing: border-box;
+	padding: 40px 32px 32px;
+	display: flex;
+	flex-direction: column;
+	gap: 44px;
+	border-right: 1px solid var(--d-line);
+	background: var(--d-side);
+	color: var(--d-ink);
+	font-family: var(--d-font-sans);
+	z-index: 40;
+}
+
+.sidebar__bar {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+
+.sidebar__wordmark {
+	font-family: var(--d-font-display);
+	font-size: 15px;
+	letter-spacing: 0.04em;
+	color: var(--d-ink);
+	text-decoration: none;
+}
+
+.sidebar__menu-btn {
+	display: none;
+}
+
+.sidebar__panel {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	gap: 44px;
+}
+
+.sidebar__label {
+	margin: 0 0 16px;
+	font-family: var(--d-font-mono);
+	font-size: 11px;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--d-muted);
+}
+
+// --- Metro line ---------------------------------------------------------
+
+.sidebar__station {
+	display: grid;
+	grid-template-columns: 20px minmax(0, 1fr) auto;
+	gap: 12px;
+	align-items: center;
+	min-height: 44px;
+	color: var(--d-ink);
+	text-decoration: none;
+	font-size: 15px;
+
+	&:hover .sidebar__station-title,
+	&:focus-visible .sidebar__station-title {
+		color: var(--d-accent);
+	}
+
+	&:hover .sidebar__stop::after {
+		background: var(--d-accent);
+	}
+}
+
+.sidebar__stop {
+	position: relative;
+	align-self: stretch;
+	display: block;
+
+	// the track
+	&::before {
+		content: "";
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		left: 9px;
+		width: 2px;
+		background: var(--d-track);
+	}
+
+	// the station
+	&::after {
+		content: "";
+		position: absolute;
+		top: 50%;
+		left: 4px;
+		width: 12px;
+		height: 12px;
+		box-sizing: border-box;
+		transform: translateY(-50%);
+		border-radius: 50%;
+		background: var(--d-dot);
+		border: 2px solid var(--d-accent);
+		transition: background 0.3s var(--d-ease);
+	}
+}
+
+li:first-child .sidebar__stop::before {
+	top: 50%;
+}
+li:last-child .sidebar__stop::before {
+	bottom: 50%;
+}
+
+.sidebar__station-title {
+	transition: color 0.3s var(--d-ease);
+}
+
+.sidebar__station-year {
+	font-family: var(--d-font-mono);
+	font-size: 11px;
+	color: var(--d-muted);
+}
+
+// --- Site nav -----------------------------------------------------------
+
+.sidebar__nav {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	font-size: 15px;
+
+	> a {
+		color: var(--d-ink);
+		text-decoration: none;
+		width: fit-content;
+
+		&:hover {
+			color: var(--d-accent);
+		}
+	}
+}
+
+.sidebar__toggles {
+	display: flex;
+	gap: 8px;
+	margin-top: 8px;
+}
+
+.sidebar__chip {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: auto;
+	min-height: 36px;
+	padding: 0 14px;
+	border-radius: 999px;
+	border: 1px solid var(--d-line);
+	background: transparent;
+	color: var(--d-ink);
+	font-family: var(--d-font-mono);
+	font-size: 12px;
+	font-weight: 400;
+	text-decoration: none;
+	cursor: pointer;
+	transition:
+		background 0.3s var(--d-ease),
+		color 0.3s var(--d-ease),
+		border-color 0.3s var(--d-ease);
+
+	&:hover {
+		background: var(--d-accent);
+		border-color: var(--d-accent);
+		color: var(--d-on-accent);
+	}
+}
+
+.sidebar__theme-label--to-light {
+	display: none;
+}
+:global(.theme-dark) .sidebar__theme-label--to-light {
+	display: inline;
+}
+:global(.theme-dark) .sidebar__theme-label--to-dark {
+	display: none;
+}
+
+// --- Foot ---------------------------------------------------------------
+
+.sidebar__foot {
+	margin-top: auto;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	font-size: 14px;
+}
+
+.sidebar__email {
+	color: var(--d-ink);
+	word-break: break-all;
+}
+
+.sidebar__clock {
+	margin: 0;
+	font-family: var(--d-font-mono);
+	font-size: 11px;
+	color: var(--d-muted);
+}
+
+// --- Mobile: top bar + slide-down panel ---------------------------------
+
+@media (max-width: 1024px) {
+	.sidebar {
+		height: auto;
+		overflow: visible;
+		padding: 0;
+		gap: 0;
+		border-right: 0;
+		border-bottom: 1px solid var(--d-line);
+		background: var(--d-bg-base);
+	}
+
+	.sidebar__bar {
+		padding: 10px 16px;
+	}
+
+	.sidebar__wordmark {
+		font-size: 13px;
+	}
+
+	.sidebar__menu-btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 44px;
+		height: 44px;
+		padding: 0;
+		border-radius: 999px;
+		border: 1px solid var(--d-line);
+		background: transparent;
+		color: var(--d-accent);
+		cursor: pointer;
+	}
+
+	.sidebar__panel {
+		display: none;
+		padding: 24px 16px 32px;
+		max-height: calc(100vh - 65px);
+		overflow-y: auto;
+		border-top: 1px solid var(--d-line);
+	}
+
+	.sidebar.is-open .sidebar__panel {
+		display: flex;
+	}
+}

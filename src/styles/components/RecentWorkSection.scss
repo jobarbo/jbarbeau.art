@@ -1,12 +1,29 @@
-@use "../base/variables" as *;
-@use "../base/functions" as *;
-@use "../base/container" as *;
-@use "../base/mediaqueries" as *;
-@use "../base/typography" as *;
-.recent-work-section {
-	margin-top: to-vw(80);
+.stops {
+	margin: 0;
+	max-width: none;
+	padding: 24px var(--d-gutter) 120px;
+}
 
-	&__title {
-		@include title(2, $fs: 55, $lh: 1.2, $mb: 0.25em);
+.stops__title {
+	margin: 0 0 64px;
+	font-family: var(--d-font-display);
+	font-size: 13px;
+	font-weight: 400;
+	letter-spacing: 0.24em;
+	line-height: 1.6;
+	text-transform: uppercase;
+	color: var(--d-accent);
+}
+
+.stops__list {
+	display: flex;
+	flex-direction: column;
+	gap: 96px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+
+	@media (max-width: 640px) {
+		gap: 64px;
 	}
 }

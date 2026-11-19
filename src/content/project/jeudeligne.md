@@ -27,6 +27,8 @@ descriptionFr: >-
 
 
   « Jeu de ligne » est lancée en juin 2023 sur 256art.com en édition limitée de 300 exemplaires. Le format 16×22, une rupture avec le carré 1:1 habituel, offre à la composition de l'espace pour respirer. Chaque sortie porte son propre récit — un agencement unique de lignes, de complexité et de palette qui invite le spectateur à nommer ce qu'il voit.
+excerpt: "A restrained particle system, sharing its name with a painting by Marcel Barbeau."
+excerptFr: "Un système de particules retenu, qui partage son nom avec une toile de Marcel Barbeau."
 url: https://www.raster.art/artwork/jeu-de-ligne-by-jonathan-barbeau
 isRedeemable: false
 redeemUrl: /

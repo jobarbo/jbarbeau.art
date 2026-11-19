@@ -10,6 +10,12 @@ export const translations = {
 			menu: "Menu",
 			langSwitch: "Français",
 			blog: "Blog",
+			cv: "Artist CV",
+			line: "Line 01 · Collections",
+			themeDark: "night mode",
+			themeLight: "day mode",
+			close: "Close",
+			localTime: "Québec",
 		},
 		footer: {
 			designed: "Designed & Developed in Québec City",
@@ -24,6 +30,11 @@ export const translations = {
 			newVariations: "Mutate",
 			fullscreen: "Fullscreen",
 			copyHash: "Copy full hash",
+			tagline: "I paint with code, between memory and chance.",
+			live: "Live",
+			elapsed: "elapsed",
+			cvLink: "View my artist CV",
+			socialsLabel: "Social networks",
 		},
 		home: {
 			metaTitle: "Jonathan Barbeau | Algorithmic Artist",
@@ -41,7 +52,12 @@ export const translations = {
 			writtenBy: "By Jonathan Barbeau",
 		},
 		recentWork: {
-			sectionTitle: "Recent Work",
+			sectionTitle: "Featured collections",
+			stops: "stops",
+			viewCollection: "Get off here · view the collection",
+			readMore: "Read the statement",
+			notes: "Notes",
+			variationsOf: "Variations of {title}",
 			viewProject: "View Project",
 			redeemHere: "Redeem here!",
 			emailInquiries: "Email me for inquiries",
@@ -68,6 +84,12 @@ export const translations = {
 			menu: "Menu",
 			langSwitch: "English",
 			blog: "Blogue",
+			cv: "CV artiste",
+			line: "Ligne 01 · Collections",
+			themeDark: "mode nuit",
+			themeLight: "mode jour",
+			close: "Fermer",
+			localTime: "Québec",
 		},
 		footer: {
 			designed: "Conçu et développé à Québec",
@@ -82,6 +104,11 @@ export const translations = {
 			newVariations: "Muter",
 			fullscreen: "Plein écran",
 			copyHash: "Copier le hash",
+			tagline: "Je peins avec du code, entre mémoire et hasard.",
+			live: "En direct",
+			elapsed: "écoulées",
+			cvLink: "Voir mon CV artiste",
+			socialsLabel: "Réseaux sociaux",
 		},
 		home: {
 			metaTitle: "Jonathan Barbeau | Artiste algorithmique",
@@ -98,7 +125,12 @@ export const translations = {
 			writtenBy: "Par Jonathan Barbeau",
 		},
 		recentWork: {
-			sectionTitle: "Oeuvres récentes",
+			sectionTitle: "Collections en vedette",
+			stops: "arrêts",
+			viewCollection: "Descendre ici · voir la collection",
+			readMore: "Lire le texte",
+			notes: "Notes",
+			variationsOf: "Variations de {title}",
 			viewProject: "Voir le projet",
 			redeemHere: "Récupérer ici !",
 			emailInquiries: "Me contacter",
@@ -125,6 +157,12 @@ export const translations = {
 export type TranslationKey =
 	| "nav.menu"
 	| "nav.langSwitch"
+	| "nav.cv"
+	| "nav.line"
+	| "nav.themeDark"
+	| "nav.themeLight"
+	| "nav.close"
+	| "nav.localTime"
 	| "footer.designed"
 	| "footer.copyright"
 	| "hero.title"
@@ -135,6 +173,11 @@ export type TranslationKey =
 	| "hero.newVariations"
 	| "hero.fullscreen"
 	| "hero.copyHash"
+	| "hero.tagline"
+	| "hero.live"
+	| "hero.elapsed"
+	| "hero.cvLink"
+	| "hero.socialsLabel"
 	| "home.metaTitle"
 	| "home.metaDescription"
 	| "blog.title"
@@ -146,6 +189,11 @@ export type TranslationKey =
 	| "blog.backToBlog"
 	| "blog.writtenBy"
 	| "recentWork.sectionTitle"
+	| "recentWork.stops"
+	| "recentWork.viewCollection"
+	| "recentWork.readMore"
+	| "recentWork.notes"
+	| "recentWork.variationsOf"
 	| "recentWork.viewProject"
 	| "recentWork.redeemHere"
 	| "recentWork.emailInquiries"

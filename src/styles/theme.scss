@@ -1,0 +1,169 @@
+// ==========================================================================
+//  THEME — Refonte 2026 « Ligne × Ambient »
+//  Light / dark tokens. Dark mode is driven by the `theme-dark` class that
+//  MainHead.astro sets on <html> (localStorage, then prefers-color-scheme).
+// ==========================================================================
+
+:root {
+	--d-font-display: "Michroma", "Space Grotesk", sans-serif;
+	--d-font-sans: "Space Grotesk", system-ui, sans-serif;
+	--d-font-mono: "JetBrains Mono", "IBM Plex Mono", monospace;
+
+	--d-sidebar-w: 300px;
+	--d-gutter: clamp(20px, 4.4vw, 64px);
+	--d-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+	// Light — papier crème, bleu glacé
+	--d-bg-base: linear-gradient(180deg, #f7f2e9 0%, #f0eee8 50%, #e8ecee 100%);
+	--d-bg-glow-1: rgba(255, 255, 255, 0.85);
+	--d-bg-glow-2: rgba(168, 210, 208, 0.42);
+	--d-scanline: rgba(70, 55, 40, 0.014);
+	--d-side: rgba(255, 250, 242, 0.5);
+	--d-ink: #1e2330;
+	--d-soft: #3a4252;
+	--d-muted: #585d68;
+	--d-line: rgba(30, 35, 48, 0.14);
+	--d-accent: #1d6b72;
+	--d-on-accent: #fffaf2;
+	--d-track: #c0d8d6;
+	--d-dot: #f7f2e9;
+	--d-stamp: #a84d00;
+	--d-frame: linear-gradient(160deg, #fffaf2 0%, #ece5da 55%, #f7f1e8 100%);
+	--d-glow: 0 30px 80px rgba(29, 107, 114, 0.16), 0 10px 30px rgba(29, 107, 114, 0.08);
+	--d-grain-opacity: 0.06;
+	--d-grain-blend: multiply;
+
+	color-scheme: light;
+}
+
+:root.theme-dark {
+	// Dark — bleu nuit, texte crème
+	--d-bg-base: linear-gradient(180deg, #13212a 0%, #101c24 60%, #0d171e 100%);
+	--d-bg-glow-1: rgba(56, 128, 138, 0.36);
+	--d-bg-glow-2: rgba(66, 138, 146, 0.2);
+	--d-scanline: rgba(255, 240, 220, 0.012);
+	--d-side: rgba(255, 240, 220, 0.02);
+	--d-ink: #efe8dc;
+	--d-soft: #d3cbbd;
+	--d-muted: #a9a397;
+	--d-line: rgba(239, 232, 220, 0.14);
+	--d-accent: #8fd0cc;
+	--d-on-accent: #101c24;
+	--d-track: #2c5257;
+	--d-dot: #13212a;
+	--d-stamp: #ffa552;
+	--d-frame: #19292f;
+	--d-glow: 0 0 90px rgba(143, 208, 204, 0.15), 0 30px 60px rgba(0, 0, 0, 0.35);
+	--d-grain-opacity: 0.13;
+	--d-grain-blend: soft-light;
+
+	color-scheme: dark;
+}
+
+// `overflow-x: hidden` (global.scss) turns body into a scroll container and
+// breaks the sticky sidebar — `clip` hides overflow without doing that.
+html,
+body {
+	height: auto;
+	overflow-x: clip;
+}
+
+body {
+	background: transparent;
+	color: var(--d-ink);
+	font-family: var(--d-font-sans);
+	transition: color 0.4s var(--d-ease);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+	color: inherit;
+}
+
+::selection {
+	background: var(--d-accent);
+	color: var(--d-on-accent);
+}
+
+:focus-visible {
+	outline: 2px solid var(--d-accent);
+	outline-offset: 3px;
+}
+
+// Fixed background: base + two soft glows + almost invisible scanlines
+.site-bg {
+	position: fixed;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
+	background:
+		radial-gradient(70vw 60vh at 72% 6%, var(--d-bg-glow-1) 0%, transparent 62%),
+		radial-gradient(60vw 70vh at 8% 58%, var(--d-bg-glow-2) 0%, transparent 66%),
+		repeating-linear-gradient(0deg, var(--d-scanline) 0 1px, transparent 1px 4px),
+		var(--d-bg-base);
+}
+
+// Film grain on the background only (reuses /assets/general/noise.webp).
+// Same z-index as .site-bg but later in the DOM, so it sits just above it
+// and never covers the artworks.
+.bg-texture {
+	position: fixed;
+	inset: 0;
+	z-index: -1;
+	width: auto;
+	height: auto;
+	pointer-events: none;
+	background-size: 240px;
+	opacity: var(--d-grain-opacity);
+	mix-blend-mode: var(--d-grain-blend);
+}
+
+// App shell: sidebar + content
+.shell {
+	display: grid;
+	grid-template-columns: var(--d-sidebar-w) minmax(0, 1fr);
+	min-height: 100vh;
+
+	@media (max-width: 1024px) {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+.shell__content {
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+}
+
+// Blog posts: the legacy typography mixins hard-code dark text colours,
+// so re-ink them in dark mode (list cards keep their paper background).
+:root.theme-dark .blog-single :is(h1, h2, h3, h4, h5, h6, p, li, span, strong, em, time, blockquote, figcaption) {
+	color: var(--d-ink);
+}
+:root.theme-dark .blog-single :is(a, a span) {
+	color: var(--d-accent);
+}
+
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border-width: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		transition-duration: 0.01ms !important;
+		animation-duration: 0.01ms !important;
+	}
+}
