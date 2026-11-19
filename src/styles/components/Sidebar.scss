@@ -119,6 +119,35 @@ li:last-child .sidebar__stop::before {
 	transition: color 0.3s var(--d-ease);
 }
 
+// Current section (scroll spy) — orange like the camera date stamp
+.sidebar__station.is-active {
+	.sidebar__station-title,
+	.sidebar__station-year {
+		color: var(--d-stamp);
+	}
+
+	.sidebar__stop::after {
+		border-color: var(--d-stamp);
+		background: var(--d-stamp);
+	}
+}
+
+// Station 00 — back to the live frame: filled, softly pulsing dot
+.sidebar__station--live .sidebar__stop::after {
+	background: var(--d-accent);
+	animation: live-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes live-pulse {
+	0%,
+	100% {
+		box-shadow: 0 0 0 0 color-mix(in srgb, var(--d-accent) 45%, transparent);
+	}
+	50% {
+		box-shadow: 0 0 0 6px color-mix(in srgb, var(--d-accent) 0%, transparent);
+	}
+}
+
 .sidebar__station-year {
 	font-family: var(--d-font-mono);
 	font-size: 11px;

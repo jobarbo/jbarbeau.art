@@ -37,6 +37,13 @@ const stations = projects.map((p) => ({
 		<nav class='sidebar__line' aria-label={t(locale, "nav.line")}>
 			<p class='sidebar__label'>{t(locale, "nav.line")}</p>
 			<ul>
+				<li>
+					<a href={`${home}#live`} class='sidebar__station sidebar__station--live'>
+						<span class='sidebar__stop' aria-hidden='true'></span>
+						<span class='sidebar__station-title'>{t(locale, "nav.live")}</span>
+						<span class='sidebar__station-year'>00</span>
+					</a>
+				</li>
 				{
 					stations.map((s) => (
 						<li>
@@ -89,6 +96,30 @@ const stations = projects.map((p) => ({
 	document.querySelector("[data-theme-toggle]")?.addEventListener("click", () => {
 		document.documentElement.classList.toggle("theme-dark");
 	});
+
+	// Scroll spy: the station of the section currently on screen turns orange
+	const stationLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>(".sidebar__station"));
+	const byId = new Map(stationLinks.map((a) => [a.hash.slice(1), a]));
+	const sections = Array.from(byId.keys())
+		.map((id) => document.getElementById(id))
+		.filter((el): el is HTMLElement => el !== null);
+
+	if (sections.length) {
+		const setActive = (id: string) =>
+			stationLinks.forEach((a) => {
+				const on = a.hash === `#${id}`;
+				a.classList.toggle("is-active", on);
+				if (on) a.setAttribute("aria-current", "location");
+				else a.removeAttribute("aria-current");
+			});
+
+		// a thin band across the middle of the viewport decides which section is "current"
+		const spy = new IntersectionObserver(
+			(entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
+			{rootMargin: "-45% 0px -50% 0px"},
+		);
+		sections.forEach((s) => spy.observe(s));
+	}
 
 	// Québec wall clock
 	const clockEls = document.querySelectorAll("[data-qc-clock]");

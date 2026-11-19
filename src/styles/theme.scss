@@ -68,6 +68,11 @@ body {
 	overflow-x: clip;
 }
 
+// Smooth scrolling for in-page anchors (sidebar stations → collections)
+html {
+	scroll-behavior: smooth;
+}
+
 body {
 	background: transparent;
 	color: var(--d-ink);
@@ -160,6 +165,10 @@ h5 {
 }
 
 @media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
 	*,
 	*::before,
 	*::after {

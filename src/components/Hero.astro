@@ -12,7 +12,7 @@ interface Props {
 const {locale = "en"} = Astro.props;
 ---
 
-<section class='hero'>
+<section class='hero' id='live' aria-label={t(locale, "nav.live")}>
 	<div class='hero__grid'>
 		<div class='hero__work'>
 			<div class='hero__frame'>

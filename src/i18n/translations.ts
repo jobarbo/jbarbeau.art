@@ -12,6 +12,7 @@ export const translations = {
 			blog: "Blog",
 			cv: "Artist CV",
 			line: "Line 01 · Collections",
+			live: "Live work",
 			themeDark: "night mode",
 			themeLight: "day mode",
 			close: "Close",
@@ -86,6 +87,7 @@ export const translations = {
 			blog: "Blogue",
 			cv: "CV artiste",
 			line: "Ligne 01 · Collections",
+			live: "Œuvre en direct",
 			themeDark: "mode nuit",
 			themeLight: "mode jour",
 			close: "Fermer",
@@ -159,6 +161,7 @@ export type TranslationKey =
 	| "nav.langSwitch"
 	| "nav.cv"
 	| "nav.line"
+	| "nav.live"
 	| "nav.themeDark"
 	| "nav.themeLight"
 	| "nav.close"
