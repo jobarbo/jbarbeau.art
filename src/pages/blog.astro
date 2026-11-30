@@ -13,13 +13,15 @@ const posts = allPosts
 	<section class="blog" aria-label="Blog posts">
 		<div class="blog__header">
 			<h1 class="blog__title">Blog</h1>
+			<p class="blog__count">{String(posts.length).padStart(2, "0")} posts · Substack</p>
 		</div>
 
 		{
 			posts.length > 0 ? (
-				<div class="blog__grid">
-					{posts.map((post) => (
+				<ol class="blog__list">
+					{posts.map((post, i) => (
 						<BlogPostPreview
+							index={i + 1}
 							title={post.data.title}
 							link={post.data.substackUrl}
 							pubDate={post.data.pubDate.toISOString()}
@@ -28,7 +30,7 @@ const posts = allPosts
 							image={post.data.image}
 						/>
 					))}
-				</div>
+				</ol>
 			) : (
 				<p class="blog__empty">No blog posts found.</p>
 			)

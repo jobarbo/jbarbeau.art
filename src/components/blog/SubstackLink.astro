@@ -26,77 +26,84 @@ const { href, image, title, description, meta, label = "Read on Substack" } = As
 </a>
 
 <style lang="scss">
-	@use "../../styles/base/variables" as *;
-	@use "../../styles/base/functions" as *;
-	@use "../../styles/base/mediaqueries" as *;
-	@use "../../styles/base/typography" as *;
-
 	.substack-link {
 		display: flex;
 		align-items: center;
-		gap: 1rem;
-		padding: to-vw(16) to-vw(20);
-		margin: to-vw(24) 0;
-		border: 1px solid $gray-200;
-		border-radius: 6px;
-		text-decoration: none;
-		transition: border-color 0.2s ease, box-shadow 0.2s ease;
+		gap: 16px;
+		margin: 24px 0;
+		padding: 16px 20px;
+		border: 1px solid var(--d-line);
+		border-radius: 14px;
+		background: color-mix(in srgb, var(--d-accent) 5%, transparent);
+		color: var(--d-ink);
+		text-decoration: none !important;
+		transition:
+			border-color 0.35s var(--d-ease),
+			background 0.35s var(--d-ease),
+			translate 0.5s var(--d-spring);
 
-		@include tablet-only {
-			padding: 1rem 1.25rem;
-			margin: 1.25rem 0;
-		}
-
-		&:hover {
-			border-color: $teal;
-			box-shadow: 0 2px 8px rgba($teal, 0.1);
+		&:hover,
+		&:focus-visible {
+			border-color: var(--d-accent);
+			background: color-mix(in srgb, var(--d-accent) 10%, transparent);
+			translate: 0 -2px;
 		}
 
 		&__image {
 			flex-shrink: 0;
 			width: 48px;
 			height: 48px;
-			border-radius: 50%;
 			overflow: hidden;
+			border-radius: 50%;
 
 			img {
 				width: 100%;
 				height: 100%;
-				object-fit: cover;
 				margin: 0;
 				border-radius: 0;
+				object-fit: cover;
 			}
 		}
 
 		&__body {
 			display: flex;
 			flex-direction: column;
-			gap: 0.2rem;
+			gap: 2px;
 			min-width: 0;
 		}
 
 		&__title {
-			@include text(base, $fw: 600, $lh: 1.3);
 			display: block;
+			font-weight: 600;
+			line-height: 1.3;
+			color: var(--d-ink);
 		}
 
 		&__description {
-			@include text(small, $color: $charcoal, $lh: 1.4);
 			display: block;
 			overflow: hidden;
+			font-size: 14px;
+			line-height: 1.4;
 			text-overflow: ellipsis;
 			white-space: nowrap;
+			color: var(--d-soft);
+		}
+
+		&__meta,
+		&__cta {
+			display: block;
+			font-family: var(--d-font-mono);
+			font-size: 12px;
+			line-height: 1.4;
 		}
 
 		&__meta {
-			@include text(small, $color: $gray-500, $lh: 1.3);
-			display: block;
+			color: var(--d-muted);
 		}
 
 		&__cta {
-			@include text(small, $color: $teal, $lh: 1.3);
-			display: block;
-			margin-top: 0.15rem;
+			margin-top: 2px;
+			color: var(--d-accent);
 		}
 	}
 </style>

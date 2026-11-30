@@ -1,147 +1,283 @@
-@use "../base/variables" as *;
-@use "../base/functions" as *;
-@use "../base/container" as *;
-@use "../base/mediaqueries" as *;
-@use "../base/typography" as *;
-
 // ==========================================================================
-//  BLOG SINGLE — individual post page
+//  BLOG SINGLE — one post, in the 2026 language: a reading column on the
+//  site's paper, display title like the collections, camera date stamp,
+//  Space Grotesk body, mono for meta and captions. Colours come from the
+//  theme tokens, so light and dark need no overrides.
 // ==========================================================================
 
 .blog-single {
-	@include container();
-	padding-top: to-vw(60);
-	padding-bottom: to-vw(80);
+	--measure: 720px;
+	padding: 48px var(--d-gutter) 120px;
 
-	@include tablet-only {
-		padding-top: 3rem;
-		padding-bottom: 3rem;
+	@media (max-width: 1024px) {
+		padding-top: 28px;
+	}
+}
+
+.blog-single__article {
+	max-width: 960px;
+	margin: 0 auto;
+}
+
+// Cover — same 16:9 crop and radius as the blog row, so the view transition
+// morphs one into the other without the image jumping
+.blog-single__cover {
+	aspect-ratio: 16 / 9;
+	margin-bottom: 40px;
+	overflow: hidden;
+	border-radius: 10px;
+	background: var(--d-dot);
+	box-shadow: var(--d-glow);
+
+	@media (max-width: 640px) {
+		margin-bottom: 24px;
+	}
+}
+
+.blog-single__cover-img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+// Title + meta sit on the reading column
+.blog-single__title,
+.blog-single__meta,
+.blog-single__content,
+.blog-single__footer {
+	max-width: var(--measure);
+	margin-left: auto;
+	margin-right: auto;
+}
+
+.blog-single__title {
+	margin-top: 0;
+	margin-bottom: 16px;
+	font-family: var(--d-font-display);
+	font-weight: 400;
+	font-size: clamp(24px, 3.2vw, 40px);
+	line-height: 1.2;
+	letter-spacing: 0.02em;
+	text-transform: uppercase;
+	color: var(--d-ink);
+}
+
+.blog-single__meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 6px 20px;
+	margin-bottom: 48px;
+	padding-bottom: 16px;
+	border-bottom: 1px solid var(--d-line);
+	font-family: var(--d-font-mono);
+	font-size: 12px;
+}
+
+.blog-single__date {
+	color: var(--d-stamp);
+}
+
+.blog-single__longdate {
+	color: var(--d-muted);
+}
+
+.blog-single__substack-link {
+	margin-left: auto;
+	color: var(--d-accent);
+	text-decoration: none;
+	background-image: linear-gradient(currentColor, currentColor);
+	background-repeat: no-repeat;
+	background-position: 0 100%;
+	background-size: 0% 1px;
+	transition: background-size 0.6s var(--d-out);
+
+	&:hover,
+	&:focus-visible {
+		background-size: 100% 1px;
 	}
 
-	&__article {
-		max-width: to-vw(1200);
-		margin: 0 auto;
+	@media (max-width: 640px) {
+		margin-left: 0;
+	}
+}
+
+// ---------- Prose ----------
+
+.blog-single__content {
+	font-family: var(--d-font-sans);
+	font-size: 17px;
+	line-height: 1.75;
+	color: var(--d-soft);
+
+	@media (max-width: 640px) {
+		font-size: 16px;
 	}
 
-	// Cover — same 16:9 crop as the blog card, so the view transition morphs
-	// one into the other without the image jumping
-	&__cover {
-		aspect-ratio: 16 / 9;
-		margin-bottom: to-vw(40);
-		overflow: hidden;
-		border-radius: 4px; // same as the blog card
+	:global(:is(h1, h2, h3, h4, h5, h6)) {
+		margin: 1.8em 0 0.4em;
+		font-family: var(--d-font-sans);
+		font-weight: 600;
+		line-height: 1.25;
+		letter-spacing: -0.005em;
+		color: var(--d-ink);
+	}
 
-		@include tablet-only {
-			margin-bottom: 1.5rem;
+	:global(h1),
+	:global(h2) {
+		font-size: clamp(22px, 2.2vw, 28px);
+	}
+
+	:global(h3) {
+		font-size: 20px;
+	}
+
+	:global(:is(h4, h5, h6)) {
+		font-family: var(--d-font-mono);
+		font-size: 12px;
+		font-weight: 400;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		color: var(--d-muted);
+	}
+
+	// headings carry their own <strong> from Substack
+	:global(:is(h1, h2, h3, h4, h5, h6) strong) {
+		font-weight: inherit;
+	}
+
+	:global(:is(p, li, span)) {
+		font-family: inherit;
+		font-size: inherit;
+		line-height: inherit;
+		color: inherit;
+	}
+
+	:global(p) {
+		margin: 0 0 1.1em;
+	}
+
+	:global(strong) {
+		font-weight: 600;
+		color: var(--d-ink);
+	}
+
+	:global(:is(ul, ol)) {
+		margin: 0 0 1.1em;
+		padding-left: 1.2em;
+	}
+
+	:global(li) {
+		margin-bottom: 0.35em;
+
+		&::marker {
+			color: var(--d-accent);
 		}
 	}
 
-	&__cover-img {
-		display: block;
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
-	}
-
-	&__title {
-		@include title(1, $fs: 50, $lh: 1.2, $mb: 0.3em);
-	}
-
-	&__meta {
-		display: flex;
-		align-items: center;
-		gap: to-vw(24);
-		flex-wrap: wrap;
-		margin-bottom: to-vw(40);
-
-		@include mobile-only {
-			flex-direction: column;
-			align-items: flex-start;
-			gap: 0.5rem;
-		}
-	}
-
-	&__date {
-		@include text(base, $fs: 14, $fw: 600, $color: $charcoal, $lh: 1);
-	}
-
-	&__substack-link {
-		@include text(base, $fs: 14, $color: $teal, $lh: 1);
+	:global(a) {
+		color: var(--d-accent);
 		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.2em;
+		transition: text-decoration-color 0.35s var(--d-ease);
 
 		&:hover {
-			color: $deep-teal;
+			text-decoration-color: transparent;
 		}
 	}
 
-	&__content {
-		@include wysiwyg();
+	:global(blockquote) {
+		margin: 1.6em 0;
+		padding: 4px 0 4px 20px;
+		border-left: 2px solid var(--d-accent);
+		font-size: 1.05em;
+		color: var(--d-ink);
+	}
 
-		// Hide Substack UI controls that don't belong on this site
-		:global(.image-link-expand),
-		:global(.restack-image),
-		:global(.view-image) {
-			display: none;
-		}
+	:global(hr) {
+		margin: 2.4em auto;
+		border: 0;
+		border-top: 1px dashed var(--d-line);
+	}
 
-		:global(img),
-		:global(iframe) {
-			max-width: 100%;
-			height: auto;
-			margin: to-vw(24) 0;
-			border-radius: 4px;
-		}
+	:global(img),
+	:global(iframe) {
+		max-width: 100%;
+		height: auto;
+		border-radius: 10px;
+	}
 
-		:global(blockquote) {
-			border-left: 4px solid $teal;
-			padding-left: to-vw(24);
-			margin: to-vw(24) 0;
-			color: $charcoal;
-		}
+	:global(code) {
+		padding: 0.15em 0.4em;
+		border-radius: 6px;
+		background: color-mix(in srgb, var(--d-ink) 7%, transparent);
+		font-family: var(--d-font-mono);
+		font-size: 0.85em;
+	}
 
-		:global(pre) {
-			background-color: $gray-50;
-			padding: to-vw(16);
-			border-radius: 4px;
-			overflow-x: auto;
-			font-family: $font-family-default;
-		}
+	:global(pre) {
+		overflow-x: auto;
+		padding: 16px;
+		border-radius: 10px;
+		background: color-mix(in srgb, var(--d-ink) 6%, transparent);
+		font-family: var(--d-font-mono);
+		font-size: 14px;
 
 		:global(code) {
-			background-color: $gray-50;
-			padding: 0.2em 0.4em;
-			border-radius: 0.25em;
-			font-family: $font-family-default;
-			font-size: 0.875em;
-		}
-
-		:global(.embedded-post-wrap),
-		:global(.embedded-publication-wrap) {
-			margin: to-vw(32) 0;
-			padding: to-vw(16);
-			border: 1px solid $gray-100;
-			border-radius: 4px;
-		}
-
-		:global(.image-gallery-embed) {
-			margin: to-vw(32) 0;
+			padding: 0;
+			background: none;
 		}
 	}
 
-	&__footer {
-		max-width: 800px;
-		margin: to-vw(48) auto 0;
-		padding-top: to-vw(32);
-		border-top: 1px solid $gray-100;
+	// Hide Substack UI controls that don't belong on this site
+	:global(.image-link-expand),
+	:global(.restack-image),
+	:global(.view-image) {
+		display: none;
 	}
 
-	&__back-link {
-		@include text(base, $fs: 14, $color: $teal, $lh: 1);
-		text-decoration: none;
+	:global(.embedded-post-wrap),
+	:global(.embedded-publication-wrap) {
+		margin: 2em 0;
+		padding: 16px;
+		border: 1px solid var(--d-line);
+		border-radius: 12px;
+	}
 
-		&:hover {
-			color: $deep-teal;
-			text-decoration: underline;
-		}
+	:global(.image-gallery-embed) {
+		margin: 2em 0;
+	}
+
+	// Figures may run wider than the text column
+	:global(.blog-figure),
+	:global(.blog-image-grid),
+	:global(.blog-youtube) {
+		width: min(100%, 960px);
+	}
+}
+
+// ---------- Footer ----------
+
+.blog-single__footer {
+	margin-top: 64px;
+	// explicit box: the legacy `section > div` rule in global.scss pads it otherwise
+	padding: 20px 0 0;
+	border-top: 1px solid var(--d-line);
+}
+
+.blog-single__back-link {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	font-size: 14px;
+	color: var(--d-accent);
+	text-decoration: none;
+	transition: translate 0.5s var(--d-spring);
+
+	&:hover,
+	&:focus-visible {
+		translate: -5px 0;
 	}
 }

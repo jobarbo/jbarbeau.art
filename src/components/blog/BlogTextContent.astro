@@ -11,34 +11,24 @@ const { gap = "1rem" } = Astro.props;
 </section>
 
 <style lang="scss">
-	@use "../../styles/base/variables" as *;
-	@use "../../styles/base/functions" as *;
-	@use "../../styles/base/mediaqueries" as *;
-	@use "../../styles/base/typography" as *;
-
 	.blog-text-content {
 		display: flex;
 		flex-direction: column;
 		gap: var(--gap);
-		margin-bottom: to-vw(40);
+		margin-bottom: 40px;
 
-		@include tablet-only {
-			margin-bottom: 1.5rem;
+		@media (max-width: 1024px) {
+			margin-bottom: 24px;
 		}
 
-		:global(h1, h2, h3, h4, h5, h6) {
+		:global(:is(h1, h2, h3, h4, h5, h6, p, ul, ol)) {
 			margin-top: 0;
 			margin-bottom: 0;
 		}
 
-		:global(p) {
-			margin-top: 0;
-			margin-bottom: 0;
-		}
-
-		:global(ul, ol) {
-			margin-top: 0;
-			margin-bottom: 0;
+		// a heading opens a new part: a little more air above it
+		:global(* + :is(h1, h2, h3)) {
+			margin-top: 1.2em;
 		}
 	}
 </style>

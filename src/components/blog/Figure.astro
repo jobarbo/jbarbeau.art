@@ -22,46 +22,47 @@ const linkHref = fullSrc || src;
 	{caption && <figcaption>{caption}</figcaption>}
 </figure>
 
-<style lang='scss'>
-	@use "../../styles/base/variables" as *;
-	@use "../../styles/base/functions" as *;
-	@use "../../styles/base/typography" as *;
-	@use "../../styles/base/mediaqueries" as *;
-
+<style lang="scss">
 	.blog-figure {
-		margin: to-vw(32) auto;
+		margin: 40px auto;
 
-		@include tablet-only {
-			margin: 1.5rem auto;
+		@media (max-width: 1024px) {
+			margin: 24px auto;
 		}
 
 		a {
 			display: flex;
-			line-height: 0;
-			margin: 0 auto;
 			width: 100%;
 			max-width: 1440px;
+			margin: 0 auto;
 			overflow: hidden;
+			border-radius: 10px;
+			line-height: 0;
+			background: var(--d-dot);
+			box-shadow: 0 10px 22px rgba(20, 30, 50, 0.14);
 		}
 
 		img {
 			width: 100%;
 			height: auto;
-			border-radius: 4px;
+			margin: 0;
+			border-radius: 0;
 			object-fit: cover;
 			object-position: center;
-			transition: opacity 0.2s ease;
+			transition: scale 0.9s var(--d-out);
+		}
 
-			&:hover {
-				opacity: 0.9;
-			}
+		a:hover img {
+			scale: 1.02;
 		}
 
 		figcaption {
-			@include text(small, $color: $charcoal, $lh: 1.4);
-			margin-top: 0.5rem;
+			margin-top: 10px;
+			font-family: var(--d-font-mono);
+			font-size: 12px;
+			line-height: 1.5;
 			text-align: center;
-			font-style: italic;
+			color: var(--d-muted);
 		}
 	}
 </style>

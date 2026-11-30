@@ -295,15 +295,6 @@ h5 {
 	flex-direction: column;
 }
 
-// Blog posts: the legacy typography mixins hard-code dark text colours,
-// so re-ink them in dark mode (list cards keep their paper background).
-:root.theme-dark .blog-single :is(h1, h2, h3, h4, h5, h6, p, li, span, strong, em, time, blockquote, figcaption) {
-	color: var(--d-ink);
-}
-:root.theme-dark .blog-single :is(a, a span) {
-	color: var(--d-accent);
-}
-
 .sr-only {
 	position: absolute;
 	width: 1px;

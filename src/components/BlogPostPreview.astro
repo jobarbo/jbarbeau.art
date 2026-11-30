@@ -9,45 +9,54 @@ interface Props {
 	slug: string;
 	image?: string;
 	locale?: string;
+	index?: number;
 }
 
-const {title, link, pubDate, excerpt, slug, image, locale = "en"} = Astro.props;
+const {title, link, pubDate, excerpt: rawExcerpt, slug, image, locale = "en", index = 1} = Astro.props;
+
+// Substack excerpts sometimes keep numeric entities (emoji): decode them
+const excerpt = rawExcerpt.replace(/&#(x?)([0-9a-f]+);/gi, (_, hex, n) => String.fromCodePoint(parseInt(n, hex ? 16 : 10)));
 
 const basePath = locale === "fr" ? "/fr/blog" : "/blog";
-// same name as the single's <h1>, so the title morphs between the two pages
-const vtName = `post-${slug.replace(/[^a-z0-9-]/gi, "-")}`;
-const readPost = locale === "fr" ? "Lire l'article →" : "Read full post →";
-const viewOnSubstack = locale === "fr" ? "Voir sur Substack ↗" : "View on Substack ↗";
+const readPost = locale === "fr" ? "Lire l'article" : "Read the post";
+const viewOnSubstack = locale === "fr" ? "Substack" : "Substack";
+const newTab = locale === "fr" ? "(s’ouvre dans un nouvel onglet)" : "(opens in a new tab)";
 
-// Format the date
+// same names as the single's cover / <h1> / date, so they morph between the two pages
+const vtName = `post-${slug.replace(/[^a-z0-9-]/gi, "-")}`;
+
+// Camera date stamp, like the collections on the home page: ’25 07 30
+const pad = (n: number) => String(n).padStart(2, "0");
 const date = new Date(pubDate);
-const formattedDate = date.toLocaleDateString(locale === "fr" ? "fr-CA" : "en-US", {
-	year: "numeric",
-	month: "long",
-	day: "numeric",
-});
+const stamp = `’${pad(date.getFullYear() % 100)} ${pad(date.getMonth() + 1)} ${pad(date.getDate())}`;
+const longDate = date.toLocaleDateString(locale === "fr" ? "fr-CA" : "en-US", {year: "numeric", month: "long", day: "numeric"});
 ---
 
-<article class="blog-card">
-	<a href={`${basePath}/${slug}`} class="blog-card__link">
-		{
-			image && (
-				<div class="blog-card__image-wrapper" style={`view-transition-name: cover-${vtName}; view-transition-class: cover`}>
-					<Image src={image} alt={title} class="blog-card__image" width={800} height={500} loading="lazy" />
-				</div>
-			)
-		}
-		<div class="blog-card__body">
-			<h2 class="blog-card__title" style={`view-transition-name: ${vtName}`}>{title}</h2>
-			<time class="blog-card__date" datetime={date.toISOString()} style={`view-transition-name: date-${vtName}`}>{formattedDate}</time>
-			<p class="blog-card__excerpt">{excerpt}</p>
+<li class="post-row">
+	<span class="post-row__index" aria-hidden="true">{pad(index)}</span>
+	{
+		image && (
+			<div class="post-row__cover" style={`view-transition-name: cover-${vtName}; view-transition-class: cover`}>
+				<Image src={image} alt="" width={800} height={450} class="post-row__img" loading="lazy" />
+			</div>
+		)
+	}
+	<div class="post-row__body">
+		<header class="post-row__head">
+			<h2 class="post-row__title" style={`view-transition-name: ${vtName}`}>
+				<a href={`${basePath}/${slug}`} class="post-row__link">{title}</a>
+			</h2>
+			<time class="post-row__stamp" datetime={date.toISOString()} title={longDate} style={`view-transition-name: date-${vtName}`}>{stamp}</time>
+		</header>
+		{excerpt && <p class="post-row__excerpt">{excerpt}</p>}
+		<div class="post-row__actions">
+			<span class="post-row__read" aria-hidden="true">{readPost} <span class="post-row__arrow">→</span></span>
+			<a href={link} target="_blank" rel="noopener noreferrer" class="post-row__substack">
+				{viewOnSubstack}<span class="sr-only"> {newTab}</span> <span class="post-row__arrow post-row__arrow--out" aria-hidden="true">↗</span>
+			</a>
 		</div>
-	</a>
-	<div class="blog-card__actions">
-		<a href={`${basePath}/${slug}`} class="blog-card__read-link">{readPost}</a>
-		<a href={link} target="_blank" rel="noopener noreferrer" class="blog-card__substack-link">{viewOnSubstack}</a>
 	</div>
-</article>
+</li>
 
 <style lang="scss">
 	@use "../styles/components/Blog.scss";

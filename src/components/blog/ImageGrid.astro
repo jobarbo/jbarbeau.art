@@ -12,18 +12,17 @@ const { columns = 2, gap = "1rem" } = Astro.props;
 </div>
 
 <style lang="scss">
-	@use "../../styles/base/mediaqueries" as *;
-
 	.blog-image-grid {
 		display: grid;
 		grid-template-columns: repeat(var(--columns), 1fr);
 		gap: var(--gap);
-		margin: 1.5rem 0;
+		margin: 40px auto;
 
 		:global(img) {
 			width: 100%;
 			height: auto;
-			border-radius: 4px;
+			margin: 0;
+			border-radius: 10px;
 			object-fit: cover;
 		}
 
@@ -35,7 +34,7 @@ const { columns = 2, gap = "1rem" } = Astro.props;
 			margin: 0;
 		}
 
-		@include mobile-only {
+		@media (max-width: 640px) {
 			grid-template-columns: 1fr;
 		}
 	}

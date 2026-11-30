@@ -20,12 +20,14 @@ const posts = [
 	<section class="blog" aria-label="Articles de blogue">
 		<div class="blog__header">
 			<h1 class="blog__title">{t("fr", "blog.title")}</h1>
+			<p class="blog__count">{String(posts.length).padStart(2, "0")} articles · Substack</p>
 		</div>
 		{
 			posts.length > 0 ? (
-				<div class="blog__grid">
-					{posts.map((post) => (
+				<ol class="blog__list">
+					{posts.map((post, i) => (
 						<BlogPostPreview
+							index={i + 1}
 							title={post.data.title}
 							link={post.data.substackUrl}
 							pubDate={post.data.pubDate.toISOString()}
@@ -35,7 +37,7 @@ const posts = [
 							locale="fr"
 						/>
 					))}
-				</div>
+				</ol>
 			) : (
 				<p class="blog__empty">{t("fr", "blog.loadError")}</p>
 			)

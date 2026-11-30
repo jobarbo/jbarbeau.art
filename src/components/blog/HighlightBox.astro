@@ -11,43 +11,32 @@ const { variant = "teal" } = Astro.props;
 </aside>
 
 <style lang="scss">
-	@use "../../styles/base/variables" as *;
-	@use "../../styles/base/functions" as *;
-	@use "../../styles/base/mediaqueries" as *;
-
+	// Variants keep their names (used in the MDX) but share the theme accent,
+	// each with its own strength
 	.blog-highlight {
-		padding: to-vw(24) to-vw(32);
-		margin: to-vw(32) 0;
-		border-radius: 4px;
-		border-left: 4px solid;
-
-		@include tablet-only {
-			padding: 1.25rem 1.5rem;
-			margin: 1.5rem 0;
-		}
+		--tint: var(--d-accent);
+		--amount: 8%;
+		margin: 32px 0;
+		padding: 20px 24px;
+		border-left: 2px solid var(--tint);
+		border-radius: 0 12px 12px 0;
+		background: color-mix(in srgb, var(--tint) var(--amount), transparent);
+		color: var(--d-ink);
 
 		:global(p:last-child) {
 			margin-bottom: 0;
 		}
 
-		&--teal {
-			background-color: rgba($teal, 0.06);
-			border-left-color: $teal;
-		}
-
 		&--charcoal {
-			background-color: rgba($charcoal, 0.06);
-			border-left-color: $charcoal;
+			--tint: var(--d-muted);
 		}
 
 		&--frost {
-			background-color: $frost;
-			border-left-color: $powder;
+			--amount: 4%;
 		}
 
 		&--lime {
-			background-color: rgba($lime, 0.2);
-			border-left-color: $lime;
+			--tint: var(--d-stamp);
 		}
 	}
 </style>
