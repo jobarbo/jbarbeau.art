@@ -70,14 +70,14 @@ const total = pad(images.length);
 				{
 					hasUrl && (
 						<a class='piece__link' href={work.data.url} target='_blank' rel='noopener'>
-							{t(locale, "recentWork.viewCollection")} →
+							<span>{t(locale, "recentWork.viewCollection")}</span> <span class='piece__link-arrow' aria-hidden='true'>→</span>
 						</a>
 					)
 				}
 				{
 					work.data.isRedeemable && work.data.redeemUrl && (
 						<a class='piece__link' href={work.data.redeemUrl} target='_blank' rel='noopener'>
-							{t(locale, "recentWork.redeemHere")} ↗
+							<span>{t(locale, "recentWork.redeemHere")}</span> <span class='piece__link-arrow piece__link-arrow--out' aria-hidden='true'>↗</span>
 						</a>
 					)
 				}

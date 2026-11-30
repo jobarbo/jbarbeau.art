@@ -15,14 +15,32 @@
 	color: var(--d-ink);
 	text-decoration: none;
 	transition:
-		background 0.3s var(--d-ease),
-		color 0.3s var(--d-ease),
-		border-color 0.3s var(--d-ease);
+		background 0.35s var(--d-ease),
+		color 0.35s var(--d-ease),
+		border-color 0.35s var(--d-ease),
+		box-shadow 0.45s var(--d-out),
+		translate 0.5s var(--d-spring),
+		scale 0.5s var(--d-spring);
+
+	:global(svg) {
+		transition: scale 0.5s var(--d-spring);
+	}
 
 	&:hover,
 	&:focus-visible {
 		background: var(--d-accent);
 		border-color: var(--d-accent);
 		color: var(--d-on-accent);
+		translate: 0 -3px;
+		box-shadow: 0 8px 18px color-mix(in srgb, var(--d-accent) 30%, transparent);
+
+		:global(svg) {
+			scale: 1.12;
+		}
+	}
+
+	&:active {
+		scale: 0.92;
+		transition-duration: 0.12s;
 	}
 }

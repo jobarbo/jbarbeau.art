@@ -12,6 +12,10 @@
 	--d-sidebar-w: 300px;
 	--d-gutter: clamp(20px, 4.4vw, 64px);
 	--d-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+	// Motion — a soft overshoot for things that move, a long tail for things that settle
+	--d-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+	--d-out: cubic-bezier(0.16, 1, 0.3, 1);
+	--d-spring-soft: cubic-bezier(0.3, 1.18, 0.5, 1);
 
 	// Light — papier crème, bleu glacé
 	--d-bg-base: linear-gradient(180deg, #f7f2e9 0%, #f0eee8 50%, #e8ecee 100%);
