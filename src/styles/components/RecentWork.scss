@@ -283,12 +283,15 @@
 		}
 	}
 
-	&[open] summary::after {
+	// .is-open (set from JS) rather than [open], so the + turns back as soon as
+	// the closing animation starts instead of when it ends
+	&:global(.is-open) summary::after {
 		transform: rotate(45deg);
 	}
 }
 
 .piece__description {
+	display: flow-root; // contain the last paragraph's margin so the measured height is exact
 	max-width: 68ch;
 	padding-top: 12px;
 

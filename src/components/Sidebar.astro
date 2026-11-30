@@ -2,6 +2,7 @@
 import {getSortedProjects} from "../functions/contentCollections";
 import {t, getRelativeLocaleUrl, type Locale} from "../i18n";
 import {EMAIL} from "../data/socials";
+import Icon from "./Icon.astro";
 
 interface Props {
 	locale?: Locale;
@@ -34,20 +35,22 @@ const items = projects.map((p) => ({
 	</div>
 
 	<div class='sidebar__panel' id='sidebar-panel'>
+		<a href={`${home}#live`} class='sidebar__live' data-spy>
+			<span class='sidebar__live-dot' aria-hidden='true'></span>
+			<span class='sidebar__live-text'>
+				<span class='sidebar__live-title'>{t(locale, "nav.live")}</span>
+				<span class='sidebar__live-name' data-live-name></span>
+			</span>
+			<span class='sidebar__live-arrow' aria-hidden='true'>→</span>
+		</a>
+
 		<nav class='sidebar__collections' aria-label={t(locale, "nav.collections")}>
 			<p class='sidebar__label'>{t(locale, "nav.collections")}</p>
 			<ul>
-				<li>
-					<a href={`${home}#live`} class='sidebar__item sidebar__item--live'>
-						<span class='sidebar__dot' aria-hidden='true'></span>
-						<span class='sidebar__item-title'>{t(locale, "nav.live")}</span>
-						<span class='sidebar__item-year'>00</span>
-					</a>
-				</li>
 				{
 					items.map((s) => (
 						<li>
-							<a href={`${home}#${s.slug}`} class='sidebar__item'>
+							<a href={`${home}#${s.slug}`} class='sidebar__item' data-spy>
 								<span class='sidebar__dot' aria-hidden='true' />
 								<span class='sidebar__item-title'>{s.title}</span>
 								<span class='sidebar__item-year'>{s.year}</span>
@@ -68,9 +71,9 @@ const items = projects.map((p) => ({
 					</a>
 				</li>
 				<li>
-					<a href={t(locale, "hero.ctaHref")} class='sidebar__link'>
-						<span>{t(locale, "nav.cv")}</span>
-						<span class='sidebar__link-arrow' aria-hidden='true'>→</span>
+					<a href={t(locale, "hero.ctaHref")} class='sidebar__link' target='_blank' rel='noopener'>
+						<span>{t(locale, "nav.cv")}<span class='sr-only'> {t(locale, "nav.newTab")}</span></span>
+						<span class='sidebar__link-arrow sidebar__link-arrow--out' aria-hidden='true'><Icon icon='external' size='14px' /></span>
 					</a>
 				</li>
 			</ul>
@@ -138,26 +141,32 @@ const items = projects.map((p) => ({
 		const seg = themeBtns[0]?.parentElement;
 		if (seg) seg.dataset.on = dark ? "1" : "0";
 	};
+	// The new theme is revealed as a circle growing from the clicked button
+	// (View Transitions API; browsers without it just switch).
+	const root = document.documentElement;
 	themeBtns.forEach((btn) =>
 		btn.addEventListener("click", () => {
-			document.documentElement.classList.toggle("theme-dark", btn.dataset.themeSet === "dark");
-			syncTheme();
-	// flush styles so the thumb's starting position is the synced one, then allow motion
-	sidebar?.getBoundingClientRect();
-	requestAnimationFrame(() => sidebar?.classList.add("is-ready"));
+			const dark = btn.dataset.themeSet === "dark";
+			if (dark === root.classList.contains("theme-dark")) return;
+			const apply = () => {
+				root.classList.toggle("theme-dark", dark);
+				syncTheme();
+			};
+			if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) return apply();
 
-	// Language: let the thumb slide before the page changes
-	document.querySelectorAll<HTMLAnchorElement>(".sidebar__segment a.sidebar__segment-opt").forEach((a) =>
-		a.addEventListener("click", (e) => {
-			if (e.metaKey || e.ctrlKey || e.shiftKey || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-			e.preventDefault();
-			const seg = a.parentElement;
-			seg?.querySelector(".is-on")?.classList.remove("is-on");
-			a.classList.add("is-on");
-			if (seg) seg.dataset.on = String(Array.from(seg.children).indexOf(a));
-			setTimeout(() => (location.href = a.href), 280);
-		}),
-	);
+			const r = btn.getBoundingClientRect();
+			const x = r.left + r.width / 2;
+			const y = r.top + r.height / 2;
+			const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+			root.classList.add("is-theme-switching");
+			const vt = document.startViewTransition(apply);
+			vt.ready.then(() =>
+				root.animate(
+					{clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`]},
+					{duration: 750, easing: "cubic-bezier(0.65, 0, 0.35, 1)", pseudoElement: "::view-transition-new(root)"},
+				),
+			);
+			vt.finished.finally(() => root.classList.remove("is-theme-switching"));
 		}),
 	);
 	syncTheme();
@@ -165,7 +174,7 @@ const items = projects.map((p) => ({
 	sidebar?.getBoundingClientRect();
 	requestAnimationFrame(() => sidebar?.classList.add("is-ready"));
 
-	// Language: let the thumb slide before the page changes
+	// Language: let the thumb slide before the page changes (then the page transition takes over)
 	document.querySelectorAll<HTMLAnchorElement>(".sidebar__segment a.sidebar__segment-opt").forEach((a) =>
 		a.addEventListener("click", (e) => {
 			if (e.metaKey || e.ctrlKey || e.shiftKey || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -179,7 +188,7 @@ const items = projects.map((p) => ({
 	);
 
 	// Scroll spy: the item of the section currently on screen turns orange
-	const itemLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>(".sidebar__item"));
+	const itemLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>("[data-spy]"));
 	const byId = new Map(itemLinks.map((a) => [a.hash.slice(1), a]));
 	const sections = Array.from(byId.keys())
 		.map((id) => document.getElementById(id))
@@ -191,6 +200,13 @@ const items = projects.map((p) => ({
 	let moveTimer = 0;
 	const moveCursor = (link: HTMLAnchorElement | undefined) => {
 		if (!cursor || !link) return;
+		// the live work sits outside the timeline: the cursor fades out and
+		// reappears in place (no travel) when a collection becomes current again
+		if (!link.classList.contains("sidebar__item")) {
+			cursor.classList.add("is-away");
+			return;
+		}
+		if (cursor.classList.contains("is-away")) cursor.classList.remove("is-away", "is-placed");
 		const dot = link.querySelector<HTMLElement>(".sidebar__dot");
 		if (!dot || !cursor.offsetParent) return;
 		const y = link.offsetTop + link.offsetHeight / 2;
@@ -232,6 +248,15 @@ const items = projects.map((p) => ({
 			{rootMargin: "-45% 0px -50% 0px"},
 		);
 		sections.forEach((s) => spy.observe(s));
+	}
+
+	// Mirror the name of the piece playing in the live frame
+	const liveName = document.querySelector("[data-live-name]");
+	const heroName = document.querySelector("[data-project-name]");
+	if (liveName && heroName) {
+		const copy = () => (liveName.textContent = heroName.textContent);
+		copy();
+		new MutationObserver(copy).observe(heroName, {childList: true, characterData: true, subtree: true});
 	}
 
 	// Québec wall clock

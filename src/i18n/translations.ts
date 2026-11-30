@@ -16,6 +16,7 @@ export const translations = {
 			themeDark: "night",
 			themeLight: "day",
 			language: "Language",
+			newTab: "(opens in a new tab)",
 			theme: "Theme",
 			close: "Close",
 			localTime: "Québec",
@@ -92,6 +93,7 @@ export const translations = {
 			themeDark: "nuit",
 			themeLight: "jour",
 			language: "Langue",
+			newTab: "(s’ouvre dans un nouvel onglet)",
 			theme: "Thème",
 			close: "Fermer",
 			localTime: "Québec",
@@ -167,6 +169,7 @@ export type TranslationKey =
 	| "nav.themeDark"
 	| "nav.themeLight"
 	| "nav.language"
+	| "nav.newTab"
 	| "nav.theme"
 	| "nav.close"
 	| "nav.localTime"

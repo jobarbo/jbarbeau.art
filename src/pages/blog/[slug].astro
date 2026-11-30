@@ -1,6 +1,7 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import { getCollection, render } from "astro:content";
+import { Image } from "astro:assets";
 
 export async function getStaticPaths() {
 	const posts = await getCollection("blog", ({ data }) => !data.draft);
@@ -23,14 +24,28 @@ const formattedDate = pubDate.toLocaleDateString("en-US", {
 });
 
 const ogImage = image || "/assets/og/profile.webp";
+
+// Shared with the blog card so title, date and cover morph from the listing
+const vtName = `post-${String(Astro.params.slug).replace(/[^a-z0-9-]/gi, "-")}`;
+
+// Substack posts often repeat the cover as their first figure: hide that copy
+// (matched on the image's uuid, which survives Astro's image pipeline)
+const coverKey = image?.match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/)?.[0];
 ---
 
 <Layout title={`${title} | Blog | J Barbeau`} description={excerpt ?? ""} image={ogImage} type="article">
 	<section class="blog-single" aria-label="Blog post">
 		<article class="blog-single__article">
-			<h1 class="blog-single__title">{title}</h1>
+			{
+				image && (
+					<div class="blog-single__cover" style={`view-transition-name: cover-${vtName}; view-transition-class: cover`}>
+						<Image src={image} alt="" width={1600} height={900} class="blog-single__cover-img" loading="eager" fetchpriority="high" />
+					</div>
+				)
+			}
+			<h1 class="blog-single__title" style={`view-transition-name: ${vtName}`}>{title}</h1>
 			<div class="blog-single__meta">
-				<time class="blog-single__date" datetime={pubDate.toISOString()}>{formattedDate}</time>
+				<time class="blog-single__date" datetime={pubDate.toISOString()} style={`view-transition-name: date-${vtName}`}>{formattedDate}</time>
 				<a href={substackUrl} target="_blank" rel="noopener noreferrer" class="blog-single__substack-link">View on Substack ↗</a>
 			</div>
 			<div class="blog-single__content">
@@ -43,6 +58,8 @@ const ogImage = image || "/assets/og/profile.webp";
 		</div>
 	</section>
 </Layout>
+
+{coverKey && <style set:html={`.blog-single__content figure:first-of-type:has(img[src*="${coverKey}"]) { display: none; }`} />}
 
 <style lang="scss">
 	@use "../../styles/components/BlogSingle.scss";

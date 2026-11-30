@@ -163,7 +163,11 @@
 
 	.hero__cv:hover &,
 	.hero__cv:focus-visible & {
-		translate: 5px 0;
+		translate: 3px -3px;
+	}
+
+	:global(svg) {
+		display: block;
 	}
 }
 

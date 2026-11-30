@@ -14,6 +14,8 @@ interface Props {
 const {title, link, pubDate, excerpt, slug, image, locale = "en"} = Astro.props;
 
 const basePath = locale === "fr" ? "/fr/blog" : "/blog";
+// same name as the single's <h1>, so the title morphs between the two pages
+const vtName = `post-${slug.replace(/[^a-z0-9-]/gi, "-")}`;
 const readPost = locale === "fr" ? "Lire l'article →" : "Read full post →";
 const viewOnSubstack = locale === "fr" ? "Voir sur Substack ↗" : "View on Substack ↗";
 
@@ -30,14 +32,14 @@ const formattedDate = date.toLocaleDateString(locale === "fr" ? "fr-CA" : "en-US
 	<a href={`${basePath}/${slug}`} class="blog-card__link">
 		{
 			image && (
-				<div class="blog-card__image-wrapper">
+				<div class="blog-card__image-wrapper" style={`view-transition-name: cover-${vtName}; view-transition-class: cover`}>
 					<Image src={image} alt={title} class="blog-card__image" width={800} height={500} loading="lazy" />
 				</div>
 			)
 		}
 		<div class="blog-card__body">
-			<h2 class="blog-card__title">{title}</h2>
-			<time class="blog-card__date" datetime={date.toISOString()}>{formattedDate}</time>
+			<h2 class="blog-card__title" style={`view-transition-name: ${vtName}`}>{title}</h2>
+			<time class="blog-card__date" datetime={date.toISOString()} style={`view-transition-name: date-${vtName}`}>{formattedDate}</time>
 			<p class="blog-card__excerpt">{excerpt}</p>
 		</div>
 	</a>

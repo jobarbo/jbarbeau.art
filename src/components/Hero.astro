@@ -35,7 +35,10 @@ const {locale = "en"} = Astro.props;
 				<p class='hero__location'>{t(locale, "hero.subtitle")}</p>
 				<p class='hero__tagline'>{t(locale, "hero.tagline")}</p>
 				<Socials label={t(locale, "hero.socialsLabel")} class='hero__socials' />
-				<a class='hero__cv' href={t(locale, "hero.ctaHref")}><span>{t(locale, "hero.cvLink")}</span> <span class='hero__arrow' aria-hidden='true'>→</span></a>
+				<a class='hero__cv' href={t(locale, "hero.ctaHref")} target='_blank' rel='noopener'
+					><span>{t(locale, "hero.cvLink")}<span class='sr-only'> {t(locale, "nav.newTab")}</span></span>
+					<span class='hero__arrow' aria-hidden='true'><Icon icon='external' size='14px' /></span></a
+				>
 			</div>
 
 			<div class='hero__cartel'>

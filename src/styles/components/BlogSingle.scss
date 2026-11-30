@@ -23,6 +23,26 @@
 		margin: 0 auto;
 	}
 
+	// Cover — same 16:9 crop as the blog card, so the view transition morphs
+	// one into the other without the image jumping
+	&__cover {
+		aspect-ratio: 16 / 9;
+		margin-bottom: to-vw(40);
+		overflow: hidden;
+		border-radius: 4px; // same as the blog card
+
+		@include tablet-only {
+			margin-bottom: 1.5rem;
+		}
+	}
+
+	&__cover-img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
 	&__title {
 		@include title(1, $fs: 50, $lh: 1.2, $mb: 0.3em);
 	}

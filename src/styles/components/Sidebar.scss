@@ -53,6 +53,103 @@
 	color: var(--d-muted);
 }
 
+// --- Live work — on its own, above the timeline -------------------------
+
+.sidebar__live {
+	display: grid;
+	grid-template-columns: 20px minmax(0, 1fr) auto;
+	gap: 12px;
+	align-items: center;
+	padding: 12px 14px 12px 10px;
+	border: 1px solid var(--d-line);
+	border-radius: 14px;
+	background: color-mix(in srgb, var(--d-accent) 6%, transparent);
+	color: var(--d-ink);
+	text-decoration: none;
+	transition:
+		border-color 0.35s var(--d-ease),
+		background 0.35s var(--d-ease),
+		translate 0.5s var(--d-spring),
+		scale 0.4s var(--d-spring);
+
+	&:hover,
+	&:focus-visible {
+		border-color: var(--d-accent);
+		background: color-mix(in srgb, var(--d-accent) 12%, transparent);
+		translate: 0 -2px;
+
+		.sidebar__live-arrow {
+			color: var(--d-accent);
+			translate: 5px 0;
+		}
+	}
+
+	&:active {
+		scale: 0.98;
+		transition-duration: 0.12s;
+	}
+
+	// scroll spy: the live frame is on screen
+	&.is-active {
+		border-color: color-mix(in srgb, var(--d-stamp) 55%, var(--d-line));
+
+		.sidebar__live-title {
+			color: var(--d-stamp);
+		}
+
+		.sidebar__live-dot {
+			background: var(--d-stamp);
+			--pulse: var(--d-stamp);
+		}
+	}
+}
+
+.sidebar__live-dot {
+	justify-self: center;
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	background: var(--d-accent);
+	animation: live-pulse 2.4s ease-in-out infinite;
+	transition: background 0.35s var(--d-ease);
+}
+
+.sidebar__live-text {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+}
+
+.sidebar__live-title {
+	font-size: 15px;
+	transition: color 0.35s var(--d-ease);
+}
+
+.sidebar__live-name {
+	overflow: hidden;
+	font-family: var(--d-font-mono);
+	font-size: 11px;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	color: var(--d-muted);
+
+	&:empty {
+		display: none;
+	}
+}
+
+.sidebar__live-arrow {
+	font-family: var(--d-font-mono);
+	font-size: 14px;
+	color: var(--d-muted);
+	transition:
+		translate 0.5s var(--d-spring),
+		color 0.35s var(--d-ease);
+}
+
 // --- Collections --------------------------------------------------------
 
 .sidebar__collections {
@@ -164,19 +261,13 @@ li:last-child .sidebar__dot::before {
 	}
 }
 
-// Item 00 — back to the live frame: filled, softly pulsing dot
-.sidebar__item--live .sidebar__dot::after {
-	background: var(--d-accent);
-	animation: live-pulse 2.4s ease-in-out infinite;
-}
-
 @keyframes live-pulse {
 	0%,
 	100% {
-		box-shadow: 0 0 0 0 color-mix(in srgb, var(--d-accent) 45%, transparent);
+		box-shadow: 0 0 0 0 color-mix(in srgb, var(--pulse, var(--d-accent)) 45%, transparent);
 	}
 	50% {
-		box-shadow: 0 0 0 6px color-mix(in srgb, var(--d-accent) 0%, transparent);
+		box-shadow: 0 0 0 6px color-mix(in srgb, var(--pulse, var(--d-accent)) 0%, transparent);
 	}
 }
 
@@ -211,6 +302,11 @@ li:last-child .sidebar__dot::before {
 
 	&:global(.is-moving) {
 		scale: 0.7 1.6;
+	}
+
+	&.is-away {
+		opacity: 0;
+		scale: 0.4;
 	}
 }
 
@@ -290,6 +386,16 @@ li:last-child .sidebar__dot::before {
 	.sidebar__link:focus-visible & {
 		color: var(--d-accent);
 		translate: 6px 0;
+	}
+
+	// external: leaves diagonally, like it is heading out of the page
+	.sidebar__link:hover &--out,
+	.sidebar__link:focus-visible &--out {
+		translate: 3px -3px;
+	}
+
+	:global(svg) {
+		display: block;
 	}
 }
 
