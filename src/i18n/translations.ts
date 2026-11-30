@@ -13,8 +13,10 @@ export const translations = {
 			cv: "Artist CV",
 			collections: "Collections",
 			live: "Live work",
-			themeDark: "night mode",
-			themeLight: "day mode",
+			themeDark: "night",
+			themeLight: "day",
+			language: "Language",
+			theme: "Theme",
 			close: "Close",
 			localTime: "Québec",
 		},
@@ -87,8 +89,10 @@ export const translations = {
 			cv: "CV artiste",
 			collections: "Collections",
 			live: "Œuvre en direct",
-			themeDark: "mode nuit",
-			themeLight: "mode jour",
+			themeDark: "nuit",
+			themeLight: "jour",
+			language: "Langue",
+			theme: "Thème",
 			close: "Fermer",
 			localTime: "Québec",
 		},
@@ -162,6 +166,8 @@ export type TranslationKey =
 	| "nav.live"
 	| "nav.themeDark"
 	| "nav.themeLight"
+	| "nav.language"
+	| "nav.theme"
 	| "nav.close"
 	| "nav.localTime"
 	| "footer.designed"

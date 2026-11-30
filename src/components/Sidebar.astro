@@ -59,15 +59,48 @@ const items = projects.map((p) => ({
 		</nav>
 
 		<nav class='sidebar__nav' aria-label='Site'>
-			<a href={locale === "en" ? "/blog" : "/fr/blog"}>{t(locale, "nav.blog")}</a>
-			<a href={t(locale, "hero.ctaHref")}>{t(locale, "nav.cv")}</a>
-			<div class='sidebar__toggles'>
-				<a href={switchUrl} class='sidebar__chip' hreflang={otherLocale} aria-label={t(locale, "nav.langSwitch")}>{otherLocale.toUpperCase()}</a>
-				<button type='button' class='sidebar__chip' data-theme-toggle>
-					<span class='sidebar__theme-label sidebar__theme-label--to-dark'>{t(locale, "nav.themeDark")}</span>
-					<span class='sidebar__theme-label sidebar__theme-label--to-light'>{t(locale, "nav.themeLight")}</span>
-				</button>
-			</div>
+			<ul class='sidebar__links'>
+				<li>
+					<a href={locale === "en" ? "/blog" : "/fr/blog"} class='sidebar__link'>
+						<span>{t(locale, "nav.blog")}</span>
+						<span class='sidebar__link-arrow' aria-hidden='true'>→</span>
+					</a>
+				</li>
+				<li>
+					<a href={t(locale, "hero.ctaHref")} class='sidebar__link'>
+						<span>{t(locale, "nav.cv")}</span>
+						<span class='sidebar__link-arrow' aria-hidden='true'>→</span>
+					</a>
+				</li>
+			</ul>
+
+			<dl class='sidebar__settings'>
+				<div class='sidebar__setting'>
+					<dt>{t(locale, "nav.language")}</dt>
+					<dd class='sidebar__segment'>
+						{
+							(["fr", "en"] as const).map((l) =>
+								l === locale ? (
+									<span class='sidebar__segment-opt is-on' aria-current='true'>
+										{l.toUpperCase()}
+									</span>
+								) : (
+									<a href={switchUrl} class='sidebar__segment-opt' hreflang={l} lang={l} aria-label={t(locale, "nav.langSwitch")}>
+										{l.toUpperCase()}
+									</a>
+								),
+							)
+						}
+					</dd>
+				</div>
+				<div class='sidebar__setting'>
+					<dt>{t(locale, "nav.theme")}</dt>
+					<dd class='sidebar__segment'>
+						<button type='button' class='sidebar__segment-opt' data-theme-set='light' aria-pressed='false'>{t(locale, "nav.themeLight")}</button>
+						<button type='button' class='sidebar__segment-opt' data-theme-set='dark' aria-pressed='false'>{t(locale, "nav.themeDark")}</button>
+					</dd>
+				</div>
+			</dl>
 		</nav>
 
 		<div class='sidebar__foot'>
@@ -93,9 +126,22 @@ const items = projects.map((p) => ({
 	);
 
 	// Day / night — MainHead persists the class to localStorage
-	document.querySelector("[data-theme-toggle]")?.addEventListener("click", () => {
-		document.documentElement.classList.toggle("theme-dark");
-	});
+	const themeBtns = document.querySelectorAll<HTMLButtonElement>("[data-theme-set]");
+	const syncTheme = () => {
+		const dark = document.documentElement.classList.contains("theme-dark");
+		themeBtns.forEach((btn) => {
+			const on = (btn.dataset.themeSet === "dark") === dark;
+			btn.classList.toggle("is-on", on);
+			btn.setAttribute("aria-pressed", String(on));
+		});
+	};
+	themeBtns.forEach((btn) =>
+		btn.addEventListener("click", () => {
+			document.documentElement.classList.toggle("theme-dark", btn.dataset.themeSet === "dark");
+			syncTheme();
+		}),
+	);
+	syncTheme();
 
 	// Scroll spy: the item of the section currently on screen turns orange
 	const itemLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>(".sidebar__item"));
