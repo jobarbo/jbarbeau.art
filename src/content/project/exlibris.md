@@ -50,8 +50,8 @@ descriptionFr: >-
   où l’œuvre est devenue un témoignage durable de l’évolution de l’art — une ode
   à la tradition, au savoir, à l’innovation et aux horizons sans limite de
   l’art à l’ère numérique.
-excerpt: "Generative bookmarks, born a few days before the Art Blocks Marfa Weekend."
-excerptFr: "Des signets génératifs, nés quelques jours avant le Marfa Weekend d'Art Blocks."
+excerpt: "The idea of EX-LIBRIS emerged only days before my pilgrimage to the Artblocks Marfa Weekend in September."
+excerptFr: "L’idée d’EX-LIBRIS est née quelques jours avant mon pèlerinage au Artblocks Marfa Weekend en septembre."
 url: https://www.raster.art/artwork/ex-libris-by-jonathan-barbeau
 image: /assets/exlibris/4.webp
 images:

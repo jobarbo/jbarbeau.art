@@ -1,10 +1,10 @@
-.stops {
+.works {
 	margin: 0;
 	max-width: none;
 	padding: 24px var(--d-gutter) 120px;
 }
 
-.stops__title {
+.works__title {
 	margin: 0 0 64px;
 	font-family: var(--d-font-display);
 	font-size: 13px;
@@ -15,7 +15,7 @@
 	color: var(--d-accent);
 }
 
-.stops__list {
+.works__list {
 	display: flex;
 	flex-direction: column;
 	gap: 96px;

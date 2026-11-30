@@ -35,8 +35,8 @@ descriptionFr: >-
 
 
   Exhibit-A marque un tournant — le moment où l’art génératif a quitté l’écran pour entrer dans une salle, dans une conversation avec des inconnus. Les certificats de la collection sont hébergés sur Highlight.xyz, comme un pont entre le physique et le numérique.
-excerpt: "Five algorithms, two works each, one shared foundation: Perlin noise."
-excerptFr: "Cinq algorithmes, deux œuvres chacun, une même fondation : le bruit de Perlin."
+excerpt: "The collection is built around a simple but revealing idea: five distinct algorithms, each producing two artworks as a pair."
+excerptFr: "La collection repose sur une idée simple mais révélatrice : cinq algorithmes distincts, chacun produisant deux œuvres en paire."
 url: https://www.raster.art/artwork/jb-genart-series-by-jonathan-barbeau
 redeemUrl: /
 image: /assets/exhibita/10_thumb.webp

@@ -11,9 +11,9 @@ const {projects, locale = "en"} = Astro.props;
 const count = String(projects.length).padStart(2, "0");
 ---
 
-<section class='stops' aria-labelledby='stops-title'>
-	<h2 id='stops-title' class='stops__title'>{t(locale, "recentWork.sectionTitle")} — {count} {t(locale, "recentWork.stops")}</h2>
-	<ol class='stops__list'>
+<section class='works' aria-labelledby='works-title'>
+	<h2 id='works-title' class='works__title'>{t(locale, "recentWork.sectionTitle")} — {count}</h2>
+	<ol class='works__list'>
 		{projects.map((work, i) => <RecentWork work={work} locale={locale} index={i + 1} />)}
 	</ol>
 </section>

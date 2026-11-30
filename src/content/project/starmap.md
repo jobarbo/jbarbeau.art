@@ -64,8 +64,8 @@ descriptionFr: >-
 
 
   Réalisé en Javascript sur <canvas>
-excerpt: "An homage to the mysticism of the cosmos and the fear that comes with exploring the unknown."
-excerptFr: "Un hommage au mysticisme du cosmos et à la crainte qui accompagne l'exploration de l'inconnu."
+excerpt: "STARMAP serves as an homage to the captivating mysticism of the cosmos and the insidious fear that accompanies the exploration of the unknown."
+excerptFr: "STARMAP rend hommage au mysticisme du cosmos et à la crainte qui accompagne l’exploration de l’inconnu."
 url: https://www.raster.art/artwork/starmap-by-jonathan-barbeau
 isRedeemable: false
 redeemUrl: /

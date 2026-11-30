@@ -17,7 +17,7 @@ const pathWithoutLocale = locale === "fr" ? currentPath.replace(/^\/fr/, "") || 
 const pathForUrl = pathWithoutLocale.replace(/^\//, "") || "";
 const switchUrl = pathForUrl === "" ? (otherLocale === "fr" ? "/fr" : "/") : getRelativeLocaleUrl(otherLocale, pathForUrl);
 
-const stations = projects.map((p) => ({
+const items = projects.map((p) => ({
 	slug: p.id,
 	title: p.data.title,
 	year: new Date(p.data.publishDate).getFullYear(),
@@ -34,23 +34,23 @@ const stations = projects.map((p) => ({
 	</div>
 
 	<div class='sidebar__panel' id='sidebar-panel'>
-		<nav class='sidebar__line' aria-label={t(locale, "nav.line")}>
-			<p class='sidebar__label'>{t(locale, "nav.line")}</p>
+		<nav class='sidebar__collections' aria-label={t(locale, "nav.collections")}>
+			<p class='sidebar__label'>{t(locale, "nav.collections")}</p>
 			<ul>
 				<li>
-					<a href={`${home}#live`} class='sidebar__station sidebar__station--live'>
-						<span class='sidebar__stop' aria-hidden='true'></span>
-						<span class='sidebar__station-title'>{t(locale, "nav.live")}</span>
-						<span class='sidebar__station-year'>00</span>
+					<a href={`${home}#live`} class='sidebar__item sidebar__item--live'>
+						<span class='sidebar__dot' aria-hidden='true'></span>
+						<span class='sidebar__item-title'>{t(locale, "nav.live")}</span>
+						<span class='sidebar__item-year'>00</span>
 					</a>
 				</li>
 				{
-					stations.map((s) => (
+					items.map((s) => (
 						<li>
-							<a href={`${home}#${s.slug}`} class='sidebar__station'>
-								<span class='sidebar__stop' aria-hidden='true' />
-								<span class='sidebar__station-title'>{s.title}</span>
-								<span class='sidebar__station-year'>{s.year}</span>
+							<a href={`${home}#${s.slug}`} class='sidebar__item'>
+								<span class='sidebar__dot' aria-hidden='true' />
+								<span class='sidebar__item-title'>{s.title}</span>
+								<span class='sidebar__item-year'>{s.year}</span>
 							</a>
 						</li>
 					))
@@ -97,16 +97,16 @@ const stations = projects.map((p) => ({
 		document.documentElement.classList.toggle("theme-dark");
 	});
 
-	// Scroll spy: the station of the section currently on screen turns orange
-	const stationLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>(".sidebar__station"));
-	const byId = new Map(stationLinks.map((a) => [a.hash.slice(1), a]));
+	// Scroll spy: the item of the section currently on screen turns orange
+	const itemLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>(".sidebar__item"));
+	const byId = new Map(itemLinks.map((a) => [a.hash.slice(1), a]));
 	const sections = Array.from(byId.keys())
 		.map((id) => document.getElementById(id))
 		.filter((el): el is HTMLElement => el !== null);
 
 	if (sections.length) {
 		const setActive = (id: string) =>
-			stationLinks.forEach((a) => {
+			itemLinks.forEach((a) => {
 				const on = a.hash === `#${id}`;
 				a.classList.toggle("is-active", on);
 				if (on) a.setAttribute("aria-current", "location");

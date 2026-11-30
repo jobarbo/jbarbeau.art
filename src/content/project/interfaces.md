@@ -38,8 +38,8 @@ descriptionFr: >-
   danse (chaque fader = un quart de la séquence). Je pouvais ainsi influencer
   l’image tout en laissant les particules évoluer librement en déplaçant le
   danseur sur la timeline.
-excerpt: "Motion-captured dance, translated into coordinates, then into lines."
-excerptFr: "La danse captée en motion capture, traduite en coordonnées puis en traits."
+excerpt: "TRACES is a multi-artist collaboration. It is part of the Interfaces project which bridges the world of dance and algorithmic art."
+excerptFr: "TRACES est une collaboration multi-artistes. Le projet Interfaces relie la danse et l’art algorithmique."
 url: https://www.raster.art/artwork/traces-from-the-interfaces-exhibit-by-jonathan-barbeau
 isRedeemable: false
 redeemUrl: /

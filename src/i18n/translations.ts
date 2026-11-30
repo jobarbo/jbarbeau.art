@@ -11,7 +11,7 @@ export const translations = {
 			langSwitch: "Français",
 			blog: "Blog",
 			cv: "Artist CV",
-			line: "Line 01 · Collections",
+			collections: "Collections",
 			live: "Live work",
 			themeDark: "night mode",
 			themeLight: "day mode",
@@ -31,7 +31,7 @@ export const translations = {
 			newVariations: "Mutate",
 			fullscreen: "Fullscreen",
 			copyHash: "Copy full hash",
-			tagline: "I paint with code, between memory and chance.",
+			tagline: "When something disappears, what happens to its influence?",
 			live: "Live",
 			elapsed: "elapsed",
 			cvLink: "View my artist CV",
@@ -53,9 +53,8 @@ export const translations = {
 			writtenBy: "By Jonathan Barbeau",
 		},
 		recentWork: {
-			sectionTitle: "Featured collections",
-			stops: "stops",
-			viewCollection: "Get off here · view the collection",
+			sectionTitle: "Recent Work",
+			viewCollection: "View Project",
 			readMore: "Read the statement",
 			notes: "Notes",
 			variationsOf: "Variations of {title}",
@@ -86,7 +85,7 @@ export const translations = {
 			langSwitch: "English",
 			blog: "Blogue",
 			cv: "CV artiste",
-			line: "Ligne 01 · Collections",
+			collections: "Collections",
 			live: "Œuvre en direct",
 			themeDark: "mode nuit",
 			themeLight: "mode jour",
@@ -106,7 +105,7 @@ export const translations = {
 			newVariations: "Muter",
 			fullscreen: "Plein écran",
 			copyHash: "Copier le hash",
-			tagline: "Je peins avec du code, entre mémoire et hasard.",
+			tagline: "Quand quelque chose disparaît, qu’advient-il de son influence ?",
 			live: "En direct",
 			elapsed: "écoulées",
 			cvLink: "Voir mon CV artiste",
@@ -127,9 +126,8 @@ export const translations = {
 			writtenBy: "Par Jonathan Barbeau",
 		},
 		recentWork: {
-			sectionTitle: "Collections en vedette",
-			stops: "arrêts",
-			viewCollection: "Descendre ici · voir la collection",
+			sectionTitle: "Oeuvres récentes",
+			viewCollection: "Voir le projet",
 			readMore: "Lire le texte",
 			notes: "Notes",
 			variationsOf: "Variations de {title}",
@@ -160,7 +158,7 @@ export type TranslationKey =
 	| "nav.menu"
 	| "nav.langSwitch"
 	| "nav.cv"
-	| "nav.line"
+	| "nav.collections"
 	| "nav.live"
 	| "nav.themeDark"
 	| "nav.themeLight"
@@ -192,7 +190,6 @@ export type TranslationKey =
 	| "blog.backToBlog"
 	| "blog.writtenBy"
 	| "recentWork.sectionTitle"
-	| "recentWork.stops"
 	| "recentWork.viewCollection"
 	| "recentWork.readMore"
 	| "recentWork.notes"

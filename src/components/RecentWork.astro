@@ -34,49 +34,49 @@ let descriptionHtml = await marked(description);
 descriptionHtml = descriptionHtml
 	.replace(/<canvas>/gi, "&lt;canvas&gt;")
 	.replace(/<\/canvas>/gi, "&lt;/canvas&gt;")
-	.replace(/<p>\s*\|\|==NOTES==\|\|\s*<\/p>/g, `<h4 class="stop__notes">${t(locale, "recentWork.notes")}</h4>`);
+	.replace(/<p>\s*\|\|==NOTES==\|\|\s*<\/p>/g, `<h4 class="piece__notes">${t(locale, "recentWork.notes")}</h4>`);
 
 const images = work.data.images ?? [];
 const total = pad(images.length);
 ---
 
-<li class='stop' id={work.id} data-stop>
-	<span class='stop__index' aria-hidden='true'>{pad(index)}</span>
-	<article class='stop__body'>
-		<header class='stop__head'>
-			<h3 class='stop__title'>{work.data.title}</h3>
-			<time class='stop__stamp' datetime={date.toISOString().slice(0, 10)}>{stamp}</time>
+<li class='piece' id={work.id} data-piece>
+	<span class='piece__index' aria-hidden='true'>{pad(index)}</span>
+	<article class='piece__body'>
+		<header class='piece__head'>
+			<h3 class='piece__title'>{work.data.title}</h3>
+			<time class='piece__stamp' datetime={date.toISOString().slice(0, 10)}>{stamp}</time>
 		</header>
 
-		<div class='stop__meta'>
-			{excerpt && <p class='stop__excerpt'>{excerpt}</p>}
-			{venue && <p class='stop__venue'>{venue}</p>}
+		<div class='piece__meta'>
+			{excerpt && <p class='piece__excerpt'>{excerpt}</p>}
+			{venue && <p class='piece__venue'>{venue}</p>}
 		</div>
 
 		{
 			images.length > 0 && (
-				<div class='stop__slider'>
-					<div class='stop__track' data-track tabindex='0' role='region' aria-label={t(locale, "recentWork.variationsOf", {title: work.data.title})}>
+				<div class='piece__slider'>
+					<div class='piece__track' data-track tabindex='0' role='region' aria-label={t(locale, "recentWork.variationsOf", {title: work.data.title})}>
 						{images.map((src, i) => (
-							<img class='stop__img' src={src} alt={`${work.data.title} — ${i + 1} / ${images.length}`} loading='lazy' decoding='async' />
+							<img class='piece__img' src={src} alt={`${work.data.title} — ${i + 1} / ${images.length}`} loading='lazy' decoding='async' />
 						))}
 					</div>
 				</div>
 			)
 		}
 
-		<div class='stop__controls'>
-			<div class='stop__links'>
+		<div class='piece__controls'>
+			<div class='piece__links'>
 				{
 					hasUrl && (
-						<a class='stop__link' href={work.data.url} target='_blank' rel='noopener'>
+						<a class='piece__link' href={work.data.url} target='_blank' rel='noopener'>
 							{t(locale, "recentWork.viewCollection")} →
 						</a>
 					)
 				}
 				{
 					work.data.isRedeemable && work.data.redeemUrl && (
-						<a class='stop__link' href={work.data.redeemUrl} target='_blank' rel='noopener'>
+						<a class='piece__link' href={work.data.redeemUrl} target='_blank' rel='noopener'>
 							{t(locale, "recentWork.redeemHere")} ↗
 						</a>
 					)
@@ -84,14 +84,14 @@ const total = pad(images.length);
 			</div>
 			{
 				images.length > 1 && (
-					<div class='stop__nav'>
-						<span class='stop__counter'>
+					<div class='piece__nav'>
+						<span class='piece__counter'>
 							<span data-current>01</span> / {total}
 						</span>
-						<button type='button' class='stop__arrow' data-prev aria-label={t(locale, "recentWork.previous")}>
+						<button type='button' class='piece__arrow' data-prev aria-label={t(locale, "recentWork.previous")}>
 							←
 						</button>
-						<button type='button' class='stop__arrow stop__arrow--next' data-next aria-label={t(locale, "recentWork.next")}>
+						<button type='button' class='piece__arrow piece__arrow--next' data-next aria-label={t(locale, "recentWork.next")}>
 							→
 						</button>
 					</div>
@@ -99,19 +99,19 @@ const total = pad(images.length);
 			}
 		</div>
 
-		<details class='stop__details'>
+		<details class='piece__details'>
 			<summary>{t(locale, "recentWork.readMore")}</summary>
-			<div class='stop__description' set:html={descriptionHtml} />
+			<div class='piece__description' set:html={descriptionHtml} />
 		</details>
 	</article>
 </li>
 
 <script>
-	document.querySelectorAll<HTMLElement>("[data-stop]").forEach((stop) => {
-		const track = stop.querySelector<HTMLElement>("[data-track]");
+	document.querySelectorAll<HTMLElement>("[data-piece]").forEach((piece) => {
+		const track = piece.querySelector<HTMLElement>("[data-track]");
 		if (!track) return;
 		const imgs = Array.from(track.querySelectorAll<HTMLElement>("img"));
-		const current = stop.querySelector("[data-current]");
+		const current = piece.querySelector("[data-current]");
 
 		// index of the image whose left edge is closest to the track's left edge
 		const currentIndex = () => {
@@ -133,8 +133,8 @@ const total = pad(images.length);
 			if (target) track.scrollTo({left: target.offsetLeft - track.offsetLeft, behavior: "smooth"});
 		};
 
-		stop.querySelector("[data-prev]")?.addEventListener("click", () => goTo(currentIndex() - 1));
-		stop.querySelector("[data-next]")?.addEventListener("click", () => goTo(currentIndex() + 1));
+		piece.querySelector("[data-prev]")?.addEventListener("click", () => goTo(currentIndex() - 1));
+		piece.querySelector("[data-next]")?.addEventListener("click", () => goTo(currentIndex() + 1));
 
 		let raf = 0;
 		track.addEventListener("scroll", () => {

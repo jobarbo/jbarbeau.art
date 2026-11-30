@@ -1,5 +1,5 @@
 // ==========================================================================
-//  SIDEBAR — Zumbrunn-style fixed column, collections drawn as a metro line
+//  SIDEBAR — Zumbrunn-style fixed column, collections drawn as a dotted line
 // ==========================================================================
 
 .sidebar {
@@ -53,9 +53,9 @@
 	color: var(--d-muted);
 }
 
-// --- Metro line ---------------------------------------------------------
+// --- Collections --------------------------------------------------------
 
-.sidebar__station {
+.sidebar__item {
 	display: grid;
 	grid-template-columns: 20px minmax(0, 1fr) auto;
 	gap: 12px;
@@ -65,17 +65,17 @@
 	text-decoration: none;
 	font-size: 15px;
 
-	&:hover .sidebar__station-title,
-	&:focus-visible .sidebar__station-title {
+	&:hover .sidebar__item-title,
+	&:focus-visible .sidebar__item-title {
 		color: var(--d-accent);
 	}
 
-	&:hover .sidebar__stop::after {
+	&:hover .sidebar__dot::after {
 		background: var(--d-accent);
 	}
 }
 
-.sidebar__stop {
+.sidebar__dot {
 	position: relative;
 	align-self: stretch;
 	display: block;
@@ -91,7 +91,7 @@
 		background: var(--d-track);
 	}
 
-	// the station
+	// the dot
 	&::after {
 		content: "";
 		position: absolute;
@@ -108,32 +108,32 @@
 	}
 }
 
-li:first-child .sidebar__stop::before {
+li:first-child .sidebar__dot::before {
 	top: 50%;
 }
-li:last-child .sidebar__stop::before {
+li:last-child .sidebar__dot::before {
 	bottom: 50%;
 }
 
-.sidebar__station-title {
+.sidebar__item-title {
 	transition: color 0.3s var(--d-ease);
 }
 
 // Current section (scroll spy) — orange like the camera date stamp
-.sidebar__station.is-active {
-	.sidebar__station-title,
-	.sidebar__station-year {
+.sidebar__item.is-active {
+	.sidebar__item-title,
+	.sidebar__item-year {
 		color: var(--d-stamp);
 	}
 
-	.sidebar__stop::after {
+	.sidebar__dot::after {
 		border-color: var(--d-stamp);
 		background: var(--d-stamp);
 	}
 }
 
-// Station 00 — back to the live frame: filled, softly pulsing dot
-.sidebar__station--live .sidebar__stop::after {
+// Item 00 — back to the live frame: filled, softly pulsing dot
+.sidebar__item--live .sidebar__dot::after {
 	background: var(--d-accent);
 	animation: live-pulse 2.4s ease-in-out infinite;
 }
@@ -148,7 +148,7 @@ li:last-child .sidebar__stop::before {
 	}
 }
 
-.sidebar__station-year {
+.sidebar__item-year {
 	font-family: var(--d-font-mono);
 	font-size: 11px;
 	color: var(--d-muted);

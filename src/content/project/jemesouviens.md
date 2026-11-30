@@ -84,8 +84,8 @@ descriptionFr: >-
 
 
   Réalisé en Javascript sur <canvas>
-excerpt: "A collection about memory, impermanence and the passage of time."
-excerptFr: "Une collection sur la mémoire, l'impermanence et le passage du temps."
+excerpt: "'Je me souviens' is a hauntingly evocative exploration of memory, impermanence, and the passage of time."
+excerptFr: "« Je me souviens » explore la mémoire, l’impermanence et le passage du temps."
 url: https://highlight.xyz/mint/base:0x33C61d7B1Fce1b6cec8e0dA96d4f1e2393A783d4
 isRedeemable: false
 redeemUrl: /
