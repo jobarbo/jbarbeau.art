@@ -24,16 +24,16 @@ const linkHref = fullSrc || src;
 
 <style lang="scss">
 	.blog-figure {
-		margin: 40px auto;
+		margin: calc(40 * var(--px)) auto;
 
 		@media (max-width: 1024px) {
-			margin: 24px auto;
+			margin: calc(24 * var(--px)) auto;
 		}
 
 		a {
 			display: flex;
 			width: 100%;
-			max-width: 1440px;
+			max-width: calc(1440 * var(--px));
 			margin: 0 auto;
 			overflow: hidden;
 			border-radius: 10px;
@@ -57,9 +57,9 @@ const linkHref = fullSrc || src;
 		}
 
 		figcaption {
-			margin-top: 10px;
+			margin-top: calc(10 * var(--px));
 			font-family: var(--d-font-mono);
-			font-size: 12px;
+			font-size: calc(12 * var(--px));
 			line-height: 1.5;
 			text-align: center;
 			color: var(--d-muted);

@@ -16,7 +16,7 @@ const { columns = 2, gap = "1rem" } = Astro.props;
 		display: grid;
 		grid-template-columns: repeat(var(--columns), 1fr);
 		gap: var(--gap);
-		margin: 40px auto;
+		margin: calc(40 * var(--px)) auto;
 
 		:global(img) {
 			width: 100%;

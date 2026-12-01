@@ -1,13 +1,13 @@
 .works {
 	margin: 0;
 	max-width: none;
-	padding: 24px var(--d-gutter) 120px;
+	padding: calc(24 * var(--px)) var(--d-gutter) calc(120 * var(--px));
 }
 
 .works__title {
-	margin: 0 0 64px;
+	margin: 0 0 calc(64 * var(--px));
 	font-family: var(--d-font-display);
-	font-size: 13px;
+	font-size: calc(13 * var(--px));
 	font-weight: 400;
 	letter-spacing: 0.24em;
 	line-height: 1.6;
@@ -18,12 +18,12 @@
 .works__list {
 	display: flex;
 	flex-direction: column;
-	gap: 96px;
+	gap: calc(96 * var(--px));
 	margin: 0;
 	padding: 0;
 	list-style: none;
 
 	@media (max-width: 640px) {
-		gap: 64px;
+		gap: calc(64 * var(--px));
 	}
 }

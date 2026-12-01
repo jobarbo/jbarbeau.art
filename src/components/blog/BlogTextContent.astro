@@ -15,10 +15,10 @@ const { gap = "1rem" } = Astro.props;
 		display: flex;
 		flex-direction: column;
 		gap: var(--gap);
-		margin-bottom: 40px;
+		margin-bottom: calc(40 * var(--px));
 
 		@media (max-width: 1024px) {
-			margin-bottom: 24px;
+			margin-bottom: calc(24 * var(--px));
 		}
 
 		:global(:is(h1, h2, h3, h4, h5, h6, p, ul, ol)) {

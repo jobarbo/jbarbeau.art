@@ -17,18 +17,18 @@ const { spacing = "medium" } = Astro.props;
 		border-top: 1px dashed var(--d-line);
 
 		&--small {
-			margin-top: 24px;
-			margin-bottom: 24px;
+			margin-top: calc(24 * var(--px));
+			margin-bottom: calc(24 * var(--px));
 		}
 
 		&--medium {
-			margin-top: 40px;
-			margin-bottom: 40px;
+			margin-top: calc(40 * var(--px));
+			margin-bottom: calc(40 * var(--px));
 		}
 
 		&--large {
-			margin-top: 64px;
-			margin-bottom: 64px;
+			margin-top: calc(64 * var(--px));
+			margin-bottom: calc(64 * var(--px));
 		}
 	}
 </style>

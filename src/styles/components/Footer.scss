@@ -2,15 +2,15 @@
 	display: flex;
 	flex-wrap: wrap;
 	justify-content: space-between;
-	gap: 8px 24px;
+	gap: calc(8 * var(--px)) calc(24 * var(--px));
 	margin: auto var(--d-gutter) 0;
-	padding: 20px 0 32px;
+	padding: calc(20 * var(--px)) 0 calc(32 * var(--px));
 	border-top: 1px solid var(--d-line);
 
 	p {
 		margin: 0;
 		font-family: var(--d-font-mono);
-		font-size: 12px;
+		font-size: calc(12 * var(--px));
 		color: var(--d-muted);
 	}
 }

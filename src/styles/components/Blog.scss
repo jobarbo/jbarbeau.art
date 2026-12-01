@@ -5,10 +5,10 @@
 // ==========================================================================
 
 .blog {
-	padding: 48px var(--d-gutter) 120px;
+	padding: calc(48 * var(--px)) var(--d-gutter) calc(120 * var(--px));
 
 	@media (max-width: 1024px) {
-		padding-top: 28px;
+		padding-top: calc(28 * var(--px));
 	}
 }
 
@@ -17,11 +17,11 @@
 	flex-wrap: wrap;
 	justify-content: space-between;
 	align-items: baseline;
-	gap: 8px 24px;
+	gap: calc(8 * var(--px)) calc(24 * var(--px));
 	// explicit box: the legacy `section > div` rule in global.scss pads it otherwise
 	max-width: none;
-	margin: 0 0 64px;
-	padding: 0 0 20px;
+	margin: 0 0 calc(64 * var(--px));
+	padding: 0 0 calc(20 * var(--px));
 	border-bottom: 1px solid var(--d-line);
 }
 
@@ -29,7 +29,7 @@
 	margin: 0;
 	font-family: var(--d-font-display);
 	font-weight: 400;
-	font-size: clamp(36px, 5vw, 64px);
+	font-size: clamp(36px, 5vw, calc(64 * var(--px)));
 	line-height: 1.05;
 	letter-spacing: 0.04em;
 	text-transform: uppercase;
@@ -39,7 +39,7 @@
 .blog__count {
 	margin: 0;
 	font-family: var(--d-font-mono);
-	font-size: 12px;
+	font-size: calc(12 * var(--px));
 	letter-spacing: 0.14em;
 	text-transform: uppercase;
 	color: var(--d-muted);
@@ -48,13 +48,13 @@
 .blog__list {
 	display: flex;
 	flex-direction: column;
-	gap: 56px;
+	gap: calc(56 * var(--px));
 	margin: 0;
 	padding: 0;
 	list-style: none;
 
 	@media (max-width: 640px) {
-		gap: 48px;
+		gap: calc(48 * var(--px));
 	}
 }
 
@@ -67,8 +67,8 @@
 .post-row {
 	position: relative;
 	display: grid;
-	grid-template-columns: 80px minmax(220px, 360px) minmax(0, 1fr);
-	gap: 24px 32px;
+	grid-template-columns: calc(80 * var(--px)) minmax(220px, calc(360px + (var(--px) - 1px) * 700)) minmax(0, 1fr);
+	gap: calc(24 * var(--px)) calc(32 * var(--px));
 	align-items: start;
 
 	@media (max-width: 1024px) {
@@ -84,7 +84,7 @@
 
 	@media (max-width: 640px) {
 		grid-template-columns: minmax(0, 1fr);
-		gap: 12px;
+		gap: calc(12 * var(--px));
 
 		.post-row__cover,
 		.post-row__body {
@@ -95,17 +95,17 @@
 
 .post-row__index {
 	font-family: var(--d-font-display);
-	font-size: 30px;
+	font-size: calc(30 * var(--px));
 	line-height: 1.3;
 	color: var(--d-stamp);
 	transition: translate 0.5s var(--d-spring);
 
 	@media (max-width: 1024px) {
-		font-size: 20px;
+		font-size: calc(20 * var(--px));
 	}
 
 	@media (max-width: 640px) {
-		font-size: 14px;
+		font-size: calc(14 * var(--px));
 	}
 }
 
@@ -128,7 +128,7 @@
 .post-row__body {
 	display: flex;
 	flex-direction: column;
-	gap: 14px;
+	gap: calc(14 * var(--px));
 	min-width: 0;
 }
 
@@ -137,8 +137,8 @@
 	flex-wrap: wrap;
 	justify-content: space-between;
 	align-items: baseline;
-	gap: 8px 24px;
-	padding-bottom: 12px;
+	gap: calc(8 * var(--px)) calc(24 * var(--px));
+	padding-bottom: calc(12 * var(--px));
 	border-bottom: 1px solid var(--d-line);
 }
 
@@ -147,7 +147,7 @@
 	max-width: 32ch;
 	font-family: var(--d-font-display);
 	font-weight: 400;
-	font-size: clamp(17px, 1.7vw, 22px);
+	font-size: clamp(17px, 1.7vw, calc(22 * var(--px)));
 	line-height: 1.35;
 	letter-spacing: 0.02em;
 	text-transform: uppercase;
@@ -172,7 +172,7 @@
 
 		&::after {
 			outline: 2px solid var(--d-accent);
-			outline-offset: 8px;
+			outline-offset: calc(8 * var(--px));
 			border-radius: 12px;
 		}
 	}
@@ -180,14 +180,14 @@
 
 .post-row__stamp {
 	font-family: var(--d-font-mono);
-	font-size: 12px;
+	font-size: calc(12 * var(--px));
 	color: var(--d-stamp);
 }
 
 .post-row__excerpt {
 	margin: 0;
-	max-width: 560px;
-	font-size: 15px;
+	max-width: calc(560 * var(--px));
+	font-size: calc(15 * var(--px));
 	line-height: 1.6;
 	color: var(--d-soft);
 }
@@ -196,16 +196,16 @@
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
-	gap: 4px 24px;
+	gap: calc(4 * var(--px)) calc(24 * var(--px));
 }
 
 .post-row__read,
 .post-row__substack {
 	display: inline-flex;
 	align-items: center;
-	gap: 6px;
-	min-height: 44px;
-	font-size: 14px;
+	gap: calc(6 * var(--px));
+	min-height: calc(44 * var(--px));
+	font-size: calc(14 * var(--px));
 	text-decoration: none;
 }
 
@@ -223,7 +223,7 @@
 	position: relative;
 	z-index: 2;
 	font-family: var(--d-font-mono);
-	font-size: 12px;
+	font-size: calc(12 * var(--px));
 	color: var(--d-muted);
 	transition: color 0.35s var(--d-ease);
 
