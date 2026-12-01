@@ -1,0 +1,99 @@
+---
+// Horizontal snap slider (home collections + page-builder slider block).
+// The "links" slot sits on the left of the controls row, the counter and
+// arrows on the right.
+import {t, type Locale} from "../i18n";
+
+interface Props {
+	images: string[];
+	title: string;
+	locale?: Locale;
+	/** bleed to the right edge of the viewport (home page rows) */
+	bleed?: boolean;
+}
+
+const {images, title, locale = "en", bleed = true} = Astro.props;
+const pad = (n: number) => String(n).padStart(2, "0");
+const hasLinks = Astro.slots.has("links");
+---
+
+<div class='slider' data-slider>
+	{
+		images.length > 0 && (
+			<div class:list={["slider__viewport", {"slider__viewport--bleed": bleed}]}>
+				<div class='slider__track' data-track tabindex='0' role='region' aria-label={t(locale, "recentWork.variationsOf", {title})}>
+					{images.map((src, i) => (
+						<img class='slider__img' src={src} alt={`${title} — ${i + 1} / ${images.length}`} loading='lazy' decoding='async' />
+					))}
+				</div>
+			</div>
+		)
+	}
+
+	{
+		(hasLinks || images.length > 1) && (
+			<div class='slider__controls'>
+				<div class='slider__links'>
+					<slot name='links' />
+				</div>
+				{images.length > 1 && (
+					<div class='slider__nav'>
+						<span class='slider__counter'>
+							<span data-current>01</span> / {pad(images.length)}
+						</span>
+						<button type='button' class='slider__arrow' data-prev aria-label={t(locale, "recentWork.previous")}>
+							←
+						</button>
+						<button type='button' class='slider__arrow slider__arrow--next' data-next aria-label={t(locale, "recentWork.next")}>
+							→
+						</button>
+					</div>
+				)}
+			</div>
+		)
+	}
+</div>
+
+<script>
+	document.querySelectorAll<HTMLElement>("[data-slider]").forEach((slider) => {
+		const track = slider.querySelector<HTMLElement>("[data-track]");
+		if (!track) return;
+		const imgs = Array.from(track.querySelectorAll<HTMLElement>("img"));
+		const current = slider.querySelector("[data-current]");
+
+		// index of the image whose left edge is closest to the track's left edge
+		const currentIndex = () => {
+			const left = track.getBoundingClientRect().left;
+			let best = 0;
+			let bestDist = Infinity;
+			imgs.forEach((img, i) => {
+				const d = Math.abs(img.getBoundingClientRect().left - left);
+				if (d < bestDist) {
+					bestDist = d;
+					best = i;
+				}
+			});
+			return best;
+		};
+
+		const goTo = (i: number) => {
+			const target = imgs[Math.max(0, Math.min(imgs.length - 1, i))];
+			if (target) track.scrollTo({left: target.offsetLeft - track.offsetLeft, behavior: "smooth"});
+		};
+
+		slider.querySelector("[data-prev]")?.addEventListener("click", () => goTo(currentIndex() - 1));
+		slider.querySelector("[data-next]")?.addEventListener("click", () => goTo(currentIndex() + 1));
+
+		let raf = 0;
+		track.addEventListener("scroll", () => {
+			cancelAnimationFrame(raf);
+			raf = requestAnimationFrame(() => {
+				if (current) current.textContent = String(currentIndex() + 1).padStart(2, "0");
+			});
+		});
+	});
+</script>
+
+<style lang='scss'>
+	@use "../styles/components/Slider.scss";
+</style>

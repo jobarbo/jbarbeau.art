@@ -74,6 +74,113 @@ collections:
           name: "image"
           widget: "string"
           hint: "Enter numbers in order: [Large screens >900px, Medium screens 500px-900px, Small screens <500px]"
+      # ---------- Collection page (/work/<slug>) ----------
+      - {label: "Has its own page", name: "hasPage", widget: "boolean", default: true, required: false, hint: "Off: the collection stays on the home page only"}
+      - {label: "Page cover (defaults to Project Image)", name: "cover", widget: "image", required: false, media_folder: "/public/assets/{{fields.slug}}", public_folder: "/assets/{{fields.slug}}", choose_url: true}
+      - label: "Page blocks"
+        name: "blocks"
+        widget: "list"
+        required: false
+        hint: "Builds the collection page. Empty: the page shows the description and the images slider."
+        typeKey: "type"
+        types:
+          - label: "Text"
+            name: "text"
+            widget: "object"
+            summary: "Text — {{fields.heading}}"
+            fields:
+              - {label: "Heading", name: "heading", widget: "string", required: false}
+              - {label: "Heading (French)", name: "headingFr", widget: "string", required: false}
+              - {label: "Body", name: "body", widget: "markdown"}
+              - {label: "Body (French)", name: "bodyFr", widget: "markdown", required: false}
+          - label: "Text + image"
+            name: "textImage"
+            widget: "object"
+            summary: "Text + image — {{fields.heading}}"
+            fields:
+              - {label: "Heading", name: "heading", widget: "string", required: false}
+              - {label: "Heading (French)", name: "headingFr", widget: "string", required: false}
+              - {label: "Body", name: "body", widget: "markdown"}
+              - {label: "Body (French)", name: "bodyFr", widget: "markdown", required: false}
+              - {label: "Image", name: "image", widget: "image", media_folder: "/public/assets/{{fields.slug}}", public_folder: "/assets/{{fields.slug}}", choose_url: true}
+              - {label: "Alt text", name: "alt", widget: "string", required: false}
+              - {label: "Caption", name: "caption", widget: "string", required: false}
+              - {label: "Caption (French)", name: "captionFr", widget: "string", required: false}
+              - {label: "Image position", name: "imagePosition", widget: "select", options: ["right", "left"], default: "right"}
+          - label: "Gallery"
+            name: "gallery"
+            widget: "object"
+            summary: "Gallery — {{fields.columns}} columns"
+            fields:
+              - {label: "Columns", name: "columns", widget: "select", options: ["2", "3", "4"], default: "3"}
+              - label: "Images"
+                name: "images"
+                widget: "list"
+                summary: "{{fields.src}}"
+                fields:
+                  - {label: "Image", name: "src", widget: "image", media_folder: "/public/assets/{{fields.slug}}", public_folder: "/assets/{{fields.slug}}", choose_url: true}
+                  - {label: "Alt text", name: "alt", widget: "string", required: false}
+                  - {label: "Caption", name: "caption", widget: "string", required: false}
+                  - {label: "Caption (French)", name: "captionFr", widget: "string", required: false}
+          - label: "Image"
+            name: "image"
+            widget: "object"
+            summary: "Image — {{fields.width}}"
+            fields:
+              - {label: "Image", name: "src", widget: "image", media_folder: "/public/assets/{{fields.slug}}", public_folder: "/assets/{{fields.slug}}", choose_url: true}
+              - {label: "Alt text", name: "alt", widget: "string", required: false}
+              - {label: "Caption", name: "caption", widget: "string", required: false}
+              - {label: "Caption (French)", name: "captionFr", widget: "string", required: false}
+              - {label: "Width", name: "width", widget: "select", options: ["column", "wide", "full"], default: "wide"}
+          - label: "Slider"
+            name: "slider"
+            widget: "object"
+            summary: "Slider"
+            fields:
+              - label: "Images"
+                name: "images"
+                widget: "list"
+                field: {label: "Image", name: "image", widget: "image", media_folder: "/public/assets/{{fields.slug}}", public_folder: "/assets/{{fields.slug}}", choose_url: true}
+          - label: "Quote"
+            name: "quote"
+            widget: "object"
+            summary: "Quote — {{fields.text}}"
+            fields:
+              - {label: "Text", name: "text", widget: "text"}
+              - {label: "Text (French)", name: "textFr", widget: "text", required: false}
+              - {label: "Source", name: "cite", widget: "string", required: false}
+          - label: "Video"
+            name: "video"
+            widget: "object"
+            summary: "Video — {{fields.url}}"
+            fields:
+              - {label: "URL (YouTube, Vimeo or .mp4)", name: "url", widget: "string"}
+              - {label: "Caption", name: "caption", widget: "string", required: false}
+              - {label: "Caption (French)", name: "captionFr", widget: "string", required: false}
+          - label: "Live work"
+            name: "liveWork"
+            widget: "object"
+            summary: "Live work — {{fields.url}}"
+            fields:
+              - {label: "URL", name: "url", widget: "string", hint: "e.g. https://ex-lignis.netlify.app/"}
+              - {label: "Hash parameter", name: "urlParam", widget: "string", required: false, hint: "fxhash or hash — a random hash is added on each load"}
+              - {label: "Aspect ratio", name: "aspectRatio", widget: "string", required: false, default: "1/1", hint: "width/height, e.g. 1/1.21"}
+              - {label: "Caption", name: "caption", widget: "string", required: false}
+              - {label: "Caption (French)", name: "captionFr", widget: "string", required: false}
+          - label: "Facts"
+            name: "facts"
+            widget: "object"
+            summary: "Facts"
+            fields:
+              - label: "Rows"
+                name: "items"
+                widget: "list"
+                summary: "{{fields.label}}: {{fields.value}}"
+                fields:
+                  - {label: "Label", name: "label", widget: "string"}
+                  - {label: "Label (French)", name: "labelFr", widget: "string", required: false}
+                  - {label: "Value", name: "value", widget: "string"}
+                  - {label: "Value (French)", name: "valueFr", widget: "string", required: false}
       - {label: "Body", name: "body", widget: "markdown", required: false}
 
   - name: "blog_en"

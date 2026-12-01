@@ -1,0 +1,15 @@
+---
+interface Props {
+	text: string;
+	cite?: string | null;
+}
+
+const {text, cite} = Astro.props;
+---
+
+<figure class='work-quote'>
+	<blockquote>
+		<p>{text}</p>
+	</blockquote>
+	{cite && <figcaption>— {cite}</figcaption>}
+</figure>

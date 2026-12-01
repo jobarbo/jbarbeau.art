@@ -1,0 +1,16 @@
+---
+interface Props {
+	src: string;
+	alt?: string | null;
+	caption?: string | null;
+}
+
+const {src, alt, caption} = Astro.props;
+---
+
+<figure class='work-figure' data-collection-preview-images>
+	<button type='button' class='work-figure__frame' data-src={src} aria-label={alt || caption || ""}>
+		<img src={src} alt={alt ?? ""} loading='lazy' decoding='async' />
+	</button>
+	{caption && <figcaption>{caption}</figcaption>}
+</figure>

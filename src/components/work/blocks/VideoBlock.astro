@@ -1,0 +1,31 @@
+---
+interface Props {
+	url: string;
+	caption?: string | null;
+	title?: string;
+}
+
+const {url, caption, title = "Video"} = Astro.props;
+
+// YouTube (watch?v=, youtu.be/, /embed/, /shorts/), Vimeo, or a direct video file
+const youtube = url.match(/(?:youtube(?:-nocookie)?\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/)?.[1];
+const vimeo = url.match(/vimeo\.com\/(?:video\/)?(\d+)/)?.[1];
+const embed = youtube
+	? `https://www.youtube-nocookie.com/embed/${youtube}?rel=0`
+	: vimeo
+		? `https://player.vimeo.com/video/${vimeo}?dnt=1`
+		: null;
+---
+
+<figure class='work-video'>
+	<div class='work-video__frame'>
+		{
+			embed ? (
+				<iframe src={embed} title={caption || title} loading='lazy' allow='autoplay; fullscreen; picture-in-picture' allowfullscreen />
+			) : (
+				<video src={url} controls playsinline preload='metadata' />
+			)
+		}
+	</div>
+	{caption && <figcaption>{caption}</figcaption>}
+</figure>

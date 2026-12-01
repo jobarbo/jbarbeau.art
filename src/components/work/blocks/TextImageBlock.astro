@@ -1,0 +1,29 @@
+---
+import {renderMarkdown} from "../../../functions/markdown";
+
+interface Props {
+	heading?: string | null;
+	body: string;
+	image: string;
+	alt?: string | null;
+	caption?: string | null;
+	imagePosition?: "left" | "right";
+	notesLabel?: string;
+}
+
+const {heading, body, image, alt, caption, imagePosition = "right", notesLabel} = Astro.props;
+const html = await renderMarkdown(body, notesLabel);
+---
+
+<div class:list={["work-split", `work-split--image-${imagePosition}`]}>
+	<div class='work-split__text'>
+		{heading && <h2 class='work-heading'>{heading}</h2>}
+		<div class='work-prose' set:html={html} />
+	</div>
+	<figure class='work-figure work-split__media' data-collection-preview-images>
+		<button type='button' class='work-figure__frame' data-src={image} aria-label={alt || caption || ""}>
+			<img src={image} alt={alt ?? ""} loading='lazy' decoding='async' />
+		</button>
+		{caption && <figcaption>{caption}</figcaption>}
+	</figure>
+</div>

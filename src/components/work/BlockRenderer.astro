@@ -1,0 +1,89 @@
+---
+// Page builder: renders a collection's `blocks` in order. Each block sits in a
+// width lane — column (reading measure), wide or full — and picks its French
+// text when the page is in French, falling back to English.
+import type {CollectionEntry} from "astro:content";
+import {t, type Locale} from "../../i18n";
+import {pick} from "../../functions/markdown";
+import Slider from "../Slider.astro";
+import TextBlock from "./blocks/TextBlock.astro";
+import TextImageBlock from "./blocks/TextImageBlock.astro";
+import GalleryBlock from "./blocks/GalleryBlock.astro";
+import ImageBlock from "./blocks/ImageBlock.astro";
+import QuoteBlock from "./blocks/QuoteBlock.astro";
+import VideoBlock from "./blocks/VideoBlock.astro";
+import LiveWorkBlock from "./blocks/LiveWorkBlock.astro";
+import FactsBlock from "./blocks/FactsBlock.astro";
+
+type Block = NonNullable<CollectionEntry<"project">["data"]["blocks"]>[number];
+
+interface Props {
+	blocks: Block[];
+	title: string;
+	locale?: Locale;
+}
+
+const {blocks, title, locale = "en"} = Astro.props;
+const fr = locale === "fr";
+const notesLabel = t(locale, "recentWork.notes");
+
+const widthOf = (block: Block): "column" | "wide" | "full" => {
+	switch (block.type) {
+		case "text":
+		case "facts":
+			return "column";
+		case "image":
+			return block.width;
+		case "slider":
+			return "full";
+		default:
+			return "wide";
+	}
+};
+---
+
+<div class='work-blocks'>
+	{
+		blocks.map((block) => (
+			<div class:list={["work-block", `work-block--${widthOf(block)}`, `work-block--${block.type}`]}>
+				{block.type === "text" && (
+					<TextBlock heading={pick(fr, block.heading, block.headingFr)} body={pick(fr, block.body, block.bodyFr)} notesLabel={notesLabel} />
+				)}
+				{block.type === "textImage" && (
+					<TextImageBlock
+						heading={pick(fr, block.heading, block.headingFr)}
+						body={pick(fr, block.body, block.bodyFr)}
+						image={block.image}
+						alt={block.alt}
+						caption={pick(fr, block.caption, block.captionFr)}
+						imagePosition={block.imagePosition}
+						notesLabel={notesLabel}
+					/>
+				)}
+				{block.type === "gallery" && (
+					<GalleryBlock columns={block.columns} images={block.images.map((img) => ({...img, caption: pick(fr, img.caption, img.captionFr)}))} />
+				)}
+				{block.type === "image" && <ImageBlock src={block.src} alt={block.alt} caption={pick(fr, block.caption, block.captionFr)} />}
+				{block.type === "slider" && <Slider images={block.images} title={title} locale={locale} />}
+				{block.type === "quote" && <QuoteBlock text={pick(fr, block.text, block.textFr)} cite={block.cite} />}
+				{block.type === "video" && <VideoBlock url={block.url} caption={pick(fr, block.caption, block.captionFr)} title={title} />}
+				{block.type === "liveWork" && (
+					<LiveWorkBlock
+						url={block.url}
+						urlParam={block.urlParam}
+						aspectRatio={block.aspectRatio}
+						caption={pick(fr, block.caption, block.captionFr)}
+						title={title}
+						locale={locale}
+					/>
+				)}
+				{block.type === "facts" && (
+					<FactsBlock
+						title={t(locale, "work.facts")}
+						items={block.items.map((item) => ({label: pick(fr, item.label, item.labelFr), value: pick(fr, item.value, item.valueFr)}))}
+					/>
+				)}
+			</div>
+		))
+	}
+</div>

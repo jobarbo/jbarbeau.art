@@ -1,0 +1,21 @@
+---
+interface Props {
+	images: {src: string; alt?: string | null; caption?: string | null}[];
+	columns?: number;
+}
+
+const {images, columns = 3} = Astro.props;
+---
+
+<div class='work-gallery' style={`--columns: ${columns}`} data-collection-preview-images>
+	{
+		images.map((img) => (
+			<figure class='work-figure'>
+				<button type='button' class='work-figure__frame' data-src={img.src} aria-label={img.alt || img.caption || ""}>
+					<img src={img.src} alt={img.alt ?? ""} loading='lazy' decoding='async' />
+				</button>
+				{img.caption && <figcaption>{img.caption}</figcaption>}
+			</figure>
+		))
+	}
+</div>

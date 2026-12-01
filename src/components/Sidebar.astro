@@ -18,6 +18,9 @@ const pathWithoutLocale = locale === "fr" ? currentPath.replace(/^\/fr/, "") || 
 const pathForUrl = pathWithoutLocale.replace(/^\//, "") || "";
 const switchUrl = pathForUrl === "" ? (otherLocale === "fr" ? "/fr" : "/") : getRelativeLocaleUrl(otherLocale, pathForUrl);
 
+// on a collection page (/work/<slug>), that collection is the current item
+const currentWork = pathWithoutLocale.match(/^\/work\/([^/]+)/)?.[1];
+
 const items = projects.map((p) => ({
 	slug: p.id,
 	title: p.data.title,
@@ -50,7 +53,12 @@ const items = projects.map((p) => ({
 				{
 					items.map((s) => (
 						<li>
-							<a href={`${home}#${s.slug}`} class='sidebar__item' data-spy>
+							<a
+								href={`${home}#${s.slug}`}
+								class:list={["sidebar__item", {"is-active": s.slug === currentWork}]}
+								aria-current={s.slug === currentWork ? "page" : undefined}
+								data-spy
+							>
 								<span class='sidebar__dot' aria-hidden='true' />
 								<span class='sidebar__item-title'>{s.title}</span>
 								<span class='sidebar__item-year'>{s.year}</span>
@@ -248,6 +256,9 @@ const items = projects.map((p) => ({
 			{rootMargin: "-45% 0px -50% 0px"},
 		);
 		sections.forEach((s) => spy.observe(s));
+	} else {
+		// collection page: the current item is set server-side, place the cursor on it
+		moveCursor(itemLinks.find((a) => a.classList.contains("is-active")));
 	}
 
 	// Mirror the name of the piece playing in the live frame

@@ -1,0 +1,60 @@
+---
+// A generative piece running live, in the same art frame as the home hero.
+// A fresh random hash on each load; "Mutate" draws a new one.
+import {t, type Locale} from "../../../i18n";
+
+interface Props {
+	url: string;
+	urlParam?: string | null;
+	aspectRatio?: string | null;
+	caption?: string | null;
+	title: string;
+	locale?: Locale;
+}
+
+const {url, urlParam, aspectRatio, caption, title, locale = "en"} = Astro.props;
+const ratio = aspectRatio || "1/1";
+const [w, h] = ratio.split("/").map(Number);
+const ar = w && h ? w / h : 1;
+---
+
+<figure class='work-live' data-live-work data-url={url} data-param={urlParam || ""}>
+	<div class='work-live__frame' style={`--ar: ${ar}`}>
+		<div class='work-live__canvas'>
+			<iframe title={title} loading='lazy' style={`aspect-ratio: ${ratio}`} data-live-iframe></iframe>
+		</div>
+	</div>
+	<figcaption class='work-live__bar'>
+		<span class='work-live__label'><span class='work-live__dot' aria-hidden='true'></span>{t(locale, "work.live")}{caption && <span class='work-live__caption'> · {caption}</span>}</span>
+		<span class='work-live__hash' data-live-hash></span>
+		<button type='button' class='work-live__btn' data-live-mutate>
+			<svg width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'
+				><path d='M21 12a9 9 0 1 1-2.64-6.36'></path><path d='M21 3v6h-6'></path></svg
+			>
+			{t(locale, "work.mutate")}
+		</button>
+	</figcaption>
+</figure>
+
+<script>
+	const randomHash = () => "0x" + Array.from({length: 64}, () => Math.floor(Math.random() * 16).toString(16)).join("");
+
+	document.querySelectorAll<HTMLElement>("[data-live-work]").forEach((root) => {
+		const iframe = root.querySelector<HTMLIFrameElement>("[data-live-iframe]");
+		const hashEl = root.querySelector("[data-live-hash]");
+		const url = root.dataset.url;
+		if (!iframe || !url) return;
+
+		const seed = () => {
+			const hash = randomHash();
+			const param = root.dataset.param;
+			const src = new URL(url, location.href);
+			if (param) src.searchParams.set(param, hash);
+			iframe.src = src.toString();
+			if (hashEl) hashEl.textContent = param ? hash.slice(0, 10) : "";
+		};
+
+		seed();
+		root.querySelector("[data-live-mutate]")?.addEventListener("click", seed);
+	});
+</script>

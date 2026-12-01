@@ -68,6 +68,17 @@ export const translations = {
 			previous: "Previous",
 			next: "Next",
 		},
+		work: {
+			explore: "Explore the collection",
+			viewCollection: "View on the marketplace",
+			prev: "Previous collection",
+			next: "Next collection",
+			backHome: "All collections",
+			mutate: "Mutate",
+			live: "Live",
+			facts: "Details",
+			pageAria: "Collection",
+		},
 		collectionPreview: {
 			metaTitle: "Collection Preview | Jonathan Barbeau",
 			metaDescription: "Preview of the artist's collection.",
@@ -144,6 +155,17 @@ export const translations = {
 			previous: "Précédent",
 			next: "Suivant",
 		},
+		work: {
+			explore: "Explorer la collection",
+			viewCollection: "Voir sur la plateforme",
+			prev: "Collection précédente",
+			next: "Collection suivante",
+			backHome: "Toutes les collections",
+			mutate: "Muter",
+			live: "En direct",
+			facts: "Détails",
+			pageAria: "Collection",
+		},
 		collectionPreview: {
 			metaTitle: "Aperçu de la collection | Jonathan Barbeau",
 			metaDescription: "Aperçu de la collection de l'artiste.",
@@ -209,6 +231,15 @@ export type TranslationKey =
 	| "recentWork.description"
 	| "recentWork.previous"
 	| "recentWork.next"
+	| "work.explore"
+	| "work.viewCollection"
+	| "work.prev"
+	| "work.next"
+	| "work.backHome"
+	| "work.mutate"
+	| "work.live"
+	| "work.facts"
+	| "work.pageAria"
 	| "collectionPreview.metaTitle"
 	| "collectionPreview.metaDescription"
 	| "collectionPreview.headerText"

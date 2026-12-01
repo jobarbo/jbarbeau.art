@@ -1,0 +1,17 @@
+---
+import {renderMarkdown} from "../../../functions/markdown";
+
+interface Props {
+	heading?: string | null;
+	body: string;
+	notesLabel?: string;
+}
+
+const {heading, body, notesLabel} = Astro.props;
+const html = await renderMarkdown(body, notesLabel);
+---
+
+<div class='work-text'>
+	{heading && <h2 class='work-heading'>{heading}</h2>}
+	<div class='work-prose' set:html={html} />
+</div>

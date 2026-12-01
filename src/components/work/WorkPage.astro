@@ -1,0 +1,121 @@
+---
+// One collection on its own page: header (index, title, date stamp, venue,
+// links), cover, page-builder blocks, then the previous / next collection.
+// Without blocks, the page is built from the statement and the image list.
+import type {CollectionEntry} from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import BlockRenderer from "./BlockRenderer.astro";
+import CollectionPreviewLightbox from "../CollectionPreviewLightbox.astro";
+import {t, type Locale} from "../../i18n";
+import {pick} from "../../functions/markdown";
+import {workHref, workStamp, workVenue, vtName} from "../../functions/work";
+
+type Work = CollectionEntry<"project">;
+type Block = NonNullable<Work["data"]["blocks"]>[number];
+
+interface Props {
+	work: Work;
+	index: number;
+	prev?: Work;
+	next?: Work;
+	locale?: Locale;
+}
+
+const {work, index, prev, next, locale = "en"} = Astro.props;
+const fr = locale === "fr";
+const pad = (n: number) => String(n).padStart(2, "0");
+const {data} = work;
+
+const excerpt = pick(fr, data.excerpt ?? "", data.excerptFr);
+const venue = workVenue(work, locale);
+const {date, stamp} = workStamp(work);
+const longDate = date.toLocaleDateString(fr ? "fr-CA" : "en-US", {year: "numeric", month: "long"});
+const cover = data.cover || data.image;
+const hasUrl = Boolean(data.url) && data.url !== "undefined";
+const vt = vtName(work);
+const home = fr ? "/fr/" : "/";
+
+const blocks: Block[] = data.blocks?.length
+	? data.blocks
+	: [
+			{type: "text", body: data.description, bodyFr: data.descriptionFr},
+			...(data.images?.length ? [{type: "slider" as const, images: data.images}] : []),
+		];
+---
+
+<Layout title={`${data.title} | J Barbeau`} description={excerpt} image={cover} type='article' locale={locale}>
+	<article class='work' aria-label={t(locale, "work.pageAria")}>
+		<header class='work__header'>
+			<span class='work__index' aria-hidden='true'>{pad(index)}</span>
+			<div class='work__head'>
+				<div class='work__title-row'>
+					<h1 class='work__title' style={`view-transition-name: ${vt}`}>{data.title}</h1>
+					<time class='work__stamp' datetime={date.toISOString().slice(0, 10)} style={`view-transition-name: date-${vt}`}>{stamp}</time>
+				</div>
+				<div class='work__meta'>
+					{excerpt && <p class='work__excerpt'>{excerpt}</p>}
+					<div class='work__aside'>
+						<p class='work__date'>{longDate}</p>
+						{venue && <p class='work__venue'>{venue}</p>}
+						<div class='work__links'>
+							{
+								hasUrl && (
+									<a class='work__link' href={data.url} target='_blank' rel='noopener'>
+										<span>{t(locale, "work.viewCollection")}</span> <span class='work__arrow work__arrow--out' aria-hidden='true'>↗</span>
+									</a>
+								)
+							}
+							{
+								data.isRedeemable && data.redeemUrl && (
+									<a class='work__link' href={data.redeemUrl} target='_blank' rel='noopener'>
+										<span>{t(locale, "recentWork.redeemHere")}</span> <span class='work__arrow work__arrow--out' aria-hidden='true'>↗</span>
+									</a>
+								)
+							}
+						</div>
+					</div>
+				</div>
+			</div>
+		</header>
+
+		{
+			cover && (
+				<div class='work__cover'>
+					<img src={cover} alt='' loading='eager' fetchpriority='high' decoding='async' />
+				</div>
+			)
+		}
+
+		<BlockRenderer blocks={blocks} title={data.title} locale={locale} />
+
+		<nav class='work__pager' aria-label={t(locale, "nav.collections")}>
+			{
+				prev ? (
+					<a class='work__pager-link work__pager-link--prev' href={workHref(prev, locale)}>
+						<span class='work__pager-label'>← {t(locale, "work.prev")}</span>
+						<span class='work__pager-title'>{prev.data.title}</span>
+					</a>
+				) : (
+					<span />
+				)
+			}
+			<a class='work__back' href={`${home}#${work.id}`}>{t(locale, "work.backHome")}</a>
+			{
+				next ? (
+					<a class='work__pager-link work__pager-link--next' href={workHref(next, locale)}>
+						<span class='work__pager-label'>{t(locale, "work.next")} →</span>
+						<span class='work__pager-title'>{next.data.title}</span>
+					</a>
+				) : (
+					<span />
+				)
+			}
+		</nav>
+	</article>
+
+	<CollectionPreviewLightbox />
+</Layout>
+
+<style lang='scss' is:global>
+	@use "../../styles/components/Work.scss";
+</style>

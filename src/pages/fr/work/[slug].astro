@@ -1,0 +1,18 @@
+---
+import WorkPage from "../../../components/work/WorkPage.astro";
+import {getSortedProjects} from "../../../functions/contentCollections";
+
+export async function getStaticPaths() {
+	const projects = await getSortedProjects();
+	const withPage = projects.filter((p) => p.data.hasPage);
+	return withPage.map((work, i) => ({
+		params: {slug: work.id},
+		// index matches the numbering of the home page rows
+		props: {work, index: projects.indexOf(work) + 1, prev: withPage[i - 1], next: withPage[i + 1]},
+	}));
+}
+
+const {work, index, prev, next} = Astro.props;
+---
+
+<WorkPage work={work} index={index} prev={prev} next={next} locale="fr" />

@@ -1,0 +1,133 @@
+// ==========================================================================
+//  SLIDER — horizontal snap track of images + counter and arrows
+//  (home collection rows and the page-builder slider block)
+// ==========================================================================
+
+.slider {
+	display: flex;
+	flex-direction: column;
+	gap: calc(16 * var(--px));
+	min-width: 0;
+}
+
+// ---------- Slider ----------
+
+.slider__viewport {
+	min-width: 0;
+
+	// bleed to the right edge of the viewport
+	&--bleed {
+		margin-right: calc(-1 * var(--d-gutter));
+
+		.slider__track {
+			padding-right: var(--d-gutter);
+		}
+	}
+}
+
+.slider__track {
+	display: flex;
+	gap: calc(16 * var(--px));
+	overflow-x: auto;
+	scroll-snap-type: x mandatory;
+	scrollbar-width: none;
+	padding: calc(4 * var(--px)) 0 calc(28 * var(--px));
+
+	&::-webkit-scrollbar {
+		display: none;
+	}
+}
+
+.slider__img {
+	flex: 0 0 auto;
+	display: block;
+	height: clamp(300px, 34vw, max(480px, min(calc(480 * var(--px)), 66vh)));
+	width: auto;
+	max-width: none;
+	border-radius: 10px;
+	scroll-snap-align: start;
+	box-shadow: 0 10px 22px rgba(20, 30, 50, 0.14);
+	background: var(--d-dot);
+
+	@media (max-width: 640px) {
+		height: auto;
+		width: 72vw;
+		aspect-ratio: 3 / 4;
+		object-fit: cover;
+	}
+}
+
+// ---------- Controls ----------
+
+.slider__controls {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: center;
+	gap: calc(12 * var(--px));
+}
+
+.slider__links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: calc(4 * var(--px)) calc(24 * var(--px));
+}
+
+
+.slider__nav {
+	display: flex;
+	align-items: center;
+	gap: calc(12 * var(--px));
+}
+
+.slider__counter {
+	font-family: var(--d-font-mono);
+	font-size: calc(12 * var(--px));
+	font-variant-numeric: tabular-nums;
+	color: var(--d-muted);
+}
+
+.slider__arrow {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: calc(44 * var(--px));
+	height: calc(44 * var(--px));
+	padding: 0;
+	border-radius: 999px;
+	border: 1px solid var(--d-line);
+	background: transparent;
+	color: var(--d-ink);
+	font-family: var(--d-font-sans);
+	font-size: calc(16 * var(--px));
+	cursor: pointer;
+	transition:
+		background 0.35s var(--d-ease),
+		color 0.35s var(--d-ease),
+		border-color 0.35s var(--d-ease),
+		translate 0.5s var(--d-spring),
+		scale 0.5s var(--d-spring);
+
+	&:hover {
+		background: transparent;
+		border-color: var(--d-accent);
+		color: var(--d-accent);
+		translate: -3px 0;
+	}
+
+	&:active {
+		scale: 0.9;
+		transition-duration: 0.12s;
+	}
+
+	&--next {
+		background: var(--d-accent);
+		border-color: var(--d-accent);
+		color: var(--d-on-accent);
+
+		&:hover {
+			translate: 3px 0;
+		}
+	}
+}
+

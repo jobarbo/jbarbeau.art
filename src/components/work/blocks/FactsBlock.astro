@@ -1,0 +1,22 @@
+---
+interface Props {
+	title: string;
+	items: {label: string; value: string}[];
+}
+
+const {title, items} = Astro.props;
+---
+
+<section class='work-facts' aria-label={title}>
+	<p class='work-facts__title'>{title}</p>
+	<dl>
+		{
+			items.map((item) => (
+				<div class='work-facts__row'>
+					<dt>{item.label}</dt>
+					<dd>{item.value}</dd>
+				</div>
+			))
+		}
+	</dl>
+</section>
