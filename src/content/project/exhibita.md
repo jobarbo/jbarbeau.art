@@ -53,8 +53,8 @@ images:
   - /assets/exhibita/10_thumb.webp
 blocks:
   - type: text
-    heading: A first room
-    headingFr: Une première salle
+    heading: A first show
+    headingFr: Une première expo
     body: >-
       In the spring of 2023, an opportunity emerged to exhibit work at La Korrigane, a beloved pub and microbrewery in the heart of Québec City. It would be my first time showing physical work in a dedicated space — a milestone that called for something intentional. The result was Exhibit-A: a collection of 10 generative prints, conceived as a kind of personal manifesto of technique.
     bodyFr: >-
@@ -87,9 +87,9 @@ blocks:
     heading: Off the screen
     headingFr: Hors de l’écran
     body: >-
-      Seeing these pieces printed, framed, and hung on a wall brought a new dimension to the work. The prints were made and framed by **Les Trafiquants D’art**, collaborators since 2018, whose craftsmanship elevated each piece into something tangible and lasting.
+      Seeing these pieces printed, framed, and hung on a wall brought a new dimension to the work. The prints were made and framed by **[Les Trafiquants D’art](https://trafiquantsdart.com/)**, collaborators since 2018, whose craftsmanship elevated each piece into something tangible and lasting.
     bodyFr: >-
-      Voir ces pièces imprimées, encadrées et accrochées au mur a apporté une nouvelle dimension au travail. Les impressions ont été réalisées et encadrées par **Les Trafiquants D’art**, collaborateurs depuis 2018, dont le savoir-faire a élevé chaque pièce en quelque chose de tangible et durable.
+      Voir ces pièces imprimées, encadrées et accrochées au mur a apporté une nouvelle dimension au travail. Les impressions ont été réalisées et encadrées par **[Les Trafiquants D’art](https://trafiquantsdart.com/)**, collaborateurs depuis 2018, dont le savoir-faire a élevé chaque pièce en quelque chose de tangible et durable.
     image: /assets/exhibita/10_thumb.webp
     alt: Exhibit-A, print 10
     imagePosition: left
@@ -104,7 +104,7 @@ blocks:
     items:
       - {label: Year, labelFr: Année, value: "2023"}
       - {label: Works, labelFr: Œuvres, value: 10 generative prints, valueFr: 10 impressions génératives}
-      - {label: Exhibited, labelFr: Exposition, value: "La Korrigane, Québec City — May to September 2023", valueFr: "La Korrigane, Québec — mai à septembre 2023"}
+      - {label: Exhibited, labelFr: Exposition, value: "La Korrigane, Québec City — May 18 to September 2023", valueFr: "La Korrigane, Québec — du 18 mai à septembre 2023"}
       - {label: Prints, labelFr: Impressions, value: Les Trafiquants D’art}
       - {label: Certificates, labelFr: Certificats, value: Highlight.xyz}
 ---
