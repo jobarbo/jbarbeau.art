@@ -2,6 +2,7 @@
 import Socials from "./Socials.astro";
 import Icon from "./Icon.astro";
 import {t, type Locale} from "../i18n";
+import {taglines} from "../data/taglines";
 
 interface Props {
 	/** Kept for API compatibility with the pages (not displayed in the 2026 layout) */
@@ -33,7 +34,12 @@ const {locale = "en"} = Astro.props;
 			<div class='hero__identity'>
 				<h1 class='hero__title' data-split-text>Jonathan<br />Barbeau</h1>
 				<p class='hero__location'>{t(locale, "hero.subtitle")}</p>
-				<p class='hero__tagline'>{t(locale, "hero.tagline")}</p>
+				<p class='hero__tagline' data-tagline>{taglines[locale][0]}</p>
+				<script is:inline define:vars={{lines: taglines[locale]}}>
+					// Pick a random tagline before first paint (no flash)
+					const el = document.currentScript?.previousElementSibling;
+					if (el) el.textContent = lines[Math.floor(Math.random() * lines.length)];
+				</script>
 				<Socials label={t(locale, "hero.socialsLabel")} class='hero__socials' />
 				<a class='hero__cv' href={t(locale, "hero.ctaHref")} target='_blank' rel='noopener'
 					><span>{t(locale, "hero.cvLink")}<span class='sr-only'> {t(locale, "nav.newTab")}</span></span>
