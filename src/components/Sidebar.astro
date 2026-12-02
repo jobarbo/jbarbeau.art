@@ -71,9 +71,9 @@ const pad = (n: number) => String(n).padStart(2, "0");
 			<span class='sidebar__live-arrow' aria-hidden='true'>→</span>
 		</a>
 
-		<nav class='sidebar__collections' aria-label={t(locale, "nav.collections")}>
+		<nav class='sidebar__series' aria-label={t(locale, "nav.series")}>
 			<p class='sidebar__label' data-reveal>
-				{t(locale, "nav.collections")}
+				{t(locale, "nav.series")}
 				{currentIndex >= 0 && <span class='sidebar__label-count'>{pad(currentIndex + 1)} / {pad(items.length)}</span>}
 			</p>
 			<ul>
@@ -187,7 +187,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
 		if (!link && location.hash) link = sidebar.querySelector('.sidebar__item[href$="' + CSS.escape(location.hash) + '"]');
 		var cursor = sidebar.querySelector("[data-cursor]");
 		if (!cursor || !cursor.offsetParent) return;
-		var list = sidebar.querySelector(".sidebar__collections");
+		var list = sidebar.querySelector(".sidebar__series");
 		var place = function (item) {
 			// summed up to the collections box: a transformed <li> (mid-reveal) becomes an
 			// offsetParent of its own, so item.offsetTop alone can read 0
@@ -257,7 +257,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
 	const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 	const rows = () =>
 		panel?.querySelectorAll<HTMLElement>(
-			".sidebar__live, .sidebar__label, .sidebar__collections li, .sidebar__links li, .sidebar__setting, .sidebar__foot > *",
+			".sidebar__live, .sidebar__label, .sidebar__series li, .sidebar__links li, .sidebar__setting, .sidebar__foot > *",
 		) ?? [];
 	let menuTl: gsap.core.Timeline | undefined;
 	let menuOpen = false;
@@ -383,7 +383,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
 	// The item's centre within the collections box (where the cursor is positioned).
 	// Summed along the offsetParent chain: while the reveal moves a <li> with a transform,
 	// that <li> becomes the item's offsetParent and link.offsetTop alone would read 0.
-	const cursorBox = document.querySelector<HTMLElement>(".sidebar__collections");
+	const cursorBox = document.querySelector<HTMLElement>(".sidebar__series");
 	const itemCenter = (link: HTMLElement) => {
 		let y = link.offsetHeight / 2;
 		for (let n: HTMLElement | null = link; n && n !== cursorBox; n = n.offsetParent as HTMLElement | null) y += n.offsetTop;
@@ -457,7 +457,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
 	// (fonts, load, mobile panel, resize), on every page — not only under the scroll spy.
 	const currentItem = () => sidebar?.querySelector<HTMLAnchorElement>(".sidebar__item.is-active") ?? undefined;
 	const resyncCursor = () => moveCursor(currentItem(), true);
-	const collections = document.querySelector(".sidebar__collections");
+	const collections = document.querySelector(".sidebar__series");
 	if (collections) new ResizeObserver(resyncCursor).observe(collections);
 	document.fonts.ready.then(resyncCursor);
 	addEventListener("load", resyncCursor);

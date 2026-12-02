@@ -11,7 +11,7 @@ export const translations = {
 			langSwitch: "Français",
 			blog: "Blog",
 			cv: "Artist CV",
-			collections: "Collections",
+			series: "Series",
 			live: "Live work",
 			themeDark: "night",
 			themeLight: "day",
@@ -31,7 +31,7 @@ export const translations = {
 			cta: "View my Artist Curriculum",
 			ctaHref: "/docs/artist-cv",
 			profileAlt: "Jonathan Barbeau, algorithmic artist",
-			newVariations: "Mutate",
+			newVariations: "Make your own",
 			fullscreen: "Fullscreen",
 			copyHash: "Copy full hash",
 			tagline: "When something disappears, what happens to its influence?",
@@ -72,15 +72,15 @@ export const translations = {
 			next: "Next",
 		},
 		work: {
-			explore: "Explore the collection",
+			explore: "Explore the series",
 			viewCollection: "View on the marketplace",
-			prev: "Previous collection",
-			next: "Next collection",
-			backHome: "All collections",
-			mutate: "Mutate",
+			prev: "Previous series",
+			next: "Next series",
+			backHome: "All series",
+			mutate: "Make your own",
 			live: "Live",
 			facts: "Details",
-			pageAria: "Collection",
+			pageAria: "Series",
 		},
 		collectionPreview: {
 			metaTitle: "Collection Preview | Jonathan Barbeau",
@@ -102,7 +102,7 @@ export const translations = {
 			langSwitch: "English",
 			blog: "Blogue",
 			cv: "CV artiste",
-			collections: "Collections",
+			series: "Séries",
 			live: "Œuvre en direct",
 			themeDark: "nuit",
 			themeLight: "jour",
@@ -122,7 +122,7 @@ export const translations = {
 			cta: "Voir mon curriculum artiste",
 			ctaHref: "/fr/docs/artist-cv",
 			profileAlt: "Jonathan Barbeau, artiste algorithmique",
-			newVariations: "Muter",
+			newVariations: "Créez la vôtre",
 			fullscreen: "Plein écran",
 			copyHash: "Copier le hash",
 			tagline: "Quand quelque chose disparaît, qu’advient-il de son influence ?",
@@ -162,15 +162,15 @@ export const translations = {
 			next: "Suivant",
 		},
 		work: {
-			explore: "Explorer la collection",
+			explore: "Explorer la série",
 			viewCollection: "Voir sur la plateforme",
-			prev: "Collection précédente",
-			next: "Collection suivante",
-			backHome: "Toutes les collections",
-			mutate: "Muter",
+			prev: "Série précédente",
+			next: "Série suivante",
+			backHome: "Toutes les séries",
+			mutate: "Créez la vôtre",
 			live: "En direct",
 			facts: "Détails",
-			pageAria: "Collection",
+			pageAria: "Série",
 		},
 		collectionPreview: {
 			metaTitle: "Aperçu de la collection | Jonathan Barbeau",
@@ -192,7 +192,7 @@ export type TranslationKey =
 	| "nav.menu"
 	| "nav.langSwitch"
 	| "nav.cv"
-	| "nav.collections"
+	| "nav.series"
 	| "nav.live"
 	| "nav.themeDark"
 	| "nav.themeLight"

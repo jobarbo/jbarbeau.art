@@ -115,7 +115,7 @@ const facts = factsBlock?.items.map((item) => ({label: pick(fr, item.label, item
 
 		<BlockRenderer blocks={blocks} title={data.title} locale={locale} />
 
-		<nav class='work__pager' data-reveal aria-label={t(locale, "nav.collections")}>
+		<nav class='work__pager' data-reveal aria-label={t(locale, "nav.series")}>
 			{
 				prev ? (
 					<a class='work__pager-link work__pager-link--prev' href={workHref(prev, locale)}>

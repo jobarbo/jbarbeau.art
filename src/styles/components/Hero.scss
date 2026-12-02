@@ -396,7 +396,7 @@
 		transition-duration: 0.12s;
 	}
 
-	// Mutate: the refresh icon turns; Fullscreen: the arrow leaves its box
+	// Make your own: the refresh icon turns; Fullscreen: the arrow leaves its box
 	&[data-refresh]:hover :global(svg) {
 		rotate: 180deg;
 	}

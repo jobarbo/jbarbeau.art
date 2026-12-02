@@ -1,4 +1,4 @@
-// Arriving on the home page with a hash (/#jeudeligne, from "← All collections" or a
+// Arriving on the home page with a hash (/#jeudeligne, from "← All series" or a
 // sidebar item on another page): the browser scrolls to the anchor as soon as it
 // exists, while fonts, images and the live frame are still changing the layout, and
 // html's `scroll-behavior: smooth` lets that scroll stop short of its target.
