@@ -24,7 +24,6 @@
 	grid-template-columns: minmax(0, 1.25fr) minmax(calc(300 * var(--px)), 1fr);
 	gap: calc(48 * var(--px));
 	align-items: stretch;
-	max-width: calc(1500 * var(--px));
 	margin: 0;
 	padding: 0;
 
