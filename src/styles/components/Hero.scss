@@ -37,9 +37,13 @@
 
 .hero__work {
 	display: flex;
-	justify-content: center;
+	justify-content: flex-start;
 	align-items: flex-start;
 	min-width: 0;
+
+	@media (max-width: 640px) {
+		justify-content: center;
+	}
 }
 
 // The frame and its cartel below share one width, set by the work's ratio.
