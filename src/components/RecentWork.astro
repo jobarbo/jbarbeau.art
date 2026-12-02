@@ -26,7 +26,7 @@ const images = work.data.images ?? [];
 ---
 
 <li class='piece' id={work.id} data-piece data-reveal-group>
-	<span class='piece__index' aria-hidden='true' data-reveal>{pad(index)}</span>
+	<span class='piece__index' aria-hidden='true' data-reveal style={`view-transition-name: index-${vt}`}>{pad(index)}</span>
 	<article class='piece__body'>
 		<header class='piece__head' data-reveal>
 			<h3 class='piece__title' style={`view-transition-name: ${vt}`}>

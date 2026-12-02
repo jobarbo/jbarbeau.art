@@ -56,12 +56,14 @@ const facts = factsBlock?.items.map((item) => ({label: pick(fr, item.label, item
 	<article class='work' aria-label={t(locale, "work.pageAria")}>
 		<BackLink href={`${home}#${work.id}`} label={t(locale, "work.backHome")} class='work__back-top' />
 		<header class:list={["work__hero", {"work__hero--no-cover": !cover}]} data-reveal-group>
-			<span class='work__index' aria-hidden='true' data-reveal>{pad(index)}</span>
+			{/* shared with the home row: the number stays put through the view transition */}
+			<span class='work__index' aria-hidden='true' data-reveal style={`view-transition-name: index-${vt}`}>{pad(index)}</span>
 			<div class='work__head'>
 				<div class='work__title-block'>
 					<div class='work__stamp-row'>
 						{/* mobile only: the index joins the stamp's line (the column above is hidden) */}
-						<span class='work__index work__index--inline' aria-hidden='true' data-reveal>{pad(index)}</span>
+						{/* same name as the column index: only one of the two is displayed, so only one is captured */}
+						<span class='work__index work__index--inline' aria-hidden='true' data-reveal style={`view-transition-name: index-${vt}`}>{pad(index)}</span>
 						<time class='work__stamp' data-reveal datetime={date.toISOString().slice(0, 10)} style={`view-transition-name: date-${vt}`}>{stamp}</time>
 					</div>
 					<h1 class='work__title' data-split-text='words' style={`view-transition-name: ${vt}; --title-chars: ${titleChars}`}>{data.title}</h1>
