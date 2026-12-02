@@ -9,7 +9,7 @@ const {locale = "en"} = Astro.props;
 const currentYear = new Date().getFullYear();
 ---
 
-<footer class='footer'>
+<footer class='footer' data-reveal>
 	<p>{t(locale, "footer.copyright", {year: String(currentYear)})}</p>
 	<p>{t(locale, "footer.designed")}</p>
 </footer>

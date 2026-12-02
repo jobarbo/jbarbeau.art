@@ -3,6 +3,7 @@ import Socials from "./Socials.astro";
 import Icon from "./Icon.astro";
 import {t, type Locale} from "../i18n";
 import {taglines} from "../data/taglines";
+import {bio} from "../data/bio";
 
 interface Props {
 	/** Kept for API compatibility with the pages (not displayed in the 2026 layout) */
@@ -13,19 +14,46 @@ interface Props {
 const {locale = "en"} = Astro.props;
 ---
 
-<section class='hero' id='live' aria-label={t(locale, "nav.live")}>
+<section class='hero' id='live' data-reveal-group aria-label={t(locale, "nav.live")}>
 	<div class='hero__grid'>
 		<div class='hero__work'>
-			<div class='hero__frame'>
-				<div data-canvas class='hero__canvas'>
-					<iframe
-						data-generative-art-frame
-						title='Algorithmic Art'
-						src=''
-						allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share'
-						referrerpolicy='strict-origin-when-cross-origin'
-						loading='lazy'
-						allowfullscreen></iframe>
+			<!-- frame + cartel share one width: live_frame.js sets the work's ratio (--ar) here -->
+			<div class='hero__piece' data-live-ar>
+				<div class='hero__frame' data-reveal>
+					<div data-canvas class='hero__canvas'>
+						<iframe
+							data-generative-art-frame
+							data-reveal-load
+							title='Algorithmic Art'
+							src=''
+							allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share'
+							referrerpolicy='strict-origin-when-cross-origin'
+							loading='lazy'
+							allowfullscreen></iframe>
+					</div>
+				</div>
+				<div class='hero__cartel' data-reveal>
+					<div class='hero__cartel-top'>
+						<span class='hero__live'>● {t(locale, "hero.live")}</span>
+						<span><span data-elapsed>00:00:00</span> {t(locale, "hero.elapsed")}</span>
+					</div>
+					<p class='hero__iframe-name' data-project-name></p>
+					<div class='hero__hash'>
+						<p class='hero__iframe-hash' data-random-hash></p>
+						<button type='button' class='hero__copy-btn' data-copy-hash-btn title={t(locale, "hero.copyHash")} aria-label={t(locale, "hero.copyHash")}>
+							<Icon icon='copy' size='15px' />
+						</button>
+					</div>
+					<div class='hero__actions'>
+						<button type='button' class='hero__btn hero__btn--primary' data-refresh>
+							{t(locale, "hero.newVariations")}
+							<Icon icon='refresh' size='15px' />
+						</button>
+						<button type='button' class='hero__btn' data-fullscreen>
+							{t(locale, "hero.fullscreen")}
+							<Icon icon='external' size='15px' />
+						</button>
+					</div>
 				</div>
 			</div>
 		</div>
@@ -33,43 +61,36 @@ const {locale = "en"} = Astro.props;
 		<div class='hero__side'>
 			<div class='hero__identity'>
 				<h1 class='hero__title' data-split-text>Jonathan<br />Barbeau</h1>
-				<p class='hero__location'>{t(locale, "hero.subtitle")}</p>
-				<p class='hero__tagline' data-tagline>{taglines[locale][0]}</p>
+				<p class='hero__location' data-reveal>{t(locale, "hero.subtitle")}</p>
+				<p class='hero__tagline' data-tagline data-reveal>{taglines[locale][0]}</p>
 				<script is:inline define:vars={{lines: taglines[locale]}}>
 					// Pick a random tagline before first paint (no flash)
 					const el = document.currentScript?.previousElementSibling;
 					if (el) el.textContent = lines[Math.floor(Math.random() * lines.length)];
 				</script>
 				<Socials label={t(locale, "hero.socialsLabel")} class='hero__socials' />
-				<a class='hero__cv' href={t(locale, "hero.ctaHref")} target='_blank' rel='noopener'
+				<a class='hero__cv' data-reveal href={t(locale, "hero.ctaHref")} target='_blank' rel='noopener'
 					><span>{t(locale, "hero.cvLink")}<span class='sr-only'> {t(locale, "nav.newTab")}</span></span>
 					<span class='hero__arrow' aria-hidden='true'><Icon icon='external' size='14px' /></span></a
 				>
 			</div>
 
-			<div class='hero__cartel'>
-				<div class='hero__cartel-top'>
-					<span class='hero__live'>● {t(locale, "hero.live")}</span>
-					<span><span data-elapsed>00:00:00</span> {t(locale, "hero.elapsed")}</span>
-				</div>
-				<p class='hero__iframe-name' data-project-name></p>
-				<div class='hero__hash'>
-					<p class='hero__iframe-hash' data-random-hash></p>
-					<button type='button' class='hero__copy-btn' data-copy-hash-btn title={t(locale, "hero.copyHash")} aria-label={t(locale, "hero.copyHash")}>
-						<Icon icon='copy' size='15px' />
-					</button>
-				</div>
-				<div class='hero__actions'>
-					<button type='button' class='hero__btn hero__btn--primary' data-refresh>
-						{t(locale, "hero.newVariations")}
-						<Icon icon='refresh' size='15px' />
-					</button>
-					<button type='button' class='hero__btn' data-fullscreen>
-						{t(locale, "hero.fullscreen")}
-						<Icon icon='external' size='15px' />
-					</button>
-				</div>
-			</div>
+			<section class='hero__bio' aria-label={t(locale, "hero.bioLabel")}>
+				<p class='hero__bio-text' data-reveal set:html={bio[locale].intro} />
+				{
+					bio[locale].more.length > 0 && (
+						<details class='hero__bio-more' data-reveal data-unfold>
+							<summary>{t(locale, "hero.bioMore")}</summary>
+							<div class='hero__bio-body' data-unfold-body>
+								{bio[locale].more.map((html) => (
+									<p class='hero__bio-text' set:html={html} />
+								))}
+							</div>
+						</details>
+					)
+				}
+			</section>
+
 		</div>
 	</div>
 </section>
@@ -78,8 +99,8 @@ const {locale = "en"} = Astro.props;
 	@use "../styles/components/Hero.scss";
 </style>
 
-<script src='/src/scripts/gsap_scripts.js'></script>
 <script src='/src/scripts/live_frame.js'></script>
+<script src='../scripts/unfold.ts'></script>
 <script>
 	// Time elapsed since the current seed was born
 	const elapsed = document.querySelector("[data-elapsed]");

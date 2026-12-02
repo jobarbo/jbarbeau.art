@@ -45,7 +45,7 @@ const widthOf = (block: Block): "column" | "wide" | "full" => {
 <div class='work-blocks'>
 	{
 		blocks.map((block) => (
-			<div class:list={["work-block", `work-block--${widthOf(block)}`, `work-block--${block.type}`]}>
+			<div class:list={["work-block", `work-block--${widthOf(block)}`, `work-block--${block.type}`]} data-reveal>
 				{block.type === "text" && (
 					<TextBlock heading={pick(fr, block.heading, block.headingFr)} body={pick(fr, block.body, block.bodyFr)} notesLabel={notesLabel} />
 				)}

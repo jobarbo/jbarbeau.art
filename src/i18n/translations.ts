@@ -39,6 +39,8 @@ export const translations = {
 			elapsed: "elapsed",
 			cvLink: "View my artist CV",
 			socialsLabel: "Social networks",
+			bioMore: "Read the full bio",
+			bioLabel: "About the artist",
 		},
 		home: {
 			metaTitle: "Jonathan Barbeau | Algorithmic Artist",
@@ -127,6 +129,8 @@ export const translations = {
 			elapsed: "écoulées",
 			cvLink: "Voir mon CV artiste",
 			socialsLabel: "Réseaux sociaux",
+			bioMore: "Lire la bio complète",
+			bioLabel: "À propos de l’artiste",
 		},
 		home: {
 			metaTitle: "Jonathan Barbeau | Artiste algorithmique",
@@ -210,6 +214,8 @@ export type TranslationKey =
 	| "hero.elapsed"
 	| "hero.cvLink"
 	| "hero.socialsLabel"
+	| "hero.bioMore"
+	| "hero.bioLabel"
 	| "home.metaTitle"
 	| "home.metaDescription"
 	| "blog.title"

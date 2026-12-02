@@ -45,16 +45,16 @@ const blocks: Block[] = data.blocks?.length
 
 <Layout title={`${data.title} | J Barbeau`} description={excerpt} image={cover} type='article' locale={locale}>
 	<article class='work' aria-label={t(locale, "work.pageAria")}>
-		<header class='work__header'>
-			<span class='work__index' aria-hidden='true'>{pad(index)}</span>
+		<header class='work__header' data-reveal-group>
+			<span class='work__index' aria-hidden='true' data-reveal>{pad(index)}</span>
 			<div class='work__head'>
 				<div class='work__title-row'>
-					<h1 class='work__title' style={`view-transition-name: ${vt}`}>{data.title}</h1>
-					<time class='work__stamp' datetime={date.toISOString().slice(0, 10)} style={`view-transition-name: date-${vt}`}>{stamp}</time>
+					<h1 class='work__title' data-split-text='words' style={`view-transition-name: ${vt}`}>{data.title}</h1>
+					<time class='work__stamp' data-reveal datetime={date.toISOString().slice(0, 10)} style={`view-transition-name: date-${vt}`}>{stamp}</time>
 				</div>
 				<div class='work__meta'>
-					{excerpt && <p class='work__excerpt'>{excerpt}</p>}
-					<div class='work__aside'>
+					{excerpt && <p class='work__excerpt' data-reveal>{excerpt}</p>}
+					<div class='work__aside' data-reveal>
 						<p class='work__date'>{longDate}</p>
 						{venue && <p class='work__venue'>{venue}</p>}
 						<div class='work__links'>
@@ -80,7 +80,7 @@ const blocks: Block[] = data.blocks?.length
 
 		{
 			cover && (
-				<div class='work__cover'>
+				<div class='work__cover' data-reveal='media'>
 					<img src={cover} alt='' loading='eager' fetchpriority='high' decoding='async' />
 				</div>
 			)
@@ -88,7 +88,7 @@ const blocks: Block[] = data.blocks?.length
 
 		<BlockRenderer blocks={blocks} title={data.title} locale={locale} />
 
-		<nav class='work__pager' aria-label={t(locale, "nav.collections")}>
+		<nav class='work__pager' data-reveal aria-label={t(locale, "nav.collections")}>
 			{
 				prev ? (
 					<a class='work__pager-link work__pager-link--prev' href={workHref(prev, locale)}>

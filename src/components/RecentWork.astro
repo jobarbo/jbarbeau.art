@@ -27,22 +27,22 @@ const descriptionHtml = await renderMarkdown(description, t(locale, "recentWork.
 const images = work.data.images ?? [];
 ---
 
-<li class='piece' id={work.id} data-piece>
-	<span class='piece__index' aria-hidden='true'>{pad(index)}</span>
+<li class='piece' id={work.id} data-piece data-reveal-group>
+	<span class='piece__index' aria-hidden='true' data-reveal>{pad(index)}</span>
 	<article class='piece__body'>
-		<header class='piece__head'>
+		<header class='piece__head' data-reveal>
 			<h3 class='piece__title' style={`view-transition-name: ${vt}`}>
 				{href ? <a class='piece__title-link' href={href}>{work.data.title}</a> : work.data.title}
 			</h3>
 			<time class='piece__stamp' datetime={date.toISOString().slice(0, 10)} style={`view-transition-name: date-${vt}`}>{stamp}</time>
 		</header>
 
-		<div class='piece__meta'>
+		<div class='piece__meta' data-reveal>
 			{excerpt && <p class='piece__excerpt'>{excerpt}</p>}
 			{venue && <p class='piece__venue'>{venue}</p>}
 		</div>
 
-		<Slider images={images} title={work.data.title} locale={locale}>
+		<Slider images={images} title={work.data.title} locale={locale} reveal>
 			<Fragment slot='links'>
 				{
 					href && (
@@ -68,69 +68,14 @@ const images = work.data.images ?? [];
 			</Fragment>
 		</Slider>
 
-		<details class='piece__details'>
+		<details class='piece__details' data-reveal data-unfold>
 			<summary>{t(locale, "recentWork.readMore")}</summary>
-			<div class='piece__description' set:html={descriptionHtml} />
+			<div class='piece__description' data-unfold-body set:html={descriptionHtml} />
 		</details>
 	</article>
 </li>
 
-<script>
-	// Statement: height unfolds with a long ease-out, paragraphs rise in one after another;
-	// closing folds back faster. Clicking mid-animation reverses from where it is.
-	const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-	document.querySelectorAll<HTMLDetailsElement>(".piece__details").forEach((details) => {
-		const summary = details.querySelector("summary");
-		const body = details.querySelector<HTMLElement>(".piece__description");
-		if (!summary || !body) return;
-		let anim: Animation | null = null;
-
-		details.addEventListener("toggle", () => details.classList.toggle("is-open", details.open));
-
-		summary.addEventListener("click", (e) => {
-			if (reduced.matches) return;
-			e.preventDefault();
-			const opening = !details.classList.contains("is-open");
-			const from = details.open ? body.getBoundingClientRect().height : 0;
-			anim?.cancel();
-			body.style.overflow = "hidden";
-
-			if (opening) {
-				details.classList.add("is-open");
-				details.open = true;
-				const to = body.scrollHeight;
-				anim = body.animate([{height: `${from}px`}, {height: `${to}px`}], {duration: 650, easing: "cubic-bezier(0.16, 1, 0.3, 1)"});
-				Array.from(body.children)
-					.slice(0, 10)
-					.forEach((child, i) =>
-						child.animate(
-							[
-								{opacity: 0, translate: "0 14px"},
-								{opacity: 1, translate: "0 0"},
-							],
-							{duration: 600, delay: 80 + i * 55, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "backwards"},
-						),
-					);
-			} else {
-				details.classList.remove("is-open");
-				anim = body.animate(
-					[
-						{height: `${from}px`, opacity: 1},
-						{height: "0px", opacity: 0},
-					],
-					{duration: 380, easing: "cubic-bezier(0.4, 0, 0.2, 1)"},
-				);
-			}
-
-			const current = anim;
-			current.onfinish = () => {
-				if (!opening) details.open = false;
-				body.style.overflow = "";
-				if (anim === current) anim = null;
-			};
-		});
-	});
-</script>
+<script src='../scripts/unfold.ts'></script>
 
 <style lang='scss'>
 	@use "../styles/components/RecentWork.scss";

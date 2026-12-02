@@ -48,23 +48,23 @@ const coverKey = image?.match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[
 		<article class="blog-single__article">
 			{
 				image && (
-					<div class="blog-single__cover" style={`view-transition-name: cover-${vtName}; view-transition-class: cover`}>
+					<div class="blog-single__cover" data-reveal="media" style={`view-transition-name: cover-${vtName}; view-transition-class: cover`}>
 						<Image src={image} alt="" width={1600} height={900} class="blog-single__cover-img" loading="eager" fetchpriority="high" />
 					</div>
 				)
 			}
-			<h1 class="blog-single__title" style={`view-transition-name: ${vtName}`}>{title}</h1>
-			<div class="blog-single__meta">
+			<h1 class="blog-single__title" data-split-text="words" style={`view-transition-name: ${vtName}`}>{title}</h1>
+			<div class="blog-single__meta" data-reveal>
 				<time class="blog-single__date" datetime={pubDate.toISOString()} style={`view-transition-name: date-${vtName}`}>{stamp}</time>
 				<span class="blog-single__longdate">{formattedDate}</span>
 				<a href={substackUrl} target="_blank" rel="noopener noreferrer" class="blog-single__substack-link">{t("fr", "blog.viewOnSubstack")}</a>
 			</div>
-			<div class="blog-single__content">
+			<div class="blog-single__content" data-reveal-children>
 				<Content />
 			</div>
 		</article>
 
-		<div class="blog-single__footer">
+		<div class="blog-single__footer" data-reveal>
 			<a href="/fr/blog" class="blog-single__back-link">{t("fr", "blog.backToBlog")}</a>
 		</div>
 	</section>

@@ -18,9 +18,9 @@ const posts = [
 
 <Layout locale="fr" title={t("fr", "blog.metaTitle")} description={t("fr", "blog.metaDescription")}>
 	<section class="blog" aria-label="Articles de blogue">
-		<div class="blog__header">
-			<h1 class="blog__title">{t("fr", "blog.title")}</h1>
-			<p class="blog__count">{String(posts.length).padStart(2, "0")} articles · Substack</p>
+		<div class="blog__header" data-reveal-group>
+			<h1 class="blog__title" data-reveal>{t("fr", "blog.title")}</h1>
+			<p class="blog__count" data-reveal>{String(posts.length).padStart(2, "0")} articles · Substack</p>
 		</div>
 		{
 			posts.length > 0 ? (

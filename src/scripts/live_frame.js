@@ -86,7 +86,7 @@ export class LiveFrame {
 		this.iframe.style.aspectRatio = ratio;
 		// expose width/height as a number so the frame can size itself to the viewport
 		const [w, h] = ratio.split("/").map(Number);
-		const frame = this.canvas?.parentElement;
+		const frame = this.canvas?.closest("[data-live-ar]") ?? this.canvas?.parentElement;
 		if (frame && w && h) frame.style.setProperty("--ar", String(w / h));
 		document.dispatchEvent(new CustomEvent("liveframe:seed"));
 	}

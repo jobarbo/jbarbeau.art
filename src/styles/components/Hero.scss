@@ -43,12 +43,25 @@
 	min-width: 0;
 }
 
+// The frame and its cartel below share one width, set by the work's ratio.
+// --ar (width / height of the current project) is set on this element by live_frame.js.
+.hero__piece {
+	--mat: calc(14 * var(--px));
+	width: min(100%, calc(74vh * var(--ar, 1) + 2 * var(--mat)));
+	display: flex;
+	flex-direction: column;
+	gap: calc(24 * var(--px));
+
+	@media (max-width: 640px) {
+		--mat: calc(10 * var(--px));
+		gap: calc(18 * var(--px));
+	}
+}
+
 .hero__frame {
 	// An art frame: same margin on every side, so it always hugs the work's ratio.
-	// --ar (width / height of the current project) is set on this element by live_frame.js.
-	--mat: calc(14 * var(--px));
 	box-sizing: border-box;
-	width: min(100%, calc(74vh * var(--ar, 1) + 2 * var(--mat)));
+	width: 100%;
 	padding: var(--mat);
 	border-radius: 18px;
 	background: var(--d-frame);
@@ -56,7 +69,6 @@
 	box-shadow: var(--d-glow);
 
 	@media (max-width: 640px) {
-		--mat: calc(10 * var(--px));
 		border-radius: 16px;
 	}
 }
@@ -82,7 +94,7 @@
 .hero__side {
 	display: flex;
 	flex-direction: column;
-	justify-content: space-between;
+	justify-content: flex-start;
 	gap: calc(40 * var(--px));
 	min-width: 0;
 
@@ -169,6 +181,87 @@
 	:global(svg) {
 		display: block;
 	}
+}
+
+// ---------- Bio ----------
+// Fills the right column between the identity and the cartel; on mobile it
+// follows the identity, above the live work.
+
+.hero__bio {
+	@media (max-width: 1024px) {
+		order: -1;
+	}
+}
+
+.hero__bio-text {
+	margin: 0;
+	font-size: calc(15 * var(--px));
+	line-height: 1.7;
+	color: var(--d-soft);
+
+	:global(em) {
+		font-style: italic;
+		color: var(--d-ink);
+	}
+
+	& + & {
+		margin-top: 1em;
+	}
+}
+
+.hero__bio-more {
+	margin-top: calc(10 * var(--px));
+
+	summary {
+		display: inline-flex;
+		align-items: center;
+		gap: calc(10 * var(--px));
+		min-height: calc(36 * var(--px));
+		cursor: pointer;
+		list-style: none;
+		font-family: var(--d-font-mono);
+		font-size: calc(12 * var(--px));
+		color: var(--d-muted);
+		transition: color 0.35s var(--d-ease);
+
+		&::-webkit-details-marker {
+			display: none;
+		}
+
+		&::after {
+			content: "+";
+			display: inline-grid;
+			place-items: center;
+			width: calc(20 * var(--px));
+			height: calc(20 * var(--px));
+			border-radius: 50%;
+			border: 1px solid var(--d-line);
+			transition:
+				transform 0.6s var(--d-spring),
+				border-color 0.35s var(--d-ease),
+				color 0.35s var(--d-ease);
+		}
+
+		&:hover {
+			color: var(--d-ink);
+
+			&::after {
+				border-color: var(--d-accent);
+				color: var(--d-accent);
+				transform: rotate(90deg);
+			}
+		}
+	}
+
+	// .is-open is set by unfold.ts as soon as the animation starts
+	&:global(.is-open) summary::after {
+		transform: rotate(45deg);
+	}
+}
+
+.hero__bio-body {
+	display: flow-root; // exact measured height for the unfold animation
+	padding-top: calc(8 * var(--px));
 }
 
 // ---------- Cartel ----------

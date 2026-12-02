@@ -11,9 +11,9 @@ const posts = allPosts
 
 <Layout title="Blog | J Barbeau" description="Articles and updates from Jonathan Barbeau — algorithmic art, creative process, exhibitions, and new releases.">
 	<section class="blog" aria-label="Blog posts">
-		<div class="blog__header">
-			<h1 class="blog__title">Blog</h1>
-			<p class="blog__count">{String(posts.length).padStart(2, "0")} posts · Substack</p>
+		<div class="blog__header" data-reveal-group>
+			<h1 class="blog__title" data-reveal>Blog</h1>
+			<p class="blog__count" data-reveal>{String(posts.length).padStart(2, "0")} posts · Substack</p>
 		</div>
 
 		{

@@ -32,24 +32,24 @@ const stamp = `’${pad(date.getFullYear() % 100)} ${pad(date.getMonth() + 1)} $
 const longDate = date.toLocaleDateString(locale === "fr" ? "fr-CA" : "en-US", {year: "numeric", month: "long", day: "numeric"});
 ---
 
-<li class="post-row">
-	<span class="post-row__index" aria-hidden="true">{pad(index)}</span>
+<li class="post-row" data-reveal-group>
+	<span class="post-row__index" aria-hidden="true" data-reveal>{pad(index)}</span>
 	{
 		image && (
-			<div class="post-row__cover" style={`view-transition-name: cover-${vtName}; view-transition-class: cover`}>
+			<div class="post-row__cover" data-reveal="media" style={`view-transition-name: cover-${vtName}; view-transition-class: cover`}>
 				<Image src={image} alt="" width={800} height={450} class="post-row__img" loading="lazy" />
 			</div>
 		)
 	}
 	<div class="post-row__body">
-		<header class="post-row__head">
+		<header class="post-row__head" data-reveal>
 			<h2 class="post-row__title" style={`view-transition-name: ${vtName}`}>
 				<a href={`${basePath}/${slug}`} class="post-row__link">{title}</a>
 			</h2>
 			<time class="post-row__stamp" datetime={date.toISOString()} title={longDate} style={`view-transition-name: date-${vtName}`}>{stamp}</time>
 		</header>
-		{excerpt && <p class="post-row__excerpt">{excerpt}</p>}
-		<div class="post-row__actions">
+		{excerpt && <p class="post-row__excerpt" data-reveal>{excerpt}</p>}
+		<div class="post-row__actions" data-reveal>
 			<span class="post-row__read" aria-hidden="true">{readPost} <span class="post-row__arrow">→</span></span>
 			<a href={link} target="_blank" rel="noopener noreferrer" class="post-row__substack">
 				{viewOnSubstack}<span class="sr-only"> {newTab}</span> <span class="post-row__arrow post-row__arrow--out" aria-hidden="true">↗</span>

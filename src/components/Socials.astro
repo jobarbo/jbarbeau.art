@@ -13,7 +13,7 @@ const {label = "Social networks", class: className = ""} = Astro.props;
 <nav class={`socials ${className}`} aria-label={label}>
 	{
 		socialLinks.map(({href, icon, label}) => (
-			<a class='socials__item' href={href} target={href.startsWith("mailto:") ? undefined : "_blank"} rel='noopener' aria-label={label} title={label}>
+			<a class='socials__item' data-reveal='pop' href={href} target={href.startsWith("mailto:") ? undefined : "_blank"} rel='noopener' aria-label={label} title={label}>
 				<Icon icon={icon} size='18px' />
 			</a>
 		))

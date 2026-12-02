@@ -3,6 +3,8 @@
 // The "links" slot sits on the left of the controls row, the counter and
 // arrows on the right.
 import {t, type Locale} from "../i18n";
+import sharp from "sharp";
+import path from "node:path";
 
 interface Props {
 	images: string[];
@@ -10,20 +12,36 @@ interface Props {
 	locale?: Locale;
 	/** bleed to the right edge of the viewport (home page rows) */
 	bleed?: boolean;
+	/** appearance animation (src/scripts/reveal.js) */
+	reveal?: boolean;
 }
 
-const {images, title, locale = "en", bleed = true} = Astro.props;
+const {images, title, locale = "en", bleed = true, reveal = false} = Astro.props;
 const pad = (n: number) => String(n).padStart(2, "0");
 const hasLinks = Astro.slots.has("links");
+
+// Intrinsic sizes, read from public/ at build time: with width / height set, each image
+// takes its final width before its file arrives, so the ones after it don't get pushed
+// sideways as it loads (CSS keeps the height; the attributes only give the ratio)
+const sized = await Promise.all(
+	images.map(async (src) => {
+		try {
+			const {width, height} = await sharp(path.join(process.cwd(), "public", src)).metadata();
+			return {src, width, height};
+		} catch {
+			return {src, width: undefined, height: undefined};
+		}
+	}),
+);
 ---
 
 <div class='slider' data-slider>
 	{
 		images.length > 0 && (
 			<div class:list={["slider__viewport", {"slider__viewport--bleed": bleed}]}>
-				<div class='slider__track' data-track tabindex='0' role='region' aria-label={t(locale, "recentWork.variationsOf", {title})}>
-					{images.map((src, i) => (
-						<img class='slider__img' src={src} alt={`${title} — ${i + 1} / ${images.length}`} loading='lazy' decoding='async' />
+				<div class='slider__track' data-track data-reveal={reveal ? "stagger" : undefined} tabindex='0' role='region' aria-label={t(locale, "recentWork.variationsOf", {title})}>
+					{sized.map(({src, width, height}, i) => (
+						<img class='slider__img' src={src} width={width} height={height} alt={`${title} — ${i + 1} / ${images.length}`} loading='lazy' decoding='async' />
 					))}
 				</div>
 			</div>
@@ -32,7 +50,7 @@ const hasLinks = Astro.slots.has("links");
 
 	{
 		(hasLinks || images.length > 1) && (
-			<div class='slider__controls'>
+			<div class='slider__controls' data-reveal={reveal ? "" : undefined}>
 				<div class='slider__links'>
 					<slot name='links' />
 				</div>

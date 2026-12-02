@@ -52,6 +52,28 @@ const isProd = import.meta.env.PROD;
 		</script>
 		<!-- End Google Tag Manager -->
 		<MainHead title={title} description={description} image={image} type={type} logo={logo} locale={locale} />
+		<script is:inline>
+			// Appearance animations (src/scripts/reveal.js): hide [data-reveal] before first paint,
+			// unless motion is reduced. Arrivals through a view transition are flagged (html[data-vt]):
+			// what is on screen is then animated by the transition and must stay visible.
+			(function () {
+				var html = document.documentElement;
+				if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+				html.classList.add("reveal");
+				addEventListener("pagereveal", function (e) {
+					if (e.viewTransition) html.setAttribute("data-vt", "");
+				});
+				// safety net: never leave the page blank if the script fails to load
+				setTimeout(function () {
+					html.classList.add("reveal-ready");
+				}, 3000);
+			})();
+		</script>
+		<style is:inline>
+			html.reveal:not(.reveal-ready):not([data-vt]) :is([data-reveal], [data-split-text], [data-reveal-children] > *, [data-reveal-load]) {
+				opacity: 0;
+			}
+		</style>
 		<!-- Netlify Identity Widget is now only loaded in the admin section -->
 	</head>
 	<body>
@@ -73,6 +95,7 @@ const isProd = import.meta.env.PROD;
 
 		<div class='bg-texture' aria-hidden='true'></div>
 
+		<script src='../scripts/reveal.js'></script>
 		<script>
 			// Add "loaded" class once the document has completely loaded.
 			addEventListener("load", () => document.documentElement.classList.add("loaded"));

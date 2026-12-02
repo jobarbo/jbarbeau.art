@@ -28,17 +28,17 @@ const items = projects.map((p) => ({
 }));
 ---
 
-<header class='sidebar' data-sidebar>
+<header class='sidebar' data-sidebar data-reveal-group='load' data-reveal='wipe'>
 	<div class='sidebar__bar'>
-		<a href={home} class='sidebar__wordmark'>JBarbeau.art</a>
-		<button type='button' class='sidebar__menu-btn' data-sidebar-toggle aria-expanded='false' aria-controls='sidebar-panel'>
+		<a href={home} class='sidebar__wordmark' data-reveal>JBarbeau.art</a>
+		<button type='button' class='sidebar__menu-btn' data-reveal data-sidebar-toggle aria-expanded='false' aria-controls='sidebar-panel'>
 			<span class='sr-only'>{t(locale, "nav.menu")}</span>
 			<svg width='18' height='18' viewBox='0 0 18 18' fill='none' stroke='currentColor' stroke-width='1.5' aria-hidden='true'><path d='M2 6L16 6M2 12L16 12'></path></svg>
 		</button>
 	</div>
 
 	<div class='sidebar__panel' id='sidebar-panel'>
-		<a href={`${home}#live`} class='sidebar__live' data-spy>
+		<a href={`${home}#live`} class='sidebar__live' data-spy data-reveal>
 			<span class='sidebar__live-dot' aria-hidden='true'></span>
 			<span class='sidebar__live-text'>
 				<span class='sidebar__live-title'>{t(locale, "nav.live")}</span>
@@ -48,11 +48,11 @@ const items = projects.map((p) => ({
 		</a>
 
 		<nav class='sidebar__collections' aria-label={t(locale, "nav.collections")}>
-			<p class='sidebar__label'>{t(locale, "nav.collections")}</p>
+			<p class='sidebar__label' data-reveal>{t(locale, "nav.collections")}</p>
 			<ul>
 				{
 					items.map((s) => (
-						<li>
+						<li data-reveal>
 							<a
 								href={`${home}#${s.slug}`}
 								class:list={["sidebar__item", {"is-active": s.slug === currentWork}]}
@@ -67,18 +67,18 @@ const items = projects.map((p) => ({
 					))
 				}
 			</ul>
-			<span class='sidebar__cursor' data-cursor aria-hidden='true'></span>
+			<span class='sidebar__cursor' data-cursor data-reveal='pop' aria-hidden='true'></span>
 		</nav>
 
 		<nav class='sidebar__nav' aria-label='Site'>
 			<ul class='sidebar__links'>
-				<li>
+				<li data-reveal>
 					<a href={locale === "en" ? "/blog" : "/fr/blog"} class='sidebar__link'>
 						<span>{t(locale, "nav.blog")}</span>
 						<span class='sidebar__link-arrow' aria-hidden='true'>→</span>
 					</a>
 				</li>
-				<li>
+				<li data-reveal>
 					<a href={t(locale, "hero.ctaHref")} class='sidebar__link' target='_blank' rel='noopener'>
 						<span>{t(locale, "nav.cv")}<span class='sr-only'> {t(locale, "nav.newTab")}</span></span>
 						<span class='sidebar__link-arrow sidebar__link-arrow--out' aria-hidden='true'><Icon icon='external' size='14px' /></span>
@@ -87,7 +87,7 @@ const items = projects.map((p) => ({
 			</ul>
 
 			<dl class='sidebar__settings'>
-				<div class='sidebar__setting'>
+				<div class='sidebar__setting' data-reveal>
 					<dt>{t(locale, "nav.language")}</dt>
 					<dd class='sidebar__segment' data-on={locale === "en" ? "1" : "0"}>
 						{
@@ -105,7 +105,7 @@ const items = projects.map((p) => ({
 						}
 					</dd>
 				</div>
-				<div class='sidebar__setting'>
+				<div class='sidebar__setting' data-reveal>
 					<dt>{t(locale, "nav.theme")}</dt>
 					<dd class='sidebar__segment'>
 						<button type='button' class='sidebar__segment-opt' data-theme-set='light' aria-pressed='false'>{t(locale, "nav.themeLight")}</button>
@@ -116,8 +116,8 @@ const items = projects.map((p) => ({
 		</nav>
 
 		<div class='sidebar__foot'>
-			<a href={`mailto:${EMAIL}`} class='sidebar__email'>{EMAIL}</a>
-			<p class='sidebar__clock'>{t(locale, "nav.localTime")} · <span data-qc-clock>--:--</span></p>
+			<a href={`mailto:${EMAIL}`} class='sidebar__email' data-reveal>{EMAIL}</a>
+			<p class='sidebar__clock' data-reveal>{t(locale, "nav.localTime")} · <span data-qc-clock>--:--</span></p>
 		</div>
 	</div>
 </header>
