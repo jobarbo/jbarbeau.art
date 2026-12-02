@@ -111,8 +111,30 @@ const facts = factsBlock?.items.map((item) => ({label: pick(fr, item.label, item
 			</div>
 			{
 				cover && (
-					<div class='work__cover' data-reveal='media' style={coverRatio ? `--cover-ratio: ${coverRatio}` : undefined}>
+					<div class='work__cover' data-reveal='media' data-work-cover data-slug={work.id} data-vt={vt} style={coverRatio ? `--cover-ratio: ${coverRatio}` : undefined}>
 						<img src={cover} alt='' width={coverSize.width} height={coverSize.height} loading='eager' fetchpriority='high' decoding='async' />
+						{/* arriving from a home row: the image that was showing in its slider is the cover (Layout.astro) */}
+						<script is:inline>
+							(function () {
+								var box = document.currentScript.parentElement;
+								var img = box.querySelector("img");
+								try {
+									var h = JSON.parse(sessionStorage.getItem("vt-cover") || "null");
+									sessionStorage.removeItem("vt-cover");
+									if (!h || h.slug !== box.dataset.slug) return;
+									if (h.src && h.src !== img.getAttribute("src")) {
+										img.src = h.src;
+										if (h.w && h.h) {
+											img.width = h.w;
+											img.height = h.h;
+											box.style.setProperty("--cover-ratio", String(h.w / h.h));
+										}
+									}
+									img.style.viewTransitionName = "cover-" + box.dataset.vt;
+									img.style.viewTransitionClass = "cover";
+								} catch (_) {}
+							})();
+						</script>
 					</div>
 				)
 			}

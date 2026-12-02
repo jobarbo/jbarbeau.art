@@ -24,7 +24,7 @@ const vt = vtName(work);
 const images = work.data.images ?? [];
 ---
 
-<li class='piece' id={work.id} data-piece data-reveal-group>
+<li class='piece' id={work.id} data-piece data-vt={vt} data-reveal-group>
 	<span class='piece__index' aria-hidden='true' data-reveal style={`view-transition-name: index-${vt}`}>{pad(index)}</span>
 	<article class='piece__body'>
 		<header class='piece__head' data-reveal>

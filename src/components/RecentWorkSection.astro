@@ -16,6 +16,27 @@ const count = String(projects.length).padStart(2, "0");
 	<ol class='works__list'>
 		{projects.map((work, i) => <RecentWork work={work} locale={locale} index={i + 1} />)}
 	</ol>
+	{/* back from a series page: its cover lands on the same image in the row's slider (Layout.astro) */}
+	<script is:inline>
+		(function () {
+			try {
+				var h = JSON.parse(sessionStorage.getItem("vt-cover") || "null");
+				sessionStorage.removeItem("vt-cover");
+				var row = h && document.getElementById(h.slug);
+				var track = row && row.querySelector("[data-track]");
+				if (!track) return;
+				var imgs = Array.from(track.querySelectorAll("img"));
+				var img = imgs.find(function (el) {
+					return el.getAttribute("src") === h.src;
+				});
+				if (!img) return;
+				// that image first in view, as it was when leaving
+				track.scrollLeft = img.offsetLeft - track.offsetLeft;
+				img.style.viewTransitionName = "cover-" + row.dataset.vt;
+				img.style.viewTransitionClass = "cover";
+			} catch (_) {}
+		})();
+	</script>
 </section>
 
 <style lang='scss'>

@@ -67,6 +67,7 @@ const isProd = import.meta.env.PROD;
 					// reveal.js starts the appearance animations once this transition is under way
 					window.__vt = e.viewTransition;
 					scaleSharedText(e.viewTransition);
+					alignOldContent(e.viewTransition);
 				});
 				// safety net: never leave the page blank if the script fails to load
 				setTimeout(function () {
@@ -93,8 +94,80 @@ const isProd = import.meta.env.PROD;
 				});
 				try {
 					sessionStorage.setItem("vt-font-sizes", JSON.stringify(sizes));
+					// where the content box sat on screen (negative when scrolled down): the
+					// arriving page lines the old snapshot up with it (alignOldContent)
+					var content = document.querySelector(".shell__content");
+					if (content) sessionStorage.setItem("vt-content-top", String(content.getBoundingClientRect().top));
 				} catch (_) {}
+				handOverCover(e);
 			});
+
+			// Cover hand-off between a home row and its series page: the image showing in
+			// the row's slider becomes the page's cover (and back). The leaving page names
+			// that image and saves which one it is; the arriving page shows the same image
+			// under the same name before its first frame (WorkPage.astro, RecentWorkSection.astro).
+			function handOverCover(e) {
+				try {
+					sessionStorage.removeItem("vt-cover");
+					var to = e.activation && e.activation.entry && new URL(e.activation.entry.url);
+					if (!to || to.origin !== location.origin) return;
+					var toWork = to.pathname.match(/^(?:\/fr)?\/work\/([^/]+)\/?$/);
+					var toHome = /^\/(?:fr\/?)?$/.test(to.pathname);
+					var img, slug, vt;
+					if (toWork) {
+						// home row → series page: the slider image nearest the track's left edge
+						var row = document.getElementById(decodeURIComponent(toWork[1]));
+						var track = row && row.hasAttribute("data-piece") && row.querySelector("[data-track]");
+						if (!track) return;
+						var left = track.getBoundingClientRect().left;
+						var best = Infinity;
+						track.querySelectorAll("img").forEach(function (el) {
+							var d = Math.abs(el.getBoundingClientRect().left - left);
+							if (d < best) (best = d), (img = el);
+						});
+						slug = row.id;
+						vt = row.dataset.vt;
+					} else if (toHome) {
+						// series page → home: its cover goes back into the row's slider
+						img = document.querySelector("[data-work-cover] img");
+						var cover = img && img.closest("[data-work-cover]");
+						if (!cover) return;
+						slug = cover.dataset.slug;
+						vt = cover.dataset.vt;
+					}
+					if (!img || !slug || !vt) return;
+					img.style.viewTransitionName = "cover-" + vt;
+					img.style.viewTransitionClass = "cover";
+					sessionStorage.setItem(
+						"vt-cover",
+						JSON.stringify({slug: slug, src: img.getAttribute("src"), w: img.naturalWidth, h: img.naturalHeight}),
+					);
+				} catch (_) {}
+			}
+			// The old page's content is captured whole, but its snapshot is drawn from its top
+			// in the new content box: leaving a scrolled page, the top of that page (the home
+			// hero and its live canvas) flashed in place of what was on screen. Shift the old
+			// snapshot back to where it was while it fades out.
+			function alignOldContent(vt) {
+				var from;
+				try {
+					from = parseFloat(sessionStorage.getItem("vt-content-top") || "");
+					sessionStorage.removeItem("vt-content-top");
+				} catch (_) {
+					return;
+				}
+				if (isNaN(from)) return;
+				vt.ready.then(function () {
+					var content = document.querySelector(".shell__content");
+					if (!content) return;
+					var dy = from - content.getBoundingClientRect().top;
+					if (Math.abs(dy) < 1) return;
+					document.documentElement.animate(
+						{transform: ["translateY(" + dy + "px)", "translateY(" + dy + "px)"]},
+						{duration: 1000, fill: "both", pseudoElement: "::view-transition-old(content)"},
+					);
+				});
+			}
 			function scaleSharedText(vt) {
 				var sizes;
 				try {
