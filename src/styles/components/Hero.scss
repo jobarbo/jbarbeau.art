@@ -272,31 +272,63 @@
 .hero__cartel {
 	display: flex;
 	flex-direction: column;
-	gap: calc(12 * var(--px));
-	padding-top: calc(20 * var(--px));
+	gap: calc(4 * var(--px));
+	padding-top: calc(14 * var(--px));
 	border-top: 1px solid var(--d-line);
 }
 
-.hero__cartel-top {
+// line 1: live dot + name on the left, the actions on the right
+.hero__cartel-main {
 	display: flex;
+	align-items: center;
 	justify-content: space-between;
 	gap: calc(12 * var(--px));
-	font-family: var(--d-font-mono);
-	font-size: calc(12 * var(--px));
-	letter-spacing: 0.1em;
-	text-transform: uppercase;
-	color: var(--d-muted);
-	font-variant-numeric: tabular-nums;
+
+	@media (max-width: 640px) {
+		flex-direction: column;
+		align-items: stretch;
+		gap: calc(10 * var(--px));
+	}
 }
 
-.hero__live {
-	color: var(--d-accent);
+.hero__name {
+	display: flex;
+	align-items: center;
+	gap: calc(10 * var(--px));
+	min-width: 0;
+	margin: 0;
+}
+
+.hero__live-dot {
+	flex: none;
+	width: calc(8 * var(--px));
+	height: calc(8 * var(--px));
+	border-radius: 50%;
+	background: var(--d-accent);
+	animation: hero-live-pulse 2.4s ease-in-out infinite;
+
+	@media (prefers-reduced-motion: reduce) {
+		animation: none;
+	}
+}
+
+@keyframes hero-live-pulse {
+	0%,
+	100% {
+		box-shadow: 0 0 0 0 color-mix(in srgb, var(--d-accent) 45%, transparent);
+	}
+	50% {
+		box-shadow: 0 0 0 5px color-mix(in srgb, var(--d-accent) 0%, transparent);
+	}
 }
 
 .hero__iframe-name {
-	margin: 0;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
 	font-family: var(--d-font-display);
-	font-size: calc(19 * var(--px));
+	font-size: calc(17 * var(--px));
 	letter-spacing: 0.04em;
 	text-transform: uppercase;
 	color: var(--d-ink);
@@ -305,13 +337,15 @@
 .hero__hash {
 	display: flex;
 	align-items: center;
-	gap: calc(6 * var(--px));
+	gap: calc(4 * var(--px));
+	// under the name, past the live dot
+	padding-left: calc(18 * var(--px));
 }
 
 .hero__iframe-hash {
 	margin: 0;
 	font-family: var(--d-font-mono);
-	font-size: calc(13 * var(--px));
+	font-size: calc(12 * var(--px));
 	color: var(--d-muted);
 }
 
@@ -319,8 +353,8 @@
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	width: calc(32 * var(--px));
-	height: calc(32 * var(--px));
+	width: calc(28 * var(--px));
+	height: calc(28 * var(--px));
 	padding: 0;
 	border: 0;
 	border-radius: 999px;
@@ -349,9 +383,9 @@
 }
 
 .hero__actions {
+	flex: none;
 	display: flex;
-	flex-wrap: wrap;
-	gap: calc(8 * var(--px));
+	gap: calc(6 * var(--px));
 }
 
 .hero__btn {
@@ -359,14 +393,14 @@
 	align-items: center;
 	gap: calc(8 * var(--px));
 	width: auto;
-	min-height: calc(44 * var(--px));
-	padding: 0 calc(20 * var(--px));
+	min-height: calc(36 * var(--px));
+	padding: 0 calc(16 * var(--px));
 	border-radius: 999px;
 	border: 1px solid var(--d-line);
 	background: transparent;
 	color: var(--d-ink);
 	font-family: var(--d-font-sans);
-	font-size: calc(16 * var(--px));
+	font-size: calc(14 * var(--px));
 	font-weight: 500;
 	cursor: pointer;
 	transition:
@@ -396,13 +430,9 @@
 		transition-duration: 0.12s;
 	}
 
-	// Make your own: the refresh icon turns; Fullscreen: the arrow leaves its box
+	// Make your own: the refresh icon turns (the fullscreen icon stays still)
 	&[data-refresh]:hover :global(svg) {
 		rotate: 180deg;
-	}
-
-	&[data-fullscreen]:hover :global(svg) {
-		translate: 2px -2px;
 	}
 
 	&--primary {
@@ -417,8 +447,18 @@
 		}
 	}
 
-	@media (max-width: 640px) {
-		flex: 1;
+	// Fullscreen: a round icon-only button
+	&--icon {
 		justify-content: center;
+		width: calc(36 * var(--px));
+		padding: 0;
+	}
+
+	@media (max-width: 640px) {
+		justify-content: center;
+
+		&:not(.hero__btn--icon) {
+			flex: 1;
+		}
 	}
 }

@@ -2,10 +2,8 @@
 title: Je Me Souviens
 slug: jemesouviens
 publishDate: 2024-12-21 12:00:00
-subtitle: "December 2024  -  Show: My Reality  -  Curated by: Qm &
-  Snow  -  Hosted by: Cloud Art Museum"
-subtitleFr: "Décembre 2024  -  Exposition : My Reality  -  Commissariat : Qm &
-  Snow  -  Hébergé par : Cloud Art Museum"
+subtitle: "December 2024 - My Reality (show) - Cloud Art Museum"
+subtitleFr: "Décembre 2024 - My Reality (exposition) - Cloud Art Museum"
 excerpt: "'Je me souviens' is a hauntingly evocative exploration of memory, impermanence, and the passage of time."
 excerptFr: "« Je me souviens » explore la mémoire, l’impermanence et le passage du temps."
 url: https://highlight.xyz/mint/base:0x33C61d7B1Fce1b6cec8e0dA96d4f1e2393A783d4

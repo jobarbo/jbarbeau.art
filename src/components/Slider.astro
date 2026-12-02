@@ -1,7 +1,7 @@
 ---
 // Horizontal snap slider (home collections + page-builder slider block).
-// The "links" slot sits on the left of the controls row, the counter and
-// arrows on the right.
+// The counter and arrows sit on the left of the controls row, the "links"
+// slot on the right.
 import {t, type Locale} from "../i18n";
 import sharp from "sharp";
 import path from "node:path";
@@ -51,9 +51,6 @@ const sized = await Promise.all(
 	{
 		(hasLinks || images.length > 1) && (
 			<div class='slider__controls' data-reveal={reveal ? "" : undefined}>
-				<div class='slider__links'>
-					<slot name='links' />
-				</div>
 				{images.length > 1 && (
 					<div class='slider__nav'>
 						<span class='slider__counter'>
@@ -67,6 +64,9 @@ const sized = await Promise.all(
 						</button>
 					</div>
 				)}
+				<div class='slider__links'>
+					<slot name='links' />
+				</div>
 			</div>
 		)
 	}

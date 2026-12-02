@@ -70,7 +70,10 @@
 .slider__links {
 	display: flex;
 	flex-wrap: wrap;
+	justify-content: flex-end;
 	gap: calc(4 * var(--px)) calc(24 * var(--px));
+	// pushed to the right even when the slider has a single image (no navigation)
+	margin-left: auto;
 }
 
 

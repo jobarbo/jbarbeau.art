@@ -30,25 +30,28 @@ const {locale = "en"} = Astro.props;
 							allowfullscreen></iframe>
 					</div>
 				</div>
+				<!-- two lines: live dot + name and the actions, then the hash -->
 				<div class='hero__cartel' data-reveal>
-					<div class='hero__cartel-top'>
-						<span class='hero__live'>● {t(locale, "hero.live")}</span>
+					<div class='hero__cartel-main'>
+						<p class='hero__name'>
+							<span class='hero__live-dot' aria-hidden='true'></span>
+							<span class='sr-only'>{t(locale, "hero.live")} ·</span>
+							<span class='hero__iframe-name' data-project-name></span>
+						</p>
+						<div class='hero__actions'>
+							<button type='button' class='hero__btn hero__btn--primary' data-refresh>
+								{t(locale, "hero.newVariations")}
+								<Icon icon='refresh' size='14px' />
+							</button>
+							<button type='button' class='hero__btn hero__btn--icon' data-fullscreen title={t(locale, "hero.fullscreen")} aria-label={t(locale, "hero.fullscreen")}>
+								<Icon icon='fullscreen' size='16px' />
+							</button>
+						</div>
 					</div>
-					<p class='hero__iframe-name' data-project-name></p>
 					<div class='hero__hash'>
 						<p class='hero__iframe-hash' data-random-hash></p>
 						<button type='button' class='hero__copy-btn' data-copy-hash-btn title={t(locale, "hero.copyHash")} aria-label={t(locale, "hero.copyHash")}>
-							<Icon icon='copy' size='15px' />
-						</button>
-					</div>
-					<div class='hero__actions'>
-						<button type='button' class='hero__btn hero__btn--primary' data-refresh>
-							{t(locale, "hero.newVariations")}
-							<Icon icon='refresh' size='15px' />
-						</button>
-						<button type='button' class='hero__btn' data-fullscreen>
-							{t(locale, "hero.fullscreen")}
-							<Icon icon='external' size='15px' />
+							<Icon icon='copy' size='14px' />
 						</button>
 					</div>
 				</div>
