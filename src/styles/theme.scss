@@ -118,6 +118,10 @@ body {
 .sidebar__foot {
 	view-transition-name: sb-foot;
 }
+// the cursor travels to the new page's current item instead of fading in place
+.sidebar__cursor {
+	view-transition-name: sb-cursor;
+}
 
 .shell__content {
 	view-transition-name: content;
@@ -166,6 +170,10 @@ body {
 ::view-transition-group(sb-foot) {
 	animation-duration: 0.4s;
 }
+::view-transition-group(sb-cursor) {
+	animation-duration: 0.7s;
+	animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
 
 // Shared elements (titles, dates): the group morphs position/size; the two
 // snapshots cross-fade without stretching the text
@@ -181,6 +189,8 @@ body {
 	height: 100%;
 	object-fit: none;
 	object-position: left top;
+	// shared text is scaled from its first letter (Layout.astro, scaleSharedText)
+	transform-origin: left top;
 }
 
 // Covers (blog card ↔ single): unlike text, the image should scale with its

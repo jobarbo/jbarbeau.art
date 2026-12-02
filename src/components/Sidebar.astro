@@ -154,6 +154,44 @@ const pad = (n: number) => String(n).padStart(2, "0");
 	</div>
 </header>
 
+<script is:inline>
+	// Runs while the page is parsed, before its first frame: the states the sidebar
+	// script below would set later (clock, theme switch, cursor) are already in place.
+	// The sidebar is shared by the view transitions, so a late change shows as a flicker.
+	(function () {
+		var sidebar = document.querySelector("[data-sidebar]");
+		if (!sidebar) return;
+
+		// Québec clock
+		var fmt = new Intl.DateTimeFormat("en-GB", {timeZone: "America/Toronto", hour: "2-digit", minute: "2-digit", hourCycle: "h23"});
+		sidebar.querySelectorAll("[data-qc-clock]").forEach(function (el) {
+			el.textContent = fmt.format(new Date());
+		});
+
+		// Day / night switch (MainHead has already set html.theme-dark)
+		var dark = document.documentElement.classList.contains("theme-dark");
+		var btns = sidebar.querySelectorAll("[data-theme-set]");
+		btns.forEach(function (btn) {
+			var on = (btn.dataset.themeSet === "dark") === dark;
+			btn.classList.toggle("is-on", on);
+			btn.setAttribute("aria-pressed", String(on));
+		});
+		if (btns[0]) btns[0].parentElement.dataset.on = dark ? "1" : "0";
+
+		// Cursor on the current item: lit server-side on a collection page, or the
+		// collection in the URL hash when arriving on the home page (the scroll spy takes over)
+		var link = sidebar.querySelector(".sidebar__item.is-active");
+		if (!link && location.hash) link = sidebar.querySelector('.sidebar__item[href$="' + CSS.escape(location.hash) + '"]');
+		var cursor = sidebar.querySelector("[data-cursor]");
+		if (link && cursor && cursor.offsetParent) {
+			var y = link.offsetTop + link.offsetHeight / 2;
+			cursor.dataset.y = String(y);
+			cursor.style.translate = "0 " + y + "px";
+			cursor.classList.add("is-placed");
+		}
+	})();
+</script>
+
 <script>
 	// Mobile menu
 	const sidebar = document.querySelector<HTMLElement>("[data-sidebar]");
