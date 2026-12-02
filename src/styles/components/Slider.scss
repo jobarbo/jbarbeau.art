@@ -82,7 +82,7 @@
 
 .slider__counter {
 	font-family: var(--d-font-mono);
-	font-size: calc(12 * var(--px));
+	font-size: calc(13 * var(--px));
 	font-variant-numeric: tabular-nums;
 	color: var(--d-muted);
 }
@@ -99,7 +99,7 @@
 	background: transparent;
 	color: var(--d-ink);
 	font-family: var(--d-font-sans);
-	font-size: calc(16 * var(--px));
+	font-size: calc(18 * var(--px));
 	cursor: pointer;
 	transition:
 		background 0.35s var(--d-ease),
