@@ -1,7 +1,6 @@
 ---
 import {getSortedProjects} from "../functions/contentCollections";
 import {t, getRelativeLocaleUrl, type Locale} from "../i18n";
-import {EMAIL} from "../data/socials";
 import Icon from "./Icon.astro";
 import {workHref} from "../functions/work";
 
@@ -120,56 +119,44 @@ const pad = (n: number) => String(n).padStart(2, "0");
 					</a>
 				</li>
 			</ul>
-
-			<dl class='sidebar__settings'>
-				<div class='sidebar__setting' data-reveal>
-					<dt>{t(locale, "nav.language")}</dt>
-					<dd class='sidebar__segment' data-on={locale === "en" ? "1" : "0"}>
-						{
-							(["fr", "en"] as const).map((l) =>
-								l === locale ? (
-									<span class='sidebar__segment-opt is-on' aria-current='true'>
-										{l.toUpperCase()}
-									</span>
-								) : (
-									<a href={switchUrl} class='sidebar__segment-opt' hreflang={l} lang={l} aria-label={t(locale, "nav.langSwitch")}>
-										{l.toUpperCase()}
-									</a>
-								),
-							)
-						}
-					</dd>
-				</div>
-				<div class='sidebar__setting' data-reveal>
-					<dt>{t(locale, "nav.theme")}</dt>
-					<dd class='sidebar__segment'>
-						<button type='button' class='sidebar__segment-opt' data-theme-set='light' aria-pressed='false'>{t(locale, "nav.themeLight")}</button>
-						<button type='button' class='sidebar__segment-opt' data-theme-set='dark' aria-pressed='false'>{t(locale, "nav.themeDark")}</button>
-					</dd>
-				</div>
-			</dl>
 		</nav>
 
+		{/* language and theme: one quiet row, the current choice lit */}
 		<div class='sidebar__foot'>
-			<a href={`mailto:${EMAIL}`} class='sidebar__email' data-reveal>{EMAIL}</a>
-			<p class='sidebar__clock' data-reveal>{t(locale, "nav.localTime")} · <span data-qc-clock>--:--</span></p>
+			<div class='sidebar__prefs' role='group' aria-label={t(locale, "nav.language")} data-reveal>
+				{
+					(["fr", "en"] as const).map((l, i) => (
+						<>
+							{i > 0 && <span class='sidebar__pref-sep' aria-hidden='true'>/</span>}
+							{l === locale ? (
+								<span class='sidebar__pref is-on' aria-current='true'>
+									{l.toUpperCase()}
+								</span>
+							) : (
+								<a href={switchUrl} class='sidebar__pref' hreflang={l} lang={l} aria-label={t(locale, "nav.langSwitch")}>
+									{l.toUpperCase()}
+								</a>
+							)}
+						</>
+					))
+				}
+			</div>
+			<div class='sidebar__prefs' role='group' aria-label={t(locale, "nav.theme")} data-reveal>
+				<button type='button' class='sidebar__pref' data-theme-set='light' aria-pressed='false'>{t(locale, "nav.themeLight")}</button>
+				<span class='sidebar__pref-sep' aria-hidden='true'>/</span>
+				<button type='button' class='sidebar__pref' data-theme-set='dark' aria-pressed='false'>{t(locale, "nav.themeDark")}</button>
+			</div>
 		</div>
 	</div>
 </header>
 
 <script is:inline>
 	// Runs while the page is parsed, before its first frame: the states the sidebar
-	// script below would set later (clock, theme switch, cursor) are already in place.
+	// script below would set later (theme switch, cursor) are already in place.
 	// The sidebar is shared by the view transitions, so a late change shows as a flicker.
 	(function () {
 		var sidebar = document.querySelector("[data-sidebar]");
 		if (!sidebar) return;
-
-		// Québec clock
-		var fmt = new Intl.DateTimeFormat("en-GB", {timeZone: "America/Toronto", hour: "2-digit", minute: "2-digit", hourCycle: "h23"});
-		sidebar.querySelectorAll("[data-qc-clock]").forEach(function (el) {
-			el.textContent = fmt.format(new Date());
-		});
 
 		// Day / night switch (MainHead has already set html.theme-dark)
 		var dark = document.documentElement.classList.contains("theme-dark");
@@ -179,7 +166,6 @@ const pad = (n: number) => String(n).padStart(2, "0");
 			btn.classList.toggle("is-on", on);
 			btn.setAttribute("aria-pressed", String(on));
 		});
-		if (btns[0]) btns[0].parentElement.dataset.on = dark ? "1" : "0";
 
 		// Cursor on the current item: lit server-side on a collection page, or the
 		// collection in the URL hash when arriving on the home page (the scroll spy takes over)
@@ -257,7 +243,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
 	const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 	const rows = () =>
 		panel?.querySelectorAll<HTMLElement>(
-			".sidebar__live, .sidebar__label, .sidebar__series li, .sidebar__links li, .sidebar__setting, .sidebar__foot > *",
+			".sidebar__live, .sidebar__label, .sidebar__series li, .sidebar__links li, .sidebar__foot > *",
 		) ?? [];
 	let menuTl: gsap.core.Timeline | undefined;
 	let menuOpen = false;
@@ -311,7 +297,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
 	// back to the desktop layout: the panel is a column again, nothing to close
 	matchMedia("(min-width: 1025px)").addEventListener("change", (e) => e.matches && setMenu(false));
 
-	// Day / night — MainHead persists the class to localStorage
+	// Day / night — the pick is saved, MainHead reads it on the next page
 	const themeBtns = document.querySelectorAll<HTMLButtonElement>("[data-theme-set]");
 	const syncTheme = () => {
 		const dark = document.documentElement.classList.contains("theme-dark");
@@ -320,8 +306,6 @@ const pad = (n: number) => String(n).padStart(2, "0");
 			btn.classList.toggle("is-on", on);
 			btn.setAttribute("aria-pressed", String(on));
 		});
-		const seg = themeBtns[0]?.parentElement;
-		if (seg) seg.dataset.on = dark ? "1" : "0";
 	};
 	// The new theme is revealed as a circle growing from the clicked button
 	// (View Transitions API; browsers without it just switch).
@@ -330,6 +314,9 @@ const pad = (n: number) => String(n).padStart(2, "0");
 		btn.addEventListener("click", () => {
 			const dark = btn.dataset.themeSet === "dark";
 			if (dark === root.classList.contains("theme-dark")) return;
+			try {
+				localStorage.setItem("theme-choice", dark ? "dark" : "light");
+			} catch {}
 			const apply = () => {
 				root.classList.toggle("theme-dark", dark);
 				syncTheme();
@@ -352,22 +339,6 @@ const pad = (n: number) => String(n).padStart(2, "0");
 		}),
 	);
 	syncTheme();
-	// flush styles so the thumb's starting position is the synced one, then allow motion
-	sidebar?.getBoundingClientRect();
-	requestAnimationFrame(() => sidebar?.classList.add("is-ready"));
-
-	// Language: let the thumb slide before the page changes (then the page transition takes over)
-	document.querySelectorAll<HTMLAnchorElement>(".sidebar__segment a.sidebar__segment-opt").forEach((a) =>
-		a.addEventListener("click", (e) => {
-			if (e.metaKey || e.ctrlKey || e.shiftKey || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-			e.preventDefault();
-			const seg = a.parentElement;
-			seg?.querySelector(".is-on")?.classList.remove("is-on");
-			a.classList.add("is-on");
-			if (seg) seg.dataset.on = String(Array.from(seg.children).indexOf(a));
-			setTimeout(() => (location.href = a.href), 280);
-		}),
-	);
 
 	// Scroll spy: the item of the section currently on screen turns orange
 	const itemLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>("[data-spy]"));
@@ -470,13 +441,6 @@ const pad = (n: number) => String(n).padStart(2, "0");
 		copy();
 		new MutationObserver(copy).observe(heroName, {childList: true, characterData: true, subtree: true});
 	}
-
-	// Québec wall clock
-	const clockEls = document.querySelectorAll("[data-qc-clock]");
-	const fmt = new Intl.DateTimeFormat("en-GB", {timeZone: "America/Toronto", hour: "2-digit", minute: "2-digit", hourCycle: "h23"});
-	const tick = () => clockEls.forEach((el) => (el.textContent = fmt.format(new Date())));
-	tick();
-	setInterval(tick, 15000);
 </script>
 
 <style lang='scss'>

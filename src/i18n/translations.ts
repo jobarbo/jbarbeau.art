@@ -18,7 +18,6 @@ export const translations = {
 			language: "Language",
 			newTab: "(opens in a new tab)",
 			theme: "Theme",
-			localTime: "Québec",
 		},
 		footer: {
 			designed: "Designed & Developed in Québec City",
@@ -97,7 +96,6 @@ export const translations = {
 			language: "Langue",
 			newTab: "(s’ouvre dans un nouvel onglet)",
 			theme: "Thème",
-			localTime: "Québec",
 		},
 		footer: {
 			designed: "Conçu et développé à Québec",
@@ -175,7 +173,6 @@ export type TranslationKey =
 	| "nav.language"
 	| "nav.newTab"
 	| "nav.theme"
-	| "nav.localTime"
 	| "footer.designed"
 	| "footer.copyright"
 	| "hero.subtitle"

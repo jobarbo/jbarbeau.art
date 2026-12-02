@@ -1,7 +1,7 @@
 // ==========================================================================
 //  THEME — Refonte 2026 « Ligne × Ambient »
 //  Light / dark tokens. Dark mode is driven by the `theme-dark` class that
-//  MainHead.astro sets on <html> (localStorage, then prefers-color-scheme).
+//  MainHead.astro sets on <html> (light by default, dark when picked in the sidebar).
 // ==========================================================================
 
 :root {
@@ -111,9 +111,6 @@ body {
 }
 .sidebar__links {
 	view-transition-name: sb-links;
-}
-.sidebar__settings {
-	view-transition-name: sb-settings;
 }
 .sidebar__foot {
 	view-transition-name: sb-foot;

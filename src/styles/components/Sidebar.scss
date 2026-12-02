@@ -446,134 +446,51 @@ li:last-child .sidebar__dot::before {
 	}
 }
 
-.sidebar__settings {
-	margin: 0;
-	display: flex;
-	flex-direction: column;
-	gap: calc(10 * var(--px));
-}
-
-.sidebar__setting {
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
-	gap: calc(12 * var(--px));
-
-	dt {
-		font-family: var(--d-font-mono);
-		font-size: calc(12 * var(--px));
-		letter-spacing: 0.14em;
-		text-transform: uppercase;
-		color: var(--d-muted);
-	}
-
-	dd {
-		margin: 0;
-	}
-}
-
-// Segmented switch with a sliding thumb (::before) instead of per-option fills
-.sidebar__segment {
-	position: relative;
-	display: inline-grid;
-	grid-template-columns: 1fr 1fr;
-	width: calc(112 * var(--px));
-	padding: 3px;
-	border-radius: 999px;
-	border: 1px solid var(--d-line);
-	isolation: isolate;
-	transition: border-color 0.35s var(--d-ease);
-
-	&:hover {
-		border-color: color-mix(in srgb, var(--d-accent) 50%, var(--d-line));
-	}
-
-	&::before {
-		content: "";
-		position: absolute;
-		z-index: -1;
-		top: 3px;
-		bottom: 3px;
-		left: 3px;
-		width: calc(50% - 3px);
-		border-radius: 999px;
-		background: var(--d-accent);
-		box-shadow: 0 2px 10px color-mix(in srgb, var(--d-accent) 35%, transparent);
-	}
-
-	&[data-on="1"]::before {
-		translate: 100% 0;
-	}
-
-	// nothing selected yet (theme before JS runs): no thumb
-	&:not([data-on])::before {
-		opacity: 0;
-	}
-}
-
-// only animate once the initial state is painted
-:global(.is-ready) .sidebar__segment::before {
-	transition:
-		translate 0.55s var(--d-spring-soft),
-		opacity 0.3s var(--d-ease);
-}
-
-// a short squash on press
-.sidebar__segment:active::before {
-	scale: 0.94 0.88;
-}
-
-.sidebar__segment-opt {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	min-height: calc(28 * var(--px));
-	padding: 0 calc(8 * var(--px));
-	border: 0;
-	border-radius: 999px;
-	background: transparent;
-	color: var(--d-muted);
-	font-family: var(--d-font-mono);
-	font-size: calc(12 * var(--px));
-	font-weight: 400;
-	letter-spacing: 0.06em;
-	text-decoration: none;
-	cursor: pointer;
-	transition:
-		color 0.35s var(--d-ease),
-		translate 0.4s var(--d-spring);
-
-	&:hover:not(.is-on) {
-		color: var(--d-accent);
-		translate: 0 -1px;
-	}
-
-	&.is-on {
-		color: var(--d-on-accent);
-		cursor: default;
-	}
-}
-
-// --- Foot ---------------------------------------------------------------
+// --- Foot: language and theme -------------------------------------------
+// Plain text choices, the current one lit: "FR / EN" on the left, "day / night" on the right
 
 .sidebar__foot {
 	margin-top: auto;
 	display: flex;
-	flex-direction: column;
-	gap: calc(8 * var(--px));
-	font-size: calc(16 * var(--px));
-}
-
-.sidebar__email {
-	color: var(--d-ink);
-	word-break: break-all;
-}
-
-.sidebar__clock {
-	margin: 0;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: calc(12 * var(--px));
 	font-family: var(--d-font-mono);
 	font-size: calc(12 * var(--px));
+	letter-spacing: 0.06em;
 	color: var(--d-muted);
+}
+
+.sidebar__prefs {
+	display: flex;
+	align-items: baseline;
+	gap: calc(6 * var(--px));
+}
+
+.sidebar__pref-sep {
+	color: var(--d-line);
+}
+
+.sidebar__pref {
+	padding: 0;
+	border: 0;
+	background: none;
+	font: inherit;
+	letter-spacing: inherit;
+	color: var(--d-muted);
+	text-decoration: none;
+	cursor: pointer;
+	transition: color 0.35s var(--d-ease);
+
+	&:hover:not(.is-on),
+	&:focus-visible:not(.is-on) {
+		color: var(--d-accent);
+	}
+
+	&.is-on {
+		color: var(--d-ink);
+		cursor: default;
+	}
 }
 
 // --- Mobile: top bar + slide-down panel ---------------------------------
