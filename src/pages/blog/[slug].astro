@@ -1,7 +1,9 @@
 ---
+import BackLink from "../../components/BackLink.astro";
 import Layout from "../../layouts/Layout.astro";
 import { getCollection, render } from "astro:content";
 import { Image } from "astro:assets";
+import { t } from "../../i18n";
 
 export async function getStaticPaths() {
 	const posts = await getCollection("blog", ({ data }) => !data.draft);
@@ -40,6 +42,7 @@ const coverKey = image?.match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[
 <Layout title={`${title} | Blog | J Barbeau`} description={excerpt ?? ""} image={ogImage} type="article">
 	<section class="blog-single" aria-label="Blog post">
 		<article class="blog-single__article">
+			<BackLink href="/blog" label={t("en", "blog.allPosts")} class="blog-single__back-top" />
 			{
 				image && (
 					<div class="blog-single__cover" data-reveal="media" style={`view-transition-name: cover-${vtName}; view-transition-class: cover`}>

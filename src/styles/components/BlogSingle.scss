@@ -19,6 +19,11 @@
 	margin: 0 auto;
 }
 
+// BackLink is a child component: its class needs :global to be reached from here
+:global(.blog-single__back-top) {
+	margin: calc(-20 * var(--px)) 0 calc(16 * var(--px));
+}
+
 // Cover — same 16:9 crop and radius as the blog row, so the view transition
 // morphs one into the other without the image jumping
 .blog-single__cover {

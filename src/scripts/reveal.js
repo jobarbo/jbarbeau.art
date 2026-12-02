@@ -14,10 +14,14 @@
 //   data-reveal-children        each direct child is revealed on its own (prose, MDX content)
 //
 // Elements on screen at load play right away (that's the load animation); the rest
-// waits for the scroll. When the page arrives through a view transition, the
-// transition already animates what is on screen, so those elements are left alone.
+// waits for the scroll. A page that arrives through a view transition plays the same
+// animations, starting once the transition is under way. Only the shared elements
+// (the ones with a view-transition-name, such as a collection's title and date
+// morphing from the home row, or the sidebar) and their containers are left alone:
+// the transition already moves them.
 // A head script (Layout.astro) hides [data-reveal] before first paint, flags
-// view-transition arrivals with html[data-vt] and skips everything on reduced motion.
+// view-transition arrivals with html[data-vt] (the transition object is kept on
+// window.__vt) and skips everything on reduced motion.
 
 import {gsap} from "gsap";
 import {ScrollTrigger} from "gsap/ScrollTrigger";
@@ -35,9 +39,32 @@ const START = "top 88%";
 // only the properties GSAP sets: inline styles such as view-transition-name or --ar stay
 const CLEAR = "opacity,transform,filter,clipPath";
 
-const onScreen = (el) => {
-	const r = el.getBoundingClientRect();
-	return r.top < innerHeight && r.bottom > 0;
+// Named in CSS rather than inline: the page titles that morph on FR↔EN (theme.scss)
+const NAMED = "[style*='view-transition-name'], .blog__title, .error__title, .collection-preview-grid__title";
+// the transition names of the page wrappers: not shared elements
+const WRAPPERS = new Set(["none", "root", "content"]);
+
+// Moved by the view transition: the element has a name, sits inside a named
+// element (the sidebar), or contains one (hiding it would hide the morph)
+const isShared = (el) => {
+	if (el.querySelector(NAMED)) return true;
+	for (let node = el; node && node !== document.body; node = node.parentElement) {
+		const name = getComputedStyle(node).viewTransitionName;
+		if (!WRAPPERS.has(name)) return true;
+		if (name === "content") return false;
+	}
+	return false;
+};
+
+// A short beat after the transition starts, so the reveals ride on the incoming page
+// rather than racing its fade. A skipped transition rejects: play right away then.
+const transitionStarted = () => {
+	const vt = window.__vt;
+	if (!vt) return Promise.resolve();
+	return vt.ready.then(
+		() => new Promise((resolve) => setTimeout(resolve, 120)),
+		() => undefined,
+	);
 };
 
 // ---------- per-kind states ----------
@@ -127,32 +154,44 @@ function init() {
 		setTimeout(play, 5000);
 	});
 
+	// Everything is hidden now, before the first frame (the transition captures the
+	// new page right after); the triggers start once the transition is under way
+	const starts = [];
+
 	// Groups: one staggered timeline per group
 	const grouped = new Set();
 	document.querySelectorAll("[data-reveal-group]").forEach((group) => {
 		const self = group.hasAttribute("data-reveal");
-		const items = [...(self ? [group] : []), ...group.querySelectorAll("[data-reveal], [data-split-text]")];
-		items.forEach((el) => grouped.add(el));
-		if (!items.length || (viaTransition && onScreen(group))) return;
+		const all = [...(self ? [group] : []), ...group.querySelectorAll("[data-reveal], [data-split-text]")];
+		all.forEach((el) => grouped.add(el));
+		const items = viaTransition ? all.filter((el) => !isShared(el)) : all;
+		if (!items.length) return;
 
 		items.forEach(hide);
 		const tl = gsap.timeline({paused: true});
 		// when the group reveals itself first, its content follows once the surface is under way
-		items.forEach((el, i) => tl.add(show(el), self && i > 0 ? 0.35 + (i - 1) * 0.06 : i * 0.08));
-		if (group.dataset.revealGroup === "load") tl.play();
-		else ScrollTrigger.create({trigger: group, start: START, once: true, onEnter: () => tl.play()});
+		const opens = items[0] === group;
+		items.forEach((el, i) => tl.add(show(el), opens && i > 0 ? 0.35 + (i - 1) * 0.06 : i * 0.08));
+		if (group.dataset.revealGroup === "load") starts.push(() => tl.play());
+		else starts.push(() => ScrollTrigger.create({trigger: group, start: START, once: true, onEnter: () => tl.play()}));
 	});
 
 	// Loose items: batched, so the ones entering together cascade
 	const loose = Array.from(document.querySelectorAll("[data-reveal], [data-split-text]")).filter(
-		(el) => !grouped.has(el) && !(viaTransition && onScreen(el)),
+		(el) => !grouped.has(el) && !(viaTransition && isShared(el)),
 	);
 	loose.forEach(hide);
-	ScrollTrigger.batch(loose, {
-		start: START,
-		once: true,
-		onEnter: (els) => els.forEach((el, i) => show(el).delay(i * 0.08)),
-	});
+	starts.push(() =>
+		ScrollTrigger.batch(loose, {
+			start: START,
+			once: true,
+			onEnter: (els) => els.forEach((el, i) => show(el).delay(i * 0.08)),
+		}),
+	);
+
+	const start = () => starts.forEach((run) => run());
+	if (viaTransition) transitionStarted().then(start);
+	else start();
 
 	// Lazy images change the page height: keep the trigger positions right
 	let timer;

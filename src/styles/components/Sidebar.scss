@@ -45,6 +45,8 @@
 }
 
 .sidebar__label {
+	display: flex;
+	justify-content: space-between;
 	margin: 0 0 calc(16 * var(--px));
 	font-family: var(--d-font-mono);
 	font-size: calc(12 * var(--px));
@@ -216,7 +218,7 @@
 		content: "";
 		position: absolute;
 		top: 50%;
-		left: 4px;
+		left: calc(10px - 6 * var(--px)); // centred on the track (9px + 2px / 2)
 		width: calc(12 * var(--px));
 		height: calc(12 * var(--px));
 		box-sizing: border-box;
@@ -258,6 +260,7 @@ li:last-child .sidebar__dot::before {
 
 	.sidebar__dot::after {
 		border-color: var(--d-stamp);
+		scale: 1; // stays hidden under the cursor, even on hover / press
 	}
 }
 
@@ -281,8 +284,9 @@ li:last-child .sidebar__dot::before {
 // set from JS with `translate`; `scale` stretches it while it moves.
 .sidebar__cursor {
 	position: absolute;
-	top: -6px;
-	left: 4px;
+	// same box as the item's dot: centred on the track and on the row
+	top: calc(-6 * var(--px));
+	left: calc(10px - 6 * var(--px));
 	width: calc(12 * var(--px));
 	height: calc(12 * var(--px));
 	border-radius: 50%;
@@ -372,6 +376,35 @@ li:last-child .sidebar__dot::before {
 			scale: 1 1;
 		}
 	}
+}
+
+// Current section (blog listing / post): lit like the current collection
+.sidebar__link.is-active {
+	color: var(--d-stamp);
+
+	> span:first-child {
+		translate: 5px 0;
+	}
+
+	&::after {
+		background: var(--d-stamp);
+		scale: 1 1;
+	}
+
+	.sidebar__link-arrow {
+		color: var(--d-stamp);
+	}
+}
+
+// "All posts ←": the arrow points back, so it nudges left on hover
+.sidebar[data-context="post"] .sidebar__link.is-active:is(:hover, :focus-visible) .sidebar__link-arrow {
+	translate: -6px 0;
+}
+
+// on a collection page, the position in the series: 05 / 06
+.sidebar__label-count {
+	color: var(--d-stamp);
+	font-variant-numeric: tabular-nums;
 }
 
 .sidebar__link-arrow {

@@ -3,6 +3,7 @@ import {getSortedProjects} from "../functions/contentCollections";
 import {t, getRelativeLocaleUrl, type Locale} from "../i18n";
 import {EMAIL} from "../data/socials";
 import Icon from "./Icon.astro";
+import {workHref} from "../functions/work";
 
 interface Props {
 	locale?: Locale;
@@ -21,14 +22,37 @@ const switchUrl = pathForUrl === "" ? (otherLocale === "fr" ? "/fr" : "/") : get
 // on a collection page (/work/<slug>), that collection is the current item
 const currentWork = pathWithoutLocale.match(/^\/work\/([^/]+)/)?.[1];
 
+// Where we are decides what the sidebar does:
+//   home  the collections are anchors on the page, followed by the scroll spy
+//   work  a collection page: the collections lead to their own pages, the current one is lit
+//   blog  the listing: "Blog" is lit, the collections lead to their pages
+//   post  a blog post: same, "Blog" reads as the way back to the listing
+type Context = "home" | "work" | "blog" | "post" | "other";
+const context: Context = currentWork
+	? "work"
+	: /^\/blog\/?$/.test(pathWithoutLocale)
+		? "blog"
+		: /^\/blog\/.+/.test(pathWithoutLocale)
+			? "post"
+			: pathWithoutLocale === "/"
+				? "home"
+				: "other";
+const onHome = context === "home";
+const inBlog = context === "blog" || context === "post";
+const blogHref = locale === "en" ? "/blog" : "/fr/blog";
+
 const items = projects.map((p) => ({
 	slug: p.id,
 	title: p.data.title,
 	year: new Date(p.data.publishDate).getFullYear(),
+	// off the home page, a collection opens its own page (when it has one)
+	href: !onHome && p.data.hasPage ? workHref(p, locale) : `${home}#${p.id}`,
 }));
+const currentIndex = items.findIndex((s) => s.slug === currentWork);
+const pad = (n: number) => String(n).padStart(2, "0");
 ---
 
-<header class='sidebar' data-sidebar data-reveal-group='load' data-reveal='wipe'>
+<header class='sidebar' data-sidebar data-context={context} data-reveal-group='load' data-reveal='wipe'>
 	<div class='sidebar__bar'>
 		<a href={home} class='sidebar__wordmark' data-reveal>JBarbeau.art</a>
 		<button type='button' class='sidebar__menu-btn' data-reveal data-sidebar-toggle aria-expanded='false' aria-controls='sidebar-panel'>
@@ -48,16 +72,19 @@ const items = projects.map((p) => ({
 		</a>
 
 		<nav class='sidebar__collections' aria-label={t(locale, "nav.collections")}>
-			<p class='sidebar__label' data-reveal>{t(locale, "nav.collections")}</p>
+			<p class='sidebar__label' data-reveal>
+				{t(locale, "nav.collections")}
+				{currentIndex >= 0 && <span class='sidebar__label-count'>{pad(currentIndex + 1)} / {pad(items.length)}</span>}
+			</p>
 			<ul>
 				{
 					items.map((s) => (
 						<li data-reveal>
 							<a
-								href={`${home}#${s.slug}`}
+								href={s.href}
 								class:list={["sidebar__item", {"is-active": s.slug === currentWork}]}
 								aria-current={s.slug === currentWork ? "page" : undefined}
-								data-spy
+								data-spy={onHome ? "" : undefined}
 							>
 								<span class='sidebar__dot' aria-hidden='true' />
 								<span class='sidebar__item-title'>{s.title}</span>
@@ -73,9 +100,14 @@ const items = projects.map((p) => ({
 		<nav class='sidebar__nav' aria-label='Site'>
 			<ul class='sidebar__links'>
 				<li data-reveal>
-					<a href={locale === "en" ? "/blog" : "/fr/blog"} class='sidebar__link'>
-						<span>{t(locale, "nav.blog")}</span>
-						<span class='sidebar__link-arrow' aria-hidden='true'>→</span>
+					<a
+						href={blogHref}
+						class:list={["sidebar__link", {"is-active": inBlog}]}
+						aria-current={context === "blog" ? "page" : undefined}
+					>
+						{/* in a post, the link is the way back to the listing */}
+						<span>{context === "post" ? t(locale, "blog.allPosts") : t(locale, "nav.blog")}</span>
+						<span class='sidebar__link-arrow' aria-hidden='true'>{context === "post" ? "←" : "→"}</span>
 					</a>
 				</li>
 				<li data-reveal>
@@ -257,8 +289,9 @@ const items = projects.map((p) => ({
 		);
 		sections.forEach((s) => spy.observe(s));
 	} else {
-		// collection page: the current item is set server-side, place the cursor on it
-		moveCursor(itemLinks.find((a) => a.classList.contains("is-active")));
+		// off the home page there is no scroll spy: a collection page lights its item
+		// server-side (the cursor sits on it), other pages leave the cursor hidden
+		moveCursor(document.querySelector<HTMLAnchorElement>(".sidebar__item.is-active") ?? undefined);
 	}
 
 	// Mirror the name of the piece playing in the live frame

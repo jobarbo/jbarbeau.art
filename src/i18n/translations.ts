@@ -55,6 +55,7 @@ export const translations = {
 			readPost: "Read full post →",
 			viewOnSubstack: "View on Substack ↗",
 			backToBlog: "← Back to all posts",
+			allPosts: "All posts",
 			writtenBy: "By Jonathan Barbeau",
 		},
 		recentWork: {
@@ -144,6 +145,7 @@ export const translations = {
 			readPost: "Lire l'article →",
 			viewOnSubstack: "Voir sur Substack ↗",
 			backToBlog: "← Tous les articles",
+			allPosts: "Tous les articles",
 			writtenBy: "Par Jonathan Barbeau",
 		},
 		recentWork: {
@@ -225,6 +227,7 @@ export type TranslationKey =
 	| "blog.readPost"
 	| "blog.viewOnSubstack"
 	| "blog.backToBlog"
+	| "blog.allPosts"
 	| "blog.writtenBy"
 	| "recentWork.sectionTitle"
 	| "recentWork.viewCollection"

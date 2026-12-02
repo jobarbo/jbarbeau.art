@@ -23,18 +23,45 @@
 	}
 }
 
-// ---------- Header ----------
+// ---------- Back to the collections (BackLink) ----------
+// Above the hero, on the text column; pulled up into the page's top padding
 
-.work__header {
+.work__back-top {
+	margin: calc(-20 * var(--px)) 0 calc(20 * var(--px)) var(--work-offset);
+}
+
+// ---------- Hero: index · title + cartel · cover, side by side ----------
+// The index sits in the same column as on the home rows; the text column is
+// pinned to the cover's height: title on top, cartel and links at the bottom.
+
+.work__hero {
 	display: grid;
-	grid-template-columns: calc(80 * var(--px)) minmax(0, 1fr);
+	grid-template-columns: calc(80 * var(--px)) minmax(0, 5fr) minmax(0, 7fr);
 	gap: calc(24 * var(--px));
-	margin-bottom: calc(56 * var(--px));
+
+	&--no-cover {
+		grid-template-columns: calc(80 * var(--px)) minmax(0, 1fr);
+	}
+	max-width: calc(var(--work-wide) + var(--work-offset));
+	margin-bottom: calc(112 * var(--px));
+
+	@media (max-width: 1024px) {
+		grid-template-columns: calc(80 * var(--px)) minmax(0, 1fr);
+		row-gap: calc(40 * var(--px));
+
+		.work__cover {
+			grid-column: 2;
+		}
+	}
 
 	@media (max-width: 640px) {
 		grid-template-columns: minmax(0, 1fr);
-		gap: 4px;
-		margin-bottom: 32px;
+		row-gap: 20px;
+		margin-bottom: 64px;
+
+		.work__cover {
+			grid-column: 1;
+		}
 	}
 }
 
@@ -50,50 +77,84 @@
 }
 
 .work__head {
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	gap: calc(40 * var(--px));
 	min-width: 0;
+	padding-right: calc(32 * var(--px));
+	// the title is sized from this column's width (see .work__title)
+	container-type: inline-size;
+
+	.work__hero--no-cover & {
+		max-width: var(--measure);
+	}
+
+	@media (max-width: 1024px) {
+		max-width: var(--measure);
+		padding-right: 0;
+	}
 }
 
-.work__title-row {
+.work__title-block {
 	display: flex;
-	flex-wrap: wrap;
-	justify-content: space-between;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: calc(16 * var(--px));
+}
+
+// Mobile: index and stamp share one line, the index column goes away
+.work__stamp-row {
+	display: flex;
 	align-items: baseline;
-	gap: calc(8 * var(--px)) calc(24 * var(--px));
-	padding-bottom: calc(16 * var(--px));
-	border-bottom: 1px solid var(--d-line);
+	gap: 14px;
+}
+
+.work__index--inline {
+	display: none;
+}
+
+@media (max-width: 640px) {
+	.work__hero > .work__index {
+		display: none;
+	}
+
+	.work__index--inline {
+		display: inline;
+		line-height: 1;
+	}
+
+	.work__stamp {
+		padding-top: 0;
+	}
+}
+
+.work__stamp {
+	font-family: var(--d-font-mono);
+	font-size: calc(14 * var(--px));
+	line-height: 1;
+	// optically on the index's baseline
+	padding-top: calc(14 * var(--px));
+	color: var(--d-stamp);
 }
 
 .work__title {
 	margin: 0;
 	font-family: var(--d-font-display);
 	font-weight: 400;
-	font-size: clamp(30px, 4.4vw, calc(64 * var(--px)));
-	line-height: 1.1;
+	// the longest word always fits on one line: --title-chars is its length,
+	// ~1.05em is the widest average glyph of the display face in capitals
+	font-size: clamp(26px, calc(100cqi / (var(--title-chars, 8) * 1.05)), calc(60 * var(--px)));
+	line-height: 1.05;
 	letter-spacing: 0.03em;
 	text-transform: uppercase;
+	text-wrap: balance;
 	color: var(--d-ink);
 }
 
-.work__stamp {
-	font-family: var(--d-font-mono);
-	font-size: calc(14 * var(--px));
-	color: var(--d-stamp);
-}
-
-.work__meta {
-	display: grid;
-	grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-	gap: calc(24 * var(--px)) calc(64 * var(--px));
-	margin-top: calc(24 * var(--px));
-
-	@media (max-width: 1024px) {
-		grid-template-columns: minmax(0, 1fr);
-	}
-}
-
 .work__excerpt {
-	margin: 0;
-	max-width: 40ch;
+	margin: calc(8 * var(--px)) 0 0;
+	max-width: 34ch;
 	font-size: clamp(18px, 1.5vw, calc(22 * var(--px)));
 	line-height: 1.5;
 	color: var(--d-soft);
@@ -102,26 +163,55 @@
 .work__aside {
 	display: flex;
 	flex-direction: column;
-	gap: calc(6 * var(--px));
+	gap: calc(16 * var(--px));
+	padding-top: calc(20 * var(--px));
+	border-top: 1px solid var(--d-line);
+}
+
+.work__date {
+	margin: 0;
 	font-family: var(--d-font-mono);
 	font-size: calc(13 * var(--px));
 	line-height: 1.5;
 	color: var(--d-muted);
 
-	p {
-		margin: 0;
+	&::first-letter {
+		text-transform: uppercase;
 	}
 }
 
-.work__date {
-	text-transform: capitalize;
+// the cartel: compact label / value rows
+.work__facts {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	gap: calc(8 * var(--px)) calc(24 * var(--px));
+	margin: 0;
+}
+
+.work__fact {
+	display: contents;
+
+	dt {
+		font-family: var(--d-font-mono);
+		font-size: calc(11 * var(--px));
+		line-height: calc(24 * var(--px));
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: var(--d-muted);
+	}
+
+	dd {
+		margin: 0;
+		font-size: calc(15 * var(--px));
+		line-height: calc(24 * var(--px));
+		color: var(--d-ink);
+	}
 }
 
 .work__links {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 0 calc(24 * var(--px));
-	margin-top: calc(4 * var(--px));
 }
 
 .work__link {
@@ -154,25 +244,28 @@
 	transition: translate 0.5s var(--d-spring);
 }
 
-// ---------- Cover ----------
-
 .work__cover {
 	display: flex;
-	max-width: var(--work-wide);
-	margin: 0 0 calc(88 * var(--px)) var(--work-offset);
+	justify-content: flex-end;
+	min-width: 0;
 
 	img {
 		display: block;
 		width: auto;
 		max-width: 100%;
-		max-height: 78vh;
+		// the whole hero fits the first screen
+		max-height: min(80vh, calc(860 * var(--px)));
 		border-radius: 10px;
 		background: var(--d-dot);
 		box-shadow: var(--d-glow);
 	}
 
-	@media (max-width: 640px) {
-		margin-bottom: 48px;
+	@media (max-width: 1024px) {
+		justify-content: flex-start;
+
+		img {
+			max-height: 70vh;
+		}
 	}
 }
 
@@ -181,8 +274,9 @@
 .work-blocks {
 	display: flex;
 	flex-direction: column;
-	gap: calc(88 * var(--px));
+	gap: calc(96 * var(--px));
 	margin-left: var(--work-offset);
+	counter-reset: work-section;
 
 	@media (max-width: 640px) {
 		gap: 56px;
@@ -204,11 +298,25 @@
 	&--text + &--text {
 		margin-top: calc(-40 * var(--px));
 	}
+
+	// a gallery or image right after a text illustrates it: keep them together
+	&--text + &--gallery,
+	&--text + &--image,
+	&--text + &--slider {
+		margin-top: calc(-40 * var(--px));
+	}
+
+	// a quote is a pause: give it more air than a regular block
+	&--quote {
+		padding-block: calc(24 * var(--px));
+	}
 }
 
 // ---------- Text ----------
 
 .work-heading {
+	// numbered chapters, in the same voice as the collection index
+	counter-increment: work-section;
 	margin: 0 0 calc(20 * var(--px));
 	font-family: var(--d-font-display);
 	font-weight: 400;
@@ -217,6 +325,16 @@
 	letter-spacing: 0.03em;
 	text-transform: uppercase;
 	color: var(--d-ink);
+
+	&::before {
+		content: counter(work-section, decimal-leading-zero);
+		display: block;
+		margin-bottom: calc(10 * var(--px));
+		font-family: var(--d-font-mono);
+		font-size: calc(12 * var(--px));
+		letter-spacing: 0.14em;
+		color: var(--d-stamp);
+	}
 }
 
 .work-prose {
@@ -361,9 +479,15 @@
 
 .work-split {
 	display: grid;
-	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	// the text keeps the larger share, so the reading measure barely changes
+	grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
 	gap: calc(32 * var(--px)) calc(64 * var(--px));
-	align-items: center;
+	// heading on the image's top edge: the eye doesn't hunt for where the text starts
+	align-items: start;
+
+	&--image-left {
+		grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+	}
 
 	&--image-left .work-split__media {
 		order: -1;

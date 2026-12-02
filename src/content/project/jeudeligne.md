@@ -27,8 +27,8 @@ descriptionFr: >-
 
 
   « Jeu de ligne » est lancée en juin 2023 sur 256art.com en édition limitée de 300 exemplaires. Le format 16×22, une rupture avec le carré 1:1 habituel, offre à la composition de l'espace pour respirer. Chaque sortie porte son propre récit — un agencement unique de lignes, de complexité et de palette qui invite le spectateur à nommer ce qu'il voit.
-excerpt: "Those edges became lines. Those lines became the work."
-excerptFr: "Ces contours deviennent des lignes. Ces lignes deviennent l'œuvre."
+excerpt: "A happy accident turned into the defining gesture of the collection."
+excerptFr: "Un heureux accident s'est transformé en geste fondateur de la collection."
 url: https://www.raster.art/artwork/jeu-de-ligne-by-jonathan-barbeau
 isRedeemable: false
 redeemUrl: /
@@ -118,7 +118,7 @@ blocks:
     bodyFr: >-
       Chaque sortie porte son propre récit. Prenez le temps d'en observer une et votre esprit commence à interpréter ce qu'il voit — rapidement, vous y reconnaissez quelque chose. Après la sortie, j'ai eu beaucoup de plaisir avec les collectionneurs sur Twitter et Discord à nommer les pièces selon ce que nous y voyions ensemble.
   - type: gallery
-    columns: 3
+    columns: 4
     images:
       - {src: /assets/jeudeligne/jdl-102.webp, alt: "Jeu de ligne #102, The Spider", caption: "The Spider — #102", captionFr: "L'araignée — #102"}
       - {src: /assets/jeudeligne/jdl-32.webp, alt: "Jeu de ligne #32, The Seahorse", caption: "The Seahorse — #32", captionFr: "L'hippocampe — #32"}

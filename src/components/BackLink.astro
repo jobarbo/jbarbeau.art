@@ -1,0 +1,45 @@
+---
+// "← All collections" / "← All posts": the way back, at the top of a single page.
+// Small and mono like the camera stamps, so it reads as navigation, not content.
+interface Props {
+	href: string;
+	label: string;
+	class?: string;
+}
+
+const {href, label, class: className} = Astro.props;
+---
+
+<a href={href} class:list={["back-link", className]} data-reveal>
+	<span class='back-link__arrow' aria-hidden='true'>←</span>
+	<span>{label}</span>
+</a>
+
+<style lang='scss'>
+	.back-link {
+		display: inline-flex;
+		align-items: center;
+		gap: calc(10 * var(--px));
+		min-height: calc(44 * var(--px));
+		font-family: var(--d-font-mono);
+		font-size: calc(13 * var(--px));
+		letter-spacing: 0.04em;
+		color: var(--d-muted);
+		text-decoration: none;
+		transition: color 0.35s var(--d-ease);
+
+		&:hover,
+		&:focus-visible {
+			color: var(--d-accent);
+
+			.back-link__arrow {
+				translate: -5px 0;
+			}
+		}
+	}
+
+	.back-link__arrow {
+		display: inline-block;
+		transition: translate 0.5s var(--d-spring);
+	}
+</style>
