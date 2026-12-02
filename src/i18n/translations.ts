@@ -18,7 +18,6 @@ export const translations = {
 			language: "Language",
 			newTab: "(opens in a new tab)",
 			theme: "Theme",
-			close: "Close",
 			localTime: "Québec",
 		},
 		footer: {
@@ -26,17 +25,12 @@ export const translations = {
 			copyright: "© {year} Jonathan Barbeau",
 		},
 		hero: {
-			title: "Jonathan Barbeau",
 			subtitle: "Algorithmic Artist based in Québec City",
-			cta: "View my Artist Curriculum",
 			ctaHref: "/docs/artist-cv",
-			profileAlt: "Jonathan Barbeau, algorithmic artist",
 			newVariations: "Make your own",
 			fullscreen: "Fullscreen",
 			copyHash: "Copy full hash",
-			tagline: "When something disappears, what happens to its influence?",
 			live: "Live",
-			elapsed: "elapsed",
 			cvLink: "View my artist CV",
 			socialsLabel: "Social networks",
 			bioMore: "Read the full bio",
@@ -52,22 +46,16 @@ export const translations = {
 			metaTitle: "Blog | J Barbeau",
 			metaDescription: "Articles and updates from Jonathan Barbeau — algorithmic art, creative process, exhibitions, and new releases.",
 			loadError: "Unable to load blog posts at this time. Please check back later.",
-			readPost: "Read full post →",
 			viewOnSubstack: "View on Substack ↗",
 			backToBlog: "← Back to all posts",
 			allPosts: "All posts",
-			writtenBy: "By Jonathan Barbeau",
+			posted: "Posted",
 		},
 		recentWork: {
 			sectionTitle: "Recent Work",
-			viewCollection: "View Project",
-			readMore: "Read the statement",
 			notes: "Notes",
 			variationsOf: "Variations of {title}",
-			viewProject: "View Project",
 			redeemHere: "Redeem here!",
-			emailInquiries: "Email me for inquiries",
-			description: "Description",
 			previous: "Previous",
 			next: "Next",
 		},
@@ -109,7 +97,6 @@ export const translations = {
 			language: "Langue",
 			newTab: "(s’ouvre dans un nouvel onglet)",
 			theme: "Thème",
-			close: "Fermer",
 			localTime: "Québec",
 		},
 		footer: {
@@ -117,17 +104,12 @@ export const translations = {
 			copyright: "© {year} Jonathan Barbeau",
 		},
 		hero: {
-			title: "Jonathan Barbeau",
 			subtitle: "Artiste algorithmique basé à Québec",
-			cta: "Voir mon curriculum artiste",
 			ctaHref: "/fr/docs/artist-cv",
-			profileAlt: "Jonathan Barbeau, artiste algorithmique",
 			newVariations: "Créez la vôtre",
 			fullscreen: "Plein écran",
 			copyHash: "Copier le hash",
-			tagline: "Quand quelque chose disparaît, qu’advient-il de son influence ?",
 			live: "En direct",
-			elapsed: "écoulées",
 			cvLink: "Voir mon CV artiste",
 			socialsLabel: "Réseaux sociaux",
 			bioMore: "Lire la bio complète",
@@ -142,22 +124,16 @@ export const translations = {
 			metaTitle: "Blogue | J Barbeau",
 			metaDescription: "Articles et actualités de Jonathan Barbeau — art algorithmique, processus créatif, expositions et nouvelles œuvres.",
 			loadError: "Impossible de charger les articles pour le moment. Revenez plus tard.",
-			readPost: "Lire l'article →",
 			viewOnSubstack: "Voir sur Substack ↗",
 			backToBlog: "← Tous les articles",
 			allPosts: "Tous les articles",
-			writtenBy: "Par Jonathan Barbeau",
+			posted: "Publié le",
 		},
 		recentWork: {
 			sectionTitle: "Oeuvres récentes",
-			viewCollection: "Voir le projet",
-			readMore: "Lire le texte",
 			notes: "Notes",
 			variationsOf: "Variations de {title}",
-			viewProject: "Voir le projet",
 			redeemHere: "Récupérer ici !",
-			emailInquiries: "Me contacter",
-			description: "Description",
 			previous: "Précédent",
 			next: "Suivant",
 		},
@@ -199,21 +175,15 @@ export type TranslationKey =
 	| "nav.language"
 	| "nav.newTab"
 	| "nav.theme"
-	| "nav.close"
 	| "nav.localTime"
 	| "footer.designed"
 	| "footer.copyright"
-	| "hero.title"
 	| "hero.subtitle"
-	| "hero.cta"
 	| "hero.ctaHref"
-	| "hero.profileAlt"
 	| "hero.newVariations"
 	| "hero.fullscreen"
 	| "hero.copyHash"
-	| "hero.tagline"
 	| "hero.live"
-	| "hero.elapsed"
 	| "hero.cvLink"
 	| "hero.socialsLabel"
 	| "hero.bioMore"
@@ -224,20 +194,14 @@ export type TranslationKey =
 	| "blog.metaTitle"
 	| "blog.metaDescription"
 	| "blog.loadError"
-	| "blog.readPost"
 	| "blog.viewOnSubstack"
 	| "blog.backToBlog"
 	| "blog.allPosts"
-	| "blog.writtenBy"
+	| "blog.posted"
 	| "recentWork.sectionTitle"
-	| "recentWork.viewCollection"
-	| "recentWork.readMore"
 	| "recentWork.notes"
 	| "recentWork.variationsOf"
-	| "recentWork.viewProject"
 	| "recentWork.redeemHere"
-	| "recentWork.emailInquiries"
-	| "recentWork.description"
 	| "recentWork.previous"
 	| "recentWork.next"
 	| "work.explore"

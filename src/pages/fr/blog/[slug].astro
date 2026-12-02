@@ -32,10 +32,6 @@ const formattedDate = pubDate.toLocaleDateString("fr-CA", {
 
 const ogImage = image || "/assets/og/profile.webp";
 
-// Camera date stamp, same as the blog row it morphs from: ’25 07 30
-const pad = (n: number) => String(n).padStart(2, "0");
-const stamp = `’${pad(pubDate.getFullYear() % 100)} ${pad(pubDate.getMonth() + 1)} ${pad(pubDate.getDate())}`;
-
 // Shared with the blog card so title, date and cover morph from the listing
 const vtName = `post-${String(Astro.params.slug).replace(/[^a-z0-9-]/gi, "-")}`;
 
@@ -57,8 +53,9 @@ const coverKey = image?.match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[
 			}
 			<h1 class="blog-single__title" data-split-text="words" style={`view-transition-name: ${vtName}`}>{title}</h1>
 			<div class="blog-single__meta" data-reveal>
-				<time class="blog-single__date" datetime={pubDate.toISOString()} style={`view-transition-name: date-${vtName}`}>{stamp}</time>
-				<span class="blog-single__longdate">{formattedDate}</span>
+				<p class="blog-single__date" style={`view-transition-name: date-${vtName}`}>
+					<span class="blog-single__posted">{t("fr", "blog.posted")}</span> <time datetime={pubDate.toISOString().slice(0, 10)}>{formattedDate}</time>
+				</p>
 				<a href={substackUrl} target="_blank" rel="noopener noreferrer" class="blog-single__substack-link">{t("fr", "blog.viewOnSubstack")}</a>
 			</div>
 			<div class="blog-single__content" data-reveal-children>

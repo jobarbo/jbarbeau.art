@@ -9,7 +9,9 @@ import BackLink from "../BackLink.astro";
 import CollectionPreviewLightbox from "../CollectionPreviewLightbox.astro";
 import {t, type Locale} from "../../i18n";
 import {pick} from "../../functions/markdown";
-import {workHref, workStamp, workVenue, vtName} from "../../functions/work";
+import {workHref, workYear, vtName} from "../../functions/work";
+import sharp from "sharp";
+import path from "node:path";
 
 type Work = CollectionEntry<"project">;
 type Block = NonNullable<Work["data"]["blocks"]>[number];
@@ -28,10 +30,17 @@ const pad = (n: number) => String(n).padStart(2, "0");
 const {data} = work;
 
 const excerpt = pick(fr, data.excerpt ?? "", data.excerptFr);
-const venue = workVenue(work, locale);
-const {date, stamp} = workStamp(work);
-const longDate = date.toLocaleDateString(fr ? "fr-CA" : "en-US", {year: "numeric", month: "long"});
+const {year} = workYear(work);
 const cover = data.cover || data.image;
+// The cover's proportions, read at build time: the image is sized from its ratio,
+// not its pixel size, so a small file fills the hero like the others
+const coverSize = cover
+	? await sharp(path.join(process.cwd(), "public", cover))
+			.metadata()
+			.then(({width, height}) => ({width, height}))
+			.catch(() => ({width: undefined, height: undefined}))
+	: {width: undefined, height: undefined};
+const coverRatio = coverSize.width && coverSize.height ? coverSize.width / coverSize.height : undefined;
 const hasUrl = Boolean(data.url) && data.url !== "undefined";
 const vt = vtName(work);
 const home = fr ? "/fr/" : "/";
@@ -64,16 +73,12 @@ const facts = factsBlock?.items.map((item) => ({label: pick(fr, item.label, item
 						{/* mobile only: the index joins the stamp's line (the column above is hidden) */}
 						{/* same name as the column index: only one of the two is displayed, so only one is captured */}
 						<span class='work__index work__index--inline' aria-hidden='true' data-reveal style={`view-transition-name: index-${vt}`}>{pad(index)}</span>
-						<time class='work__stamp' data-reveal datetime={date.toISOString().slice(0, 10)} style={`view-transition-name: date-${vt}`}>{stamp}</time>
+						<time class='work__stamp' data-reveal datetime={year} style={`view-transition-name: date-${vt}`}>{year}</time>
 					</div>
 					<h1 class='work__title' data-split-text='words' style={`view-transition-name: ${vt}; --title-chars: ${titleChars}`}>{data.title}</h1>
 					{excerpt && <p class='work__excerpt' data-reveal>{excerpt}</p>}
 				</div>
 				<div class='work__aside' data-reveal>
-					<p class='work__date'>
-						{longDate}
-						{venue && <span class='work__venue'> · {venue}</span>}
-					</p>
 					{
 						facts.length > 0 && (
 							<dl class='work__facts' aria-label={t(locale, "work.facts")}>
@@ -106,8 +111,8 @@ const facts = factsBlock?.items.map((item) => ({label: pick(fr, item.label, item
 			</div>
 			{
 				cover && (
-					<div class='work__cover' data-reveal='media'>
-						<img src={cover} alt='' loading='eager' fetchpriority='high' decoding='async' />
+					<div class='work__cover' data-reveal='media' style={coverRatio ? `--cover-ratio: ${coverRatio}` : undefined}>
+						<img src={cover} alt='' width={coverSize.width} height={coverSize.height} loading='eager' fetchpriority='high' decoding='async' />
 					</div>
 				)
 			}

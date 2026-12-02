@@ -1,5 +1,6 @@
 ---
 import {Image} from "astro:assets";
+import {t, type Locale} from "../i18n";
 
 interface Props {
 	title: string;
@@ -25,10 +26,10 @@ const newTab = locale === "fr" ? "(s’ouvre dans un nouvel onglet)" : "(opens i
 // same names as the single's cover / <h1> / date, so they morph between the two pages
 const vtName = `post-${slug.replace(/[^a-z0-9-]/gi, "-")}`;
 
-// Camera date stamp, like the collections on the home page: ’25 07 30
+// Publication date, written out with a "Posted" label: series only show a year,
+// so a full date with a verb never reads as a work's release date
 const pad = (n: number) => String(n).padStart(2, "0");
 const date = new Date(pubDate);
-const stamp = `’${pad(date.getFullYear() % 100)} ${pad(date.getMonth() + 1)} ${pad(date.getDate())}`;
 const longDate = date.toLocaleDateString(locale === "fr" ? "fr-CA" : "en-US", {year: "numeric", month: "long", day: "numeric"});
 ---
 
@@ -46,7 +47,9 @@ const longDate = date.toLocaleDateString(locale === "fr" ? "fr-CA" : "en-US", {y
 			<h2 class="post-row__title" style={`view-transition-name: ${vtName}`}>
 				<a href={`${basePath}/${slug}`} class="post-row__link">{title}</a>
 			</h2>
-			<time class="post-row__stamp" datetime={date.toISOString()} title={longDate} style={`view-transition-name: date-${vtName}`}>{stamp}</time>
+			<p class="post-row__stamp" style={`view-transition-name: date-${vtName}`}>
+				<span class="post-row__posted">{t(locale as Locale, "blog.posted")}</span> <time datetime={date.toISOString().slice(0, 10)}>{longDate}</time>
+			</p>
 		</header>
 		{excerpt && <p class="post-row__excerpt" data-reveal>{excerpt}</p>}
 		<div class="post-row__actions" data-reveal>

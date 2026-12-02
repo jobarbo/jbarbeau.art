@@ -3,7 +3,7 @@ import type {CollectionEntry} from "astro:content";
 import Slider from "./Slider.astro";
 import {t, type Locale} from "../i18n";
 import {pick} from "../functions/markdown";
-import {workHref, workStamp, workVenue, vtName} from "../functions/work";
+import {workHref, workYear, workVenue, vtName} from "../functions/work";
 
 interface Props {
 	work: CollectionEntry<"project">;
@@ -15,10 +15,9 @@ const {work, locale = "en", index} = Astro.props;
 const fr = locale === "fr";
 const pad = (n: number) => String(n).padStart(2, "0");
 
-const hasUrl = Boolean(work.data.url) && work.data.url !== "undefined";
 const excerpt = pick(fr, work.data.excerpt ?? "", work.data.excerptFr);
 const venue = workVenue(work, locale);
-const {date, stamp} = workStamp(work);
+const {year} = workYear(work);
 const href = work.data.hasPage ? workHref(work, locale) : null;
 const vt = vtName(work);
 
@@ -32,7 +31,7 @@ const images = work.data.images ?? [];
 			<h3 class='piece__title' style={`view-transition-name: ${vt}`}>
 				{href ? <a class='piece__title-link' href={href}>{work.data.title}</a> : work.data.title}
 			</h3>
-			<time class='piece__stamp' datetime={date.toISOString().slice(0, 10)} style={`view-transition-name: date-${vt}`}>{stamp}</time>
+			<time class='piece__stamp' datetime={year} style={`view-transition-name: date-${vt}`}>{year}</time>
 		</header>
 
 		<div class='piece__meta' data-reveal>
@@ -46,13 +45,6 @@ const images = work.data.images ?? [];
 					href && (
 						<a class='piece__link piece__link--primary' href={href}>
 							<span>{t(locale, "work.explore")}</span> <span class='piece__link-arrow' aria-hidden='true'>→</span>
-						</a>
-					)
-				}
-				{
-					hasUrl && (
-						<a class='piece__link' href={work.data.url} target='_blank' rel='noopener'>
-							<span>{t(locale, "work.viewCollection")}</span> <span class='piece__link-arrow piece__link-arrow--out' aria-hidden='true'>↗</span>
 						</a>
 					)
 				}

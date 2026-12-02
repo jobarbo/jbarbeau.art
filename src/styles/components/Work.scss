@@ -168,18 +168,6 @@
 	border-top: 1px solid var(--d-line);
 }
 
-.work__date {
-	margin: 0;
-	font-family: var(--d-font-mono);
-	font-size: calc(13 * var(--px));
-	line-height: 1.5;
-	color: var(--d-muted);
-
-	&::first-letter {
-		text-transform: uppercase;
-	}
-}
-
 // the cartel: compact label / value rows
 .work__facts {
 	display: grid;
@@ -249,12 +237,15 @@
 	justify-content: flex-end;
 	min-width: 0;
 
+	// the whole hero fits the first screen
+	--cover-h: min(80vh, calc(860 * var(--px)));
+
 	img {
 		display: block;
-		width: auto;
-		max-width: 100%;
-		// the whole hero fits the first screen
-		max-height: min(80vh, calc(860 * var(--px)));
+		// sized from the ratio, not the file's pixels: as tall as the cap allows,
+		// unless the column is too narrow (landscape covers)
+		width: min(100%, calc(var(--cover-h) * var(--cover-ratio, 1)));
+		height: auto;
 		border-radius: 10px;
 		background: var(--d-dot);
 		box-shadow: var(--d-glow);
@@ -263,9 +254,7 @@
 	@media (max-width: 1024px) {
 		justify-content: flex-start;
 
-		img {
-			max-height: 70vh;
-		}
+		--cover-h: 70vh;
 	}
 }
 

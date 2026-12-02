@@ -97,7 +97,7 @@ const project = defineCollection({
 		publishDate: z.coerce.date(),
 		subtitle: z.string().optional(),
 		subtitleFr: z.string().optional(),
-		description: z.string(),
+		description: z.string().optional(),
 		descriptionFr: z.string().optional(),
 		excerpt: z.string().optional(),
 		excerptFr: z.string().optional(),
@@ -105,7 +105,6 @@ const project = defineCollection({
 		isRedeemable: z.boolean().optional(),
 		redeemUrl: z.string().optional(),
 		images: z.array(z.string()).optional(),
-		slider: z.array(z.string()).optional(),
 		image: z.string().optional(),
 		// collection page
 		hasPage: z.boolean().default(true),

@@ -35,10 +35,9 @@ collections:
       - {label: "Title", name: "title", widget: "string"}
       - {label: "Slug", name: "slug", widget: "string"}
       - {label: "Publish Date", name: "publishDate", widget: "datetime"}
-      - {label: "Collection", name: "collection", widget: "hidden", default: "project"}
       - {label: "Subtitle", name: "subtitle", widget: "string", required: false}
       - {label: "Subtitle (French)", name: "subtitleFr", widget: "string", required: false}
-      - {label: "Description", name: "description", widget: "markdown", required: true}
+      - {label: "Description", name: "description", widget: "markdown", required: false, hint: "Only shown when the page has no blocks"}
       - {label: "Description (French)", name: "descriptionFr", widget: "markdown", required: false}
       - {label: "Excerpt (one line, home page)", name: "excerpt", widget: "string", required: false}
       - {label: "Excerpt (French)", name: "excerptFr", widget: "string", required: false}
@@ -65,15 +64,6 @@ collections:
           media_folder: "/public/assets/{{fields.slug}}"
           public_folder: "/assets/{{fields.slug}}"
           allow_multiple: false
-      - label: "Slider Configuration (Number of slides visible per screen size)"
-        name: "slider"
-        widget: "list"
-        required: false
-        field:
-          label: "Number of slides"
-          name: "image"
-          widget: "string"
-          hint: "Enter numbers in order: [Large screens >900px, Medium screens 500px-900px, Small screens <500px]"
       # ---------- Collection page (/work/<slug>) ----------
       - {label: "Has its own page", name: "hasPage", widget: "boolean", default: true, required: false, hint: "Off: the collection stays on the home page only"}
       - {label: "Page cover (defaults to Project Image)", name: "cover", widget: "image", required: false, media_folder: "/public/assets/{{fields.slug}}", public_folder: "/assets/{{fields.slug}}", choose_url: true}

@@ -2,31 +2,8 @@
 title: Jeu de Ligne
 slug: jeudeligne
 publishDate: 2023-06-15 12:00:00
-collection: project
 subtitle: June 2023 - 256art.com
 subtitleFr: Juin 2023 - 256art.com
-description: >-
-  The story of 'Jeu de ligne' began in June 2022 as an exploration of particle systems and flow fields using p5.js. After a month of tinkering, the project stalled — it lacked direction, and the default noise function kept pulling the particles into repetitive, predictable patterns. The idea was shelved for nearly a year.
-
-
-  In April 2023, the project was reopened with fresh eyes. A new approach to the underlying motion system transformed what had been a fluid, organic flow into something far more restrained — particles no longer drifted freely across the canvas but moved in discrete, deliberate steps. When a particle reached the boundary of its zone, it would stop and stay, slowly building up into a sharp edge. Over time, those edges became lines. Those lines became the work. A happy accident turned into the defining gesture of the collection.
-
-
-  The name came late, just a week before release. While searching for something that felt right, I stumbled upon a painting by Marcel Barbeau — a founding member of Les Automatistes, the influential Montreal collective of the 1940s alongside Paul-Émile Borduas and Jean-Paul Riopelle. His painting, also titled 'Jeu de ligne', struck the same balance I was reaching for: structured and organized, yet full of color and playful energy. The name was an immediate fit.
-
-
-  'Jeu de ligne' was released as a limited collection of 300 editions on 256art.com in June 2023. The 16×22 format, a departure from the typical 1:1 square, gave the composition room to breathe. Each output carries its own narrative — a unique arrangement of lines, complexity, and palette that invites the viewer to name what they see.
-descriptionFr: >-
-  L'histoire de « Jeu de ligne » commence en juin 2022, comme une exploration des systèmes de particules et des champs de flux avec p5.js. Après un mois d'expérimentations, le projet s'enlise — il manque de direction, et la fonction de bruit par défaut entraîne les particules dans des structures répétitives et prévisibles. L'idée est mise de côté pendant près d'un an.
-
-
-  En avril 2023, le projet est rouvert avec un regard neuf. Une nouvelle approche du mouvement transforme ce qui était un flux fluide et organique en quelque chose de bien plus retenu — les particules ne dérivent plus librement sur la toile, mais avancent par étapes précises et mesurées. Lorsqu'une particule atteint la limite de sa zone, elle s'arrête et reste là, s'accumulant lentement en un contour net. Avec le temps, ces contours deviennent des lignes. Ces lignes deviennent l'œuvre. Un heureux accident s'est transformé en geste fondateur de la collection.
-
-
-  Le nom est venu tard, à une semaine de la mise en ligne. En cherchant quelque chose qui sonne juste, je tombe sur une peinture de Marcel Barbeau — membre fondateur des Automatistes, le collectif montréalais des années 1940, aux côtés de Paul-Émile Borduas et de Jean-Paul Riopelle. Sa toile, elle aussi intitulée « Jeu de ligne », touche au même équilibre que je cherchais : structurée et organisée, mais pleine de couleur et d'énergie ludique. Le nom s'impose immédiatement.
-
-
-  « Jeu de ligne » est lancée en juin 2023 sur 256art.com en édition limitée de 300 exemplaires. Le format 16×22, une rupture avec le carré 1:1 habituel, offre à la composition de l'espace pour respirer. Chaque sortie porte son propre récit — un agencement unique de lignes, de complexité et de palette qui invite le spectateur à nommer ce qu'il voit.
 excerpt: "A happy accident turned into the defining gesture of the collection."
 excerptFr: "Un heureux accident s'est transformé en geste fondateur de la collection."
 url: https://www.raster.art/artwork/jeu-de-ligne-by-jonathan-barbeau
@@ -41,10 +18,6 @@ images:
   - /assets/jeudeligne/jdl5.webp
   - /assets/jeudeligne/jdl6.webp
   - /assets/jeudeligne/jdl7.webp
-slider:
-  - "4"
-  - "3"
-  - "2"
 blocks:
   - type: textImage
     heading: Shelved
@@ -136,7 +109,6 @@ blocks:
       « Jeu de ligne » reste mon projet préféré. Son style est clairement défini, et c'est le moment où mon style d'artiste a commencé à prendre forme. Il est aussi devenu un tremplin : EX-LIBRIS, STARMAP et, des années plus tard, Ex-Linea ont tous poussé sur des branches de ce même code. Un projet qui semble bloqué aujourd'hui peut très bien s'épanouir plus tard.
   - type: facts
     items:
-      - {label: Year, labelFr: Année, value: "2023"}
       - {label: Platform, labelFr: Plateforme, value: 256ART}
       - {label: Editions, labelFr: Éditions, value: "300"}
       - {label: Format, labelFr: Format, value: "16×22"}

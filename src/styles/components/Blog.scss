@@ -179,9 +179,15 @@
 }
 
 .post-row__stamp {
+	margin: 0;
 	font-family: var(--d-font-mono);
 	font-size: calc(13 * var(--px));
 	color: var(--d-stamp);
+}
+
+// "Posted": marks the date as a publication date, never a work's release
+.post-row__posted {
+	color: var(--d-muted);
 }
 
 .post-row__excerpt {

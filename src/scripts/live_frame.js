@@ -88,7 +88,6 @@ export class LiveFrame {
 		const [w, h] = ratio.split("/").map(Number);
 		const frame = this.canvas?.closest("[data-live-ar]") ?? this.canvas?.parentElement;
 		if (frame && w && h) frame.style.setProperty("--ar", String(w / h));
-		document.dispatchEvent(new CustomEvent("liveframe:seed"));
 	}
 
 	openInNewTab() {

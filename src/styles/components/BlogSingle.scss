@@ -81,10 +81,12 @@
 }
 
 .blog-single__date {
+	margin: 0;
 	color: var(--d-stamp);
 }
 
-.blog-single__longdate {
+// "Posted": marks the date as a publication date, never a work's release
+.blog-single__posted {
 	color: var(--d-muted);
 }
 

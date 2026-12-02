@@ -6,8 +6,6 @@ import {taglines} from "../data/taglines";
 import {bio} from "../data/bio";
 
 interface Props {
-	/** Kept for API compatibility with the pages (not displayed in the 2026 layout) */
-	profileImage?: string;
 	locale?: Locale;
 }
 
@@ -35,7 +33,6 @@ const {locale = "en"} = Astro.props;
 				<div class='hero__cartel' data-reveal>
 					<div class='hero__cartel-top'>
 						<span class='hero__live'>● {t(locale, "hero.live")}</span>
-						<span><span data-elapsed>00:00:00</span> {t(locale, "hero.elapsed")}</span>
 					</div>
 					<p class='hero__iframe-name' data-project-name></p>
 					<div class='hero__hash'>
@@ -101,19 +98,3 @@ const {locale = "en"} = Astro.props;
 
 <script src='/src/scripts/live_frame.js'></script>
 <script src='../scripts/unfold.ts'></script>
-<script>
-	// Time elapsed since the current seed was born
-	const elapsed = document.querySelector("[data-elapsed]");
-	const pad = (n: number) => String(n).padStart(2, "0");
-	let born = Date.now();
-	document.addEventListener("liveframe:seed", () => (born = Date.now()));
-
-	const tick = () => {
-		if (elapsed) {
-			const s = Math.floor((Date.now() - born) / 1000);
-			elapsed.textContent = `${pad(Math.floor(s / 3600))}:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}`;
-		}
-	};
-	tick();
-	setInterval(tick, 1000);
-</script>

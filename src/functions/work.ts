@@ -3,15 +3,13 @@ import type {Locale} from "../i18n";
 
 type Work = CollectionEntry<"project">;
 
-const pad = (n: number) => String(n).padStart(2, "0");
-
 /** /work/<slug> or /fr/work/<slug> */
 export const workHref = (work: Work, locale: Locale = "en") => `${locale === "fr" ? "/fr" : ""}/work/${work.id}`;
 
-/** Camera date stamp from the publish date: ’24 03 07 */
-export const workStamp = (work: Work) => {
+/** Release year: a series shows only its year (blog posts show a full "Posted" date) */
+export const workYear = (work: Work) => {
 	const date = new Date(work.data.publishDate);
-	return {date, stamp: `’${pad(date.getFullYear() % 100)} ${pad(date.getMonth() + 1)} ${pad(date.getDate())}`};
+	return {date, year: String(date.getFullYear())};
 };
 
 /** "March 2024 - Show: Under Neith - Hosted by: Foundation" → "Under Neith · Foundation" */
