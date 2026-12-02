@@ -81,6 +81,11 @@ const isProd = import.meta.env.PROD;
 			// to the new size (and the new one from the old size), and the two hand over quickly.
 			addEventListener("pageswap", function (e) {
 				if (!e.viewTransition) return;
+				// the sidebar's lit collection: the next page starts from it (Sidebar.astro)
+				var active = document.querySelector(".sidebar__item.is-active");
+				try {
+					sessionStorage.setItem("sb-active", active ? active.dataset.slug || "" : "");
+				} catch (_) {}
 				var sizes = {};
 				document.querySelectorAll("[style*='view-transition-name']").forEach(function (el) {
 					var name = el.style.viewTransitionName;

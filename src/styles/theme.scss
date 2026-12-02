@@ -118,11 +118,6 @@ body {
 .sidebar__foot {
 	view-transition-name: sb-foot;
 }
-// the cursor travels to the new page's current item instead of fading in place
-.sidebar__cursor {
-	view-transition-name: sb-cursor;
-}
-
 .shell__content {
 	view-transition-name: content;
 }
@@ -160,7 +155,10 @@ body {
 	animation: vt-in 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.06s both;
 }
 
-// Sidebar blocks: a short cross-fade (only visible when the text changes)
+// Sidebar blocks: persistent. No cross-fade, no morph: the old snapshot is dropped
+// and the new one (live) shows from the first frame. What changes between pages —
+// the lit collection, the cursor — is animated in the page itself with the regular
+// CSS transitions (Sidebar.astro starts on the previous page's state, then moves on).
 ::view-transition-group(sidebar),
 ::view-transition-group(sb-bar),
 ::view-transition-group(sb-live),
@@ -168,11 +166,26 @@ body {
 ::view-transition-group(sb-links),
 ::view-transition-group(sb-settings),
 ::view-transition-group(sb-foot) {
-	animation-duration: 0.4s;
+	animation: none;
 }
-::view-transition-group(sb-cursor) {
-	animation-duration: 0.7s;
-	animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+::view-transition-old(sidebar),
+::view-transition-old(sb-bar),
+::view-transition-old(sb-live),
+::view-transition-old(sb-collections),
+::view-transition-old(sb-links),
+::view-transition-old(sb-settings),
+::view-transition-old(sb-foot) {
+	animation: none;
+	opacity: 0;
+}
+::view-transition-new(sidebar),
+::view-transition-new(sb-bar),
+::view-transition-new(sb-live),
+::view-transition-new(sb-collections),
+::view-transition-new(sb-links),
+::view-transition-new(sb-settings),
+::view-transition-new(sb-foot) {
+	animation: none;
 }
 
 // Shared elements (titles, dates): the group morphs position/size; the two

@@ -83,6 +83,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
 							<a
 								href={s.href}
 								class:list={["sidebar__item", {"is-active": s.slug === currentWork}]}
+								data-slug={s.slug}
 								aria-current={s.slug === currentWork ? "page" : undefined}
 								data-spy={onHome ? "" : undefined}
 							>
@@ -94,7 +95,9 @@ const pad = (n: number) => String(n).padStart(2, "0");
 					))
 				}
 			</ul>
-			<span class='sidebar__cursor' data-cursor data-reveal='pop' aria-hidden='true'></span>
+			{/* no data-reveal: GSAP would fold the cursor's `translate` into its transform and
+			    clear it at the end; its pop-in is a CSS animation instead (Sidebar.scss) */}
+			<span class='sidebar__cursor' data-cursor aria-hidden='true'></span>
 		</nav>
 
 		<nav class='sidebar__nav' aria-label='Site'>
@@ -183,29 +186,130 @@ const pad = (n: number) => String(n).padStart(2, "0");
 		var link = sidebar.querySelector(".sidebar__item.is-active");
 		if (!link && location.hash) link = sidebar.querySelector('.sidebar__item[href$="' + CSS.escape(location.hash) + '"]');
 		var cursor = sidebar.querySelector("[data-cursor]");
-		if (link && cursor && cursor.offsetParent) {
-			var y = link.offsetTop + link.offsetHeight / 2;
+		if (!cursor || !cursor.offsetParent) return;
+		var list = sidebar.querySelector(".sidebar__collections");
+		var place = function (item) {
+			// summed up to the collections box: a transformed <li> (mid-reveal) becomes an
+			// offsetParent of its own, so item.offsetTop alone can read 0
+			var y = item.offsetHeight / 2;
+			for (var n = item; n && n !== list; n = n.offsetParent) y += n.offsetTop;
 			cursor.dataset.y = String(y);
 			cursor.style.translate = "0 " + y + "px";
-			cursor.classList.add("is-placed");
+		};
+
+		// Arriving through a view transition, the sidebar is shown as is (theme.scss): to read
+		// as one persistent sidebar, it starts on the previous page's lit collection (saved
+		// on pageswap, Layout.astro) and moves to this page's one right after the first frame,
+		// so the regular CSS transitions play — the title's colour and nudge, the cursor's travel.
+		var prevSlug = null;
+		try {
+			prevSlug = sessionStorage.getItem("sb-active");
+			sessionStorage.removeItem("sb-active");
+		} catch (_) {}
+		var prev = prevSlug ? sidebar.querySelector('.sidebar__item[data-slug="' + CSS.escape(prevSlug) + '"]') : null;
+		var animate = prevSlug !== null && prev !== link && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+		if (!animate) {
+			if (link) {
+				place(link);
+				cursor.classList.add("is-placed");
+			}
+			return;
 		}
+
+		// the first frame: the previous state (or no cursor at all)
+		if (link) link.classList.remove("is-active");
+		if (prev) prev.classList.add("is-active");
+		place(prev || link);
+		cursor.classList.add("is-placed");
+		if (!prev) cursor.classList.add("is-away");
+
+		requestAnimationFrame(function () {
+			requestAnimationFrame(function () {
+				if (prev) prev.classList.remove("is-active");
+				if (!link) {
+					cursor.classList.add("is-away"); // no current collection here: the cursor fades out
+					return;
+				}
+				link.classList.add("is-active");
+				if (prev) {
+					cursor.classList.add("is-moving");
+					setTimeout(function () {
+						cursor.classList.remove("is-moving");
+					}, 260);
+				}
+				cursor.classList.remove("is-away"); // no previous collection: the cursor pops in
+				place(link);
+			});
+		});
 	})();
 </script>
 
 <script>
-	// Mobile menu
+	import {gsap} from "gsap";
+
+	// Mobile menu — in the site's motion language (src/scripts/reveal.js):
+	// the panel is unveiled like an image (a clip sliding open, expo.inOut), then its
+	// rows rise in and de-blur one after another. Closing plays it back, faster.
 	const sidebar = document.querySelector<HTMLElement>("[data-sidebar]");
 	const toggle = document.querySelector<HTMLButtonElement>("[data-sidebar-toggle]");
-	toggle?.addEventListener("click", () => {
-		const open = sidebar?.classList.toggle("is-open") ?? false;
-		toggle.setAttribute("aria-expanded", String(open));
+	const panel = sidebar?.querySelector<HTMLElement>(".sidebar__panel");
+	const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+	const rows = () =>
+		panel?.querySelectorAll<HTMLElement>(
+			".sidebar__live, .sidebar__label, .sidebar__collections li, .sidebar__links li, .sidebar__setting, .sidebar__foot > *",
+		) ?? [];
+	let menuTl: gsap.core.Timeline | undefined;
+	let menuOpen = false;
+
+	const setMenu = (open: boolean) => {
+		if (!sidebar || !panel || open === menuOpen) return;
+		menuOpen = open;
+		toggle?.setAttribute("aria-expanded", String(open));
+		// the page behind doesn't scroll while the menu covers it
+		document.documentElement.classList.toggle("menu-open", open);
+		menuTl?.kill();
+
+		if (open) {
+			sidebar.classList.add("is-open");
+			if (reducedMotion) return;
+			menuTl = gsap
+				.timeline()
+				.fromTo(
+					panel,
+					{clipPath: "inset(0% 0% 100% 0%)"},
+					{clipPath: "inset(0% 0% 0% 0%)", duration: 0.8, ease: "expo.inOut", clearProps: "clipPath"},
+				)
+				.fromTo(
+					rows(),
+					{opacity: 0, y: 28, filter: "blur(6px)"},
+					{opacity: 1, y: 0, filter: "blur(0px)", duration: 0.9, ease: "expo.out", stagger: 0.04, clearProps: "opacity,transform,filter"},
+					0.3,
+				);
+		} else {
+			const done = () => {
+				sidebar.classList.remove("is-open");
+				gsap.set([panel, ...rows()], {clearProps: "clipPath,opacity,transform,filter"});
+			};
+			if (reducedMotion) return done();
+			menuTl = gsap
+				.timeline({onComplete: done})
+				.to(rows(), {opacity: 0, y: -12, filter: "blur(4px)", duration: 0.3, ease: "power2.in", stagger: {each: 0.015, from: "end"}})
+				.to(panel, {clipPath: "inset(0% 0% 100% 0%)", duration: 0.55, ease: "expo.inOut"}, 0.12);
+		}
+	};
+
+	toggle?.addEventListener("click", () => setMenu(!menuOpen));
+	// a link leaves the page (or scrolls it): close, and free the scroll right away
+	sidebar?.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+	addEventListener("keydown", (e) => {
+		if (e.key === "Escape" && menuOpen) {
+			setMenu(false);
+			toggle?.focus();
+		}
 	});
-	sidebar?.querySelectorAll("a").forEach((a) =>
-		a.addEventListener("click", () => {
-			sidebar.classList.remove("is-open");
-			toggle?.setAttribute("aria-expanded", "false");
-		}),
-	);
+	// back to the desktop layout: the panel is a column again, nothing to close
+	matchMedia("(min-width: 1025px)").addEventListener("change", (e) => e.matches && setMenu(false));
 
 	// Day / night — MainHead persists the class to localStorage
 	const themeBtns = document.querySelectorAll<HTMLButtonElement>("[data-theme-set]");
@@ -276,7 +380,19 @@ const pad = (n: number) => String(n).padStart(2, "0");
 	// stretching while it moves (`translate` and `scale` animate separately)
 	const cursor = document.querySelector<HTMLElement>("[data-cursor]");
 	let moveTimer = 0;
-	const moveCursor = (link: HTMLAnchorElement | undefined) => {
+	// The item's centre within the collections box (where the cursor is positioned).
+	// Summed along the offsetParent chain: while the reveal moves a <li> with a transform,
+	// that <li> becomes the item's offsetParent and link.offsetTop alone would read 0.
+	const cursorBox = document.querySelector<HTMLElement>(".sidebar__collections");
+	const itemCenter = (link: HTMLElement) => {
+		let y = link.offsetHeight / 2;
+		for (let n: HTMLElement | null = link; n && n !== cursorBox; n = n.offsetParent as HTMLElement | null) y += n.offsetTop;
+		return y;
+	};
+
+	// `instant`: a layout correction (styles or fonts arriving, a resize) — the cursor
+	// jumps to the right spot instead of travelling there
+	const moveCursor = (link: HTMLAnchorElement | undefined, instant = false) => {
 		if (!cursor || !link) return;
 		// the live work sits outside the timeline: the cursor fades out and
 		// reappears in place (no travel) when a collection becomes current again
@@ -287,10 +403,18 @@ const pad = (n: number) => String(n).padStart(2, "0");
 		if (cursor.classList.contains("is-away")) cursor.classList.remove("is-away", "is-placed");
 		const dot = link.querySelector<HTMLElement>(".sidebar__dot");
 		if (!dot || !cursor.offsetParent) return;
-		const y = link.offsetTop + link.offsetHeight / 2;
+		const y = itemCenter(link);
 		const first = !cursor.classList.contains("is-placed");
 		const from = parseFloat(cursor.dataset.y ?? String(y));
 		cursor.dataset.y = String(y);
+		if (instant && !first) {
+			if (Math.abs(from - y) < 0.5) return;
+			cursor.style.transition = "none";
+			cursor.style.translate = `0 ${y}px`;
+			cursor.getBoundingClientRect(); // commit the jump before restoring the transitions
+			cursor.style.transition = "";
+			return;
+		}
 		cursor.style.translate = `0 ${y}px`;
 		if (first) {
 			cursor.getBoundingClientRect(); // commit position before enabling transitions
@@ -315,11 +439,6 @@ const pad = (n: number) => String(n).padStart(2, "0");
 				} else a.removeAttribute("aria-current");
 			});
 
-		// keep the cursor on its item when the layout changes (mobile panel, resize)
-		new ResizeObserver(() => moveCursor(itemLinks.find((a) => a.classList.contains("is-active")))).observe(
-			document.querySelector(".sidebar__collections")!,
-		);
-
 		// a thin band across the middle of the viewport decides which section is "current"
 		const spy = new IntersectionObserver(
 			(entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
@@ -331,6 +450,17 @@ const pad = (n: number) => String(n).padStart(2, "0");
 		// server-side (the cursor sits on it), other pages leave the cursor hidden
 		moveCursor(document.querySelector<HTMLAnchorElement>(".sidebar__item.is-active") ?? undefined);
 	}
+
+	// The early placement (inline script above) measures the sidebar while the page is
+	// still being parsed: in dev the styles aren't injected yet, and the web fonts change
+	// the label's height once loaded. Re-measure whenever the layout settles or changes
+	// (fonts, load, mobile panel, resize), on every page — not only under the scroll spy.
+	const currentItem = () => sidebar?.querySelector<HTMLAnchorElement>(".sidebar__item.is-active") ?? undefined;
+	const resyncCursor = () => moveCursor(currentItem(), true);
+	const collections = document.querySelector(".sidebar__collections");
+	if (collections) new ResizeObserver(resyncCursor).observe(collections);
+	document.fonts.ready.then(resyncCursor);
+	addEventListener("load", resyncCursor);
 
 	// Mirror the name of the piece playing in the live frame
 	const liveName = document.querySelector("[data-live-name]");
