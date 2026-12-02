@@ -31,11 +31,11 @@ const images = work.data.images ?? [];
 			<h3 class='piece__title' style={`view-transition-name: ${vt}`}>
 				{href ? <a class='piece__title-link' href={href}>{work.data.title}</a> : work.data.title}
 			</h3>
-			<time class='piece__stamp' datetime={year} style={`view-transition-name: date-${vt}`}>{year}</time>
+			<time class='piece__stamp' datetime={year}>{year}</time>
 		</header>
 
 		<div class='piece__meta' data-reveal>
-			{excerpt && <p class='piece__excerpt'>{excerpt}</p>}
+			{excerpt && <p class='piece__excerpt' style={`view-transition-name: excerpt-${vt}`}>{excerpt}</p>}
 			{venue && <p class='piece__venue'>{venue}</p>}
 		</div>
 

@@ -87,6 +87,8 @@ const isProd = import.meta.env.PROD;
 				try {
 					sessionStorage.setItem("sb-active", active ? active.dataset.slug || "" : "");
 				} catch (_) {}
+				// first: it may scroll the page back to its hero, and what follows measures the page as captured
+				handOverCover(e);
 				var sizes = {};
 				document.querySelectorAll("[style*='view-transition-name']").forEach(function (el) {
 					var name = el.style.viewTransitionName;
@@ -98,8 +100,20 @@ const isProd = import.meta.env.PROD;
 					// arriving page lines the old snapshot up with it (alignOldContent)
 					var content = document.querySelector(".shell__content");
 					if (content) sessionStorage.setItem("vt-content-top", String(content.getBoundingClientRect().top));
+					// leaving the home page: where it was scrolled, for the way back (RecentWorkSection.astro)
+					if (document.querySelector("[data-piece]")) sessionStorage.setItem("vt-home-y", String(scrollY));
 				} catch (_) {}
-				handOverCover(e);
+			});
+
+			// A page restored from the back/forward cache keeps its state as it was left (its
+			// scroll, the image named on pageswap) and runs no inline script: drop the hand-off
+			// notes, so they can't apply to a later, unrelated load.
+			addEventListener("pageshow", function (e) {
+				if (!e.persisted) return;
+				try {
+					sessionStorage.removeItem("vt-cover");
+					sessionStorage.removeItem("vt-home-y");
+				} catch (_) {}
 			});
 
 			// Cover hand-off between a home row and its series page: the image showing in
@@ -132,6 +146,13 @@ const isProd = import.meta.env.PROD;
 						img = document.querySelector("[data-work-cover] img");
 						var cover = img && img.closest("[data-work-cover]");
 						if (!cover) return;
+						// read further down the page, the title, date and cover are above the
+						// screen: they would travel from out of sight. Back to the hero first
+						// (instantly, before the capture), so they are seen landing in the row.
+						var hero = document.querySelector(".work__hero");
+						if (hero && hero.getBoundingClientRect().top < -hero.offsetHeight / 3) {
+							window.scrollTo({top: 0, behavior: "instant"});
+						}
 						slug = cover.dataset.slug;
 						vt = cover.dataset.vt;
 					}

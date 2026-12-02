@@ -16,17 +16,35 @@ const count = String(projects.length).padStart(2, "0");
 	<ol class='works__list'>
 		{projects.map((work, i) => <RecentWork work={work} locale={locale} index={i + 1} />)}
 	</ol>
-	{/* back from a series page: its cover lands on the same image in the row's slider (Layout.astro) */}
+	{/*
+	  Back from a series page (the browser's back button or "← All series"): before the
+	  first frame, the page is already scrolled where it will settle and the series' cover
+	  lands on the same image in its row's slider (Layout.astro). The view transition reads
+	  where things are on that first frame: a scroll arriving later (smooth anchor scroll,
+	  scroll restoration) would send the title, date and cover to the wrong spot.
+	*/}
 	<script is:inline>
 		(function () {
 			try {
 				var h = JSON.parse(sessionStorage.getItem("vt-cover") || "null");
+				var homeY = parseFloat(sessionStorage.getItem("vt-home-y") || "");
 				sessionStorage.removeItem("vt-cover");
-				var row = h && document.getElementById(h.slug);
-				var track = row && row.querySelector("[data-track]");
+				sessionStorage.removeItem("vt-home-y");
+				var nav = performance.getEntriesByType("navigation")[0];
+				var back = nav && nav.type === "back_forward";
+				// a reload is not a way back: leave the page where the browser puts it
+				if (nav && nav.type === "reload") return;
+				var id = h ? h.slug : decodeURIComponent(location.hash.slice(1));
+				var row = id && document.getElementById(id);
+				if (!row || !row.hasAttribute("data-piece")) return;
+
+				// scroll: back → where the visitor left the page; a link (/#slug) → the row
+				if (back && !isNaN(homeY)) window.scrollTo({top: homeY, behavior: "instant"});
+				else row.scrollIntoView({behavior: "instant", block: "start"});
+
+				var track = h && row.querySelector("[data-track]");
 				if (!track) return;
-				var imgs = Array.from(track.querySelectorAll("img"));
-				var img = imgs.find(function (el) {
+				var img = Array.from(track.querySelectorAll("img")).find(function (el) {
 					return el.getAttribute("src") === h.src;
 				});
 				if (!img) return;

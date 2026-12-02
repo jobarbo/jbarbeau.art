@@ -6,7 +6,9 @@
 // visitor (wheel, touch, keys, pointer) hands control back to them.
 
 const id = decodeURIComponent(location.hash.slice(1));
-const target = id ? document.getElementById(id) : null;
+// back / forward: the browser (or RecentWorkSection.astro) restores where the visitor was
+const nav = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+const target = id && nav?.type !== "back_forward" ? document.getElementById(id) : null;
 
 if (target) {
 	let done = false;

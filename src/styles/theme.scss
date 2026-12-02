@@ -92,6 +92,8 @@ body {
 //   post-<slug>     a post title: blog card ↔ single (inline style)
 //   date-post-<slug> its date, same pairing (inline style)
 //   cover-post-<slug> its cover image, same pairing (inline style + .cover class)
+//   piece-<slug>, index-piece-<slug>, excerpt-piece-<slug>  a series' title, number and
+//                   excerpt: home row ↔ series page (inline style; the year doesn't travel)
 //   cover-piece-<slug> a series' cover ↔ the image showing in its home slider (set by script, Layout.astro)
 
 @view-transition {

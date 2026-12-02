@@ -73,10 +73,10 @@ const facts = factsBlock?.items.map((item) => ({label: pick(fr, item.label, item
 						{/* mobile only: the index joins the stamp's line (the column above is hidden) */}
 						{/* same name as the column index: only one of the two is displayed, so only one is captured */}
 						<span class='work__index work__index--inline' aria-hidden='true' data-reveal style={`view-transition-name: index-${vt}`}>{pad(index)}</span>
-						<time class='work__stamp' data-reveal datetime={year} style={`view-transition-name: date-${vt}`}>{year}</time>
+						<time class='work__stamp' data-reveal datetime={year}>{year}</time>
 					</div>
 					<h1 class='work__title' data-split-text='words' style={`view-transition-name: ${vt}; --title-chars: ${titleChars}`}>{data.title}</h1>
-					{excerpt && <p class='work__excerpt' data-reveal>{excerpt}</p>}
+					{excerpt && <p class='work__excerpt' data-reveal style={`view-transition-name: excerpt-${vt}`}>{excerpt}</p>}
 				</div>
 				<div class='work__aside' data-reveal>
 					{
